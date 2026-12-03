@@ -1,0 +1,60 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 04e7f1d..567496b 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -253,6 +253,55 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
++    def check_exit_code(self, expected: int | None = 0) -> Result:
++        """Assert that the command exited with the expected exit code.
++
++        If the exit code matches, the result itself is returned so the call
++        can be chained. Otherwise an :exc:`AssertionError` is raised with a
++        message describing the mismatch, the exception that occurred (if
++        any) and the captured output.
++
++        :param expected: The expected exit code. If :data:`None`, any
++            non-zero exit code is accepted.
++
++        .. versionadded:: 8.4
++        """
++        if isinstance(expected, bool) or not (
++            expected is None or isinstance(expected, int)
++        ):
++            raise TypeError(
++                f"'expected' must be an int or None, got {type(expected).__name__}."
++            )
++
++        if expected is None:
++            if self.exit_code != 0:
++                return self
++
++            lines = [f"Expected a non-zero exit code, got {self.exit_code}."]
++        else:
++            if self.exit_code == expected:
++                return self
++
++            lines = [f"Expected exit code {expected}, got {self.exit_code}."]
++
++        cause = self.exception
++
++        # SystemExit is how the exit code is reported, it is not an error.
++        if isinstance(cause, SystemExit):
++            cause = None
++
++        if cause is not None:
++            lines.append(f"Exception: {type(cause).__name__}: {cause}")
++
++        output = self.output
++
++        if output:
++            lines.append(f"Output:\n{output}")
++        else:
++            lines.append("Output: (empty)")
++
++        raise AssertionError("\n".join(lines)) from cause
++
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"

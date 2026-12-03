@@ -1,0 +1,45 @@
+# Variation taxonomy: each cell fixes WHAT KIND of behaviour a task exercises.
+# Cells differ by click subsystem AND behaviour dimension, so generated tasks differ in
+# behaviour/rules/interactions rather than surface wording. The concrete feature is
+# invented by the generator; `direction` only steers it.
+cells:
+  - id: param-type-rules
+    area: types.py (ParamType)
+    dimension: value parsing & validation rules
+    direction: A new built-in parameter type with non-trivial parsing rules, normalisation and precise error messages for invalid input.
+    difficulty: medium
+  - id: option-interaction
+    area: core.py (Option / Command.parse_args)
+    dimension: cross-parameter constraints
+    direction: A declarative constraint between several options of one command (e.g. which combinations are allowed/required), enforced at parse time with a UsageError.
+    difficulty: hard
+  - id: help-formatting
+    area: formatting.py / Command.format_help
+    dimension: output rendering
+    direction: A change to how help pages are rendered (new layout feature or section behaviour) controlled by a new parameter, with exact output rules.
+    difficulty: medium
+  - id: group-dispatch
+    area: core.py (Group)
+    dimension: command resolution
+    direction: A new rule for how a Group resolves the subcommand name the user typed (beyond exact match and the existing token_normalize_func), including ambiguity handling.
+    difficulty: hard
+  - id: value-source
+    area: core.py (Parameter value resolution, ParameterSource)
+    dimension: where values come from & precedence
+    direction: A new source from which parameter values can be obtained, with a well-defined precedence relative to command line, environment and defaults, visible via ctx.get_parameter_source.
+    difficulty: hard
+  - id: testing-runner
+    area: testing.py (CliRunner / Result)
+    dimension: test harness capability
+    direction: A new capability for CliRunner or Result that helps users test CLIs, with defined behaviour on edge cases.
+    difficulty: easy
+  - id: shell-completion
+    area: shell_completion.py
+    dimension: completion behaviour
+    direction: A new completion behaviour for options/arguments (what candidates are offered and when), exercised through the completion API.
+    difficulty: medium
+  - id: multi-value
+    area: core.py (Option with multiple / nargs)
+    dimension: collection semantics
+    direction: A new rule for how options that accept multiple values are collected, split, bounded or de-duplicated, with clear errors.
+    difficulty: medium

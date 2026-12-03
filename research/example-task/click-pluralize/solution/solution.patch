@@ -1,0 +1,17 @@
+diff --git a/src/click/utils.py b/src/click/utils.py
+index d536434..0cf848c 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -622,3 +622,12 @@ def _expand_args(
+             out.extend(matches)
+ 
+     return out
++
++
++def pluralize(count: int, word: str, plural: t.Optional[str] = None) -> str:
++    """Return ``"<count> <word>"`` using the plural form unless ``abs(count) == 1``."""
++    if isinstance(count, bool) or not isinstance(count, int):
++        raise TypeError(f"count must be an int, got {type(count).__name__}")
++    if abs(count) == 1:
++        return f"{count} {word}"
++    return f"{count} {plural if plural is not None else word + 's'}"

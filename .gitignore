@@ -1,0 +1,8 @@
+.venv/
+work/
+jobs/
+__pycache__/
+*.pyc
+evidence/**/attempt*/out/*.log
+!evidence/**/attempt*/out/container.log
+transcript.txt

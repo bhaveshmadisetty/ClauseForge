@@ -1,0 +1,18 @@
+# Per-repository adapter. Pointing the factory at another repo = writing another one of these
+# (+ a Dockerfile template). Nothing else in the pipeline is click-specific.
+name: click
+language: python
+repository_url: https://github.com/pallets/click
+base_ref: "8.3.3"                     # release tag
+base_commit: c06d2d0a6aee6bcc50bd8257be2a4a592f4e75d0
+license: BSD-3-Clause
+source_dirs: [src/click]               # reference patches may only touch these
+test_dir: tests
+artifacts: ["/app/src"]                # what the separate verifier receives from the agent
+image_tag: tf-click-base
+repo_context: |
+  click is a Python library for building command line interfaces (src/click). Key modules:
+  core.py (Context, Command, Group, Parameter, Option, Argument), types.py (ParamType and
+  built-in types), decorators.py, formatting.py (HelpFormatter), termui.py, utils.py,
+  shell_completion.py, testing.py (CliRunner), exceptions.py, parser.py.
+  Tests use pytest and click.testing.CliRunner; see tests/ for style.

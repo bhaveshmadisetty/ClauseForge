@@ -1,0 +1,52 @@
+{
+  "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 62,
+    "details": {
+      "reward": 0.0,
+      "f2p_total": 20,
+      "f2p_passed": 0,
+      "f2p_failed": [
+        "tests/test_feature_testing_runner.py::test_r1_default_expected_is_zero_and_raises_on_failure",
+        "tests/test_feature_testing_runner.py::test_r1_explicit_expected_matches_non_zero_code",
+        "tests/test_feature_testing_runner.py::test_r1_success_returns_same_result",
+        "tests/test_feature_testing_runner.py::test_r2_first_line_reports_expected_and_actual",
+        "tests/test_feature_testing_runner.py::test_r2_first_line_when_success_was_not_expected",
+        "tests/test_feature_testing_runner.py::test_r3_none_accepts_exit_code_one",
+        "tests/test_feature_testing_runner.py::test_r3_none_accepts_other_non_zero_codes",
+        "tests/test_feature_testing_runner.py::test_r3_none_fails_on_success",
+        "tests/test_feature_testing_runner.py::test_r4_assertion_is_chained_to_exception",
+        "tests/test_feature_testing_runner.py::test_r4_exception_line_and_full_message",
+        "tests/test_feature_testing_runner.py::test_r5_no_exception_has_no_cause",
+        "tests/test_feature_testing_runner.py::test_r5_system_exit_not_reported_as_exception",
+        "tests/test_feature_testing_runner.py::test_r5_usage_error_has_no_exception_line",
+        "tests/test_feature_testing_runner.py::test_r6_empty_output",
+        "tests/test_feature_testing_runner.py::test_r6_leading_and_inner_newlines_kept",
+        "tests/test_feature_testing_runner.py::test_r6_newline_only_output_is_empty",
+        "tests/test_feature_testing_runner.py::test_r6_output_trailing_newlines_removed",
+        "tests/test_feature_testing_runner.py::test_r7_bool_rejected_even_if_equal",
+        "tests/test_feature_testing_runner.py::test_r7_false_rejected_on_success",
+        "tests/test_feature_testing_runner.py::test_r7_string_rejected"
+      ],
+      "p2p_total": 1436,
+      "p2p_failed": [],
+      "p2p_failed_count": 0
+    }
+  },
+  "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 57,
+    "details": {
+      "reward": 1.0,
+      "f2p_total": 20,
+      "f2p_passed": 20,
+      "f2p_failed": [],
+      "p2p_total": 1436,
+      "p2p_failed": [],
+      "p2p_failed_count": 0
+    }
+  },
+  "passed": true
+}

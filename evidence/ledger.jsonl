@@ -1,0 +1,6 @@
+{"ts": "2026-12-03T12:10:50", "event": "batch_start", "repo": "click", "cells": ["testing-runner"]}
+{"ts": "2026-12-03T12:12:40", "event": "generate", "cell": "testing-runner", "cost_usd": 0.5754978, "turns": 7, "seconds": 102.6}
+{"ts": "2026-12-03T12:13:15", "event": "batch_start", "repo": "click", "cells": ["testing-runner"]}
+{"ts": "2026-12-03T12:13:50", "event": "validate", "cell": "testing-runner", "attempt": 0, "accepted": true, "failed": []}
+{"ts": "2026-12-03T12:13:50", "event": "cell_done", "cell": "testing-runner", "accepted": true, "slug": "result-check-exit-code", "cost_usd": 0.5755}
+{"ts": "2026-12-03T12:13:50", "event": "batch_done", "accepted": 1, "total": 1}
