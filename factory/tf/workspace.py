@@ -2,9 +2,12 @@
 from __future__ import annotations
 
 import shutil
+import threading
 from pathlib import Path
 
 from .core import WORK, read_json, run, write
+
+_GIT_LOCK = threading.Lock()   # worktree add/remove and config writes on the shared mirror are not concurrency-safe
 
 
 def mirror(adapter: dict) -> Path:
@@ -20,6 +23,11 @@ def mirror(adapter: dict) -> Path:
 
 
 def fresh_worktree(adapter: dict, cell_id: str) -> Path:
+    with _GIT_LOCK:
+        return _fresh_worktree(adapter, cell_id)
+
+
+def _fresh_worktree(adapter: dict, cell_id: str) -> Path:
     repo = mirror(adapter)
     wt = WORK / "gen" / cell_id
     if wt.exists():

@@ -85,7 +85,7 @@ def package(adapter: dict, cell: dict, wt: Path, patch: str, test_file: str,
     return d
 
 
-def harbor_gate(task_dir: Path, agents=("nop", "oracle")) -> dict:
+def harbor_gate(task_dir: Path, agents=("nop", "oracle"), label: str = "") -> dict:
     """Run the task through Harbor itself. Expected: nop -> 0.0, oracle -> 1.0."""
     harbor = str(ROOT / ".venv" / "Scripts" / "harbor.exe")
     if not Path(harbor).exists():
@@ -94,7 +94,7 @@ def harbor_gate(task_dir: Path, agents=("nop", "oracle")) -> dict:
     for agent in agents:
         infra_errors = []
         for attempt in range(3):   # null reward = environment crash (infra), not a task verdict -> retry
-            jobs = ROOT / "jobs" / task_dir.name / agent
+            jobs = ROOT / "jobs" / task_dir.name / (label + agent)
             shutil.rmtree(jobs, ignore_errors=True)
             t0 = time.time()
             p = run([harbor, "run", "-p", str(task_dir), "-a", agent, "-k", "1", "-o", str(jobs), "-y"],
@@ -109,5 +109,5 @@ def harbor_gate(task_dir: Path, agents=("nop", "oracle")) -> dict:
             infra_errors.append((p.stdout + p.stderr)[-600:])
             out[agent]["stdout_tail"] = (p.stdout + p.stderr)[-1500:]
     out["passed"] = out.get("nop", {}).get("reward") == 0.0 and out.get("oracle", {}).get("reward") == 1.0
-    write_json(EVIDENCE / task_dir.name / "harbor_gate.json", out)
+    write_json(EVIDENCE / task_dir.name / f"{label}harbor_gate.json", out)
     return out

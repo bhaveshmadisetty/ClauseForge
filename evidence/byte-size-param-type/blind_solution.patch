@@ -1,0 +1,176 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index fa485a0..2760180 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -51,6 +51,7 @@ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
++from .types import ByteSize as ByteSize
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
+diff --git a/src/click/types.py b/src/click/types.py
+index e71c1c2..35f2369 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -3,6 +3,7 @@ from __future__ import annotations
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -658,6 +659,151 @@ class FloatRange(_NumberRangeBase, FloatParamType):
+         raise RuntimeError("Clamping is not supported for open bounds.")
+ 
+ 
++_BYTE_SIZE_RE = re.compile(r"([0-9]+)(?:\.([0-9]+))?\s*([a-zA-Z]*)")
++
++_BYTE_SIZE_UNITS: dict[str, int] = {
++    "": 1,
++    "b": 1,
++    "k": 1000,
++    "kb": 1000,
++    "m": 1000**2,
++    "mb": 1000**2,
++    "g": 1000**3,
++    "gb": 1000**3,
++    "t": 1000**4,
++    "tb": 1000**4,
++    "kib": 1024,
++    "mib": 1024**2,
++    "gib": 1024**3,
++    "tib": 1024**4,
++}
++
++
++def _parse_byte_size(value: t.Any) -> int | None:
++    """Parse a byte size into a whole number of bytes. Returns ``None``
++    if the value is not a valid byte size. Raises ``ValueError`` if the
++    value is valid but is not a whole number of bytes.
++    """
++    if isinstance(value, int) and not isinstance(value, bool):
++        return value if value >= 0 else None
++
++    if not isinstance(value, str):
++        return None
++
++    match = _BYTE_SIZE_RE.fullmatch(value.strip())
++
++    if match is None:
++        return None
++
++    whole, fraction, unit = match.groups()
++    multiplier = _BYTE_SIZE_UNITS.get(unit.lower())
++
++    if multiplier is None:
++        return None
++
++    fraction = fraction or ""
++    numerator = int(whole + fraction) * multiplier
++    denominator = 10 ** len(fraction)
++
++    if numerator % denominator:
++        raise ValueError(value)
++
++    return numerator // denominator
++
++
++class ByteSize(ParamType):
++    """Convert a human-readable size such as ``10MB`` or ``1.5 GiB``
++    into an exact number of bytes.
++
++    Decimal units (``K``/``KB``, ``M``/``MB``, ``G``/``GB``,
++    ``T``/``TB``) are powers of 1000, binary units (``KiB``, ``MiB``,
++    ``GiB``, ``TiB``) are powers of 1024, and ``B`` or no unit is bytes.
++    Units are case-insensitive. An ``int`` value is accepted as a
++    number of bytes.
++
++    :param min: Inclusive lower bound, as a number of bytes or a size
++        string.
++    :param max: Inclusive upper bound, as a number of bytes or a size
++        string.
++    """
++
++    name = "byte size"
++
++    def __init__(
++        self, min: int | str | None = None, max: int | str | None = None
++    ) -> None:
++        self.min = self._resolve_bound(min)
++        self.max = self._resolve_bound(max)
++
++    @staticmethod
++    def _resolve_bound(bound: int | str | None) -> int | None:
++        if bound is None:
++            return None
++
++        rv = _parse_byte_size(bound)
++
++        if rv is None:
++            raise ValueError(f"{bound!r} is not a valid byte size.")
++
++        return rv
++
++    def to_info_dict(self) -> dict[str, t.Any]:
++        info_dict = super().to_info_dict()
++        info_dict.update(min=self.min, max=self.max)
++        return info_dict
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
++        return "SIZE"
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> t.Any:
++        try:
++            rv = _parse_byte_size(value)
++        except ValueError:
++            self.fail(
++                _("{value!r} is not a whole number of bytes.").format(value=value),
++                param,
++                ctx,
++            )
++
++        if rv is None:
++            self.fail(
++                _("{value!r} is not a valid byte size.").format(value=value),
++                param,
++                ctx,
++            )
++
++        if (self.min is not None and rv < self.min) or (
++            self.max is not None and rv > self.max
++        ):
++            self.fail(
++                _("{value} is not in the range {range}.").format(
++                    value=rv, range=self._describe_range()
++                ),
++                param,
++                ctx,
++            )
++
++        return rv
++
++    def _describe_range(self) -> str:
++        """Describe the range for use in error messages."""
++        if self.min is None:
++            return f"x<={self.max}"
++
++        if self.max is None:
++            return f"x>={self.min}"
++
++        return f"{self.min}<=x<={self.max}"
++
++    def __repr__(self) -> str:
++        if self.min is None and self.max is None:
++            return "ByteSize"
++
++        return f"<ByteSize {self._describe_range()}>"
++
++
+ class BoolParamType(ParamType):
+     name = "boolean"
+ 

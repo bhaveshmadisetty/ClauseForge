@@ -1,9 +1,9 @@
-# taskfactory — a validated feature-task factory for AI coding agents
+# ClauseForge — a validated feature-task factory for AI coding agents
 
-**Innodata × Hack2skill AI Hackathon — Track 1 (Coding Task Factory)** · target repo: **pallets/click** @ `8.3.3`
+**Team Last of Us** · Innodata × Hack2skill AI Hackathon — Track 1 (Coding Task Factory) · target repo: **pallets/click** @ `8.3.3`
 (`c06d2d0a6aee6bcc50bd8257be2a4a592f4e75d0`) · task interface: **Harbor 0.25**
 
-taskfactory turns a repository + a *variation taxonomy* into **Harbor task packages** for feature
+ClauseForge turns a repository + a *variation taxonomy* into **Harbor task packages** for feature
 development, and refuses to ship any package it cannot prove valid by executing code.
 
 ```
@@ -28,9 +28,10 @@ taxonomy cell ──► generator (Claude Code, headless, edit-only sandbox at t
 | Requirement clauses / fail-to-pass tests | 55 clauses / 173 tests (all clauses covered) |
 | Regression tests protected per task | 1,436 (full click suite) |
 | Near-miss mutants caught | **55 / 55** |
-| Cross-kill: pairs where another task's solution passes ≥1 of a task's feature tests | **0 / 56** |
+| Cross-kill: pairs where another task's solution passes ≥1 of a task's feature tests | 0 / 56 (shows no duplicates; see note) |
 | Gate self-test: deliberate corruptions caught by the intended gate | **18 / 18** |
-| LLM cost | $7.14 total (≈ $0.89 per accepted task) |
+| Blind solve: independent agent, instruction.md only, graded by Harbor | **8 / 8 solved (mean reward 1.0)** |
+| LLM cost (API-equivalent estimate; run on a Claude subscription, $0 out of pocket) | $7.14 generation (≈ $0.89 per accepted task) |
 
 * **Sample outputs:** [`tasks/`](tasks) — every accepted package, ready for `harbor run`.
 * **Validation evidence:** [`REPORT.md`](REPORT.md) (generated) and raw logs/results in [`evidence/`](evidence).
@@ -102,7 +103,13 @@ All verdicts come from executing code in Docker or Harbor. No gate uses an LLM t
 
 Batch-level evidence:
 * **Cross-kill matrix** (`tf crosskill`): task B's reference is run against task A's tests. If B's
-  solution passed A's tests, the two tasks would not differ in behaviour.
+  solution passed A's tests, the two tasks would not differ in behaviour. *Caveat:* tasks that add
+  differently named APIs will almost always score 0 here, so this check rules out duplicates. It is not by
+  itself proof of deep variation. The variation argument rests on the taxonomy: every task targets a different
+  click subsystem *and* behaviour dimension (see the table in REPORT.md).
+* **Blind solve** (`tf blind`): a fresh Claude session gets only `instruction.md` and a clean checkout,
+  never the tests or reference, and implements the feature. Harbor's verifier grades the patch. This checks
+  that the instruction alone is enough, and it gives a first difficulty signal.
 * **Gate self-test** (`tf selftest`): accepted tasks are deliberately corrupted (hollow tests, a weak
   suite, a wrong reference, a regression-breaking reference, a leaked solution, a deleted clause), and
   the report shows whether the intended gate rejects each one.
@@ -142,10 +149,14 @@ LLM cost per task is logged in `evidence/ledger.jsonl` and summarised in REPORT.
 ## Limitations (honest statement)
 
 * The generator writes the reference, tests and mutants in one session, so it can make one consistent
-  misunderstanding in all three. The gates prove the package is *internally* consistent and the
-  tests are strong. They do not prove the spec is the *only* reasonable reading of the instruction. A blind
-  second implementation from the instruction alone (`harbor run -a claude-code`) is the next gate. It is
-  supported by Harbor, but we did not run it at scale for lack of API budget.
+  misunderstanding in all three. The blind solve (`tf blind`) partly addresses this: a fresh session saw only
+  instruction.md and solved 8/8. We audited its transcripts (it read only files in its own worktree), and its
+  patches are independent implementations (17–80% line overlap with the reference, mostly signatures and the
+  error strings the spec fixes). But the blind solver is the same model family as the generator, so it may share
+  the generator's reading of an ambiguous clause. A solver from another vendor would be a stronger check.
+* **The tasks are not hard for a frontier agent.** 8/8 blind solves show the specs are complete and achievable,
+  but they also mean this batch would not separate strong agents. Difficulty needs its own taxonomy axis
+  (multi-module features, larger changes, hint levels) calibrated against solve rates. That is the most important next step.
 * Mutant strength is limited by the generator's imagination. Each mutant targets one clause, and
   a classical mutation tool (e.g. mutmut on changed lines) would add a second, independent signal.
 * Difficulty labels come from the taxonomy and are not calibrated against agent solve rates yet.

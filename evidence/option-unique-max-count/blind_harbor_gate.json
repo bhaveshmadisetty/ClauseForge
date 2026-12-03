@@ -1,0 +1,18 @@
+{
+  "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 77,
+    "details": {
+      "reward": 1.0,
+      "f2p_total": 22,
+      "f2p_passed": 22,
+      "f2p_failed": [],
+      "p2p_total": 1436,
+      "p2p_failed": [],
+      "p2p_failed_count": 0
+    },
+    "infra_retries": []
+  },
+  "passed": false
+}

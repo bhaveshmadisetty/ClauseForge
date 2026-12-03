@@ -1,0 +1,107 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index d940dd8..631b453 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -156,6 +156,9 @@ class ParameterSource(enum.IntEnum):
+         if source < click.ParameterSource.DEFAULT_MAP:
+             ...  # value was explicitly set
+ 
++    .. versionchanged:: 8.4
++        Added the ``INHERITED`` value.
++
+     .. versionchanged:: 8.3.3
+         Use :class:`~enum.IntEnum` and reorder members from most to
+         least explicit. Supports comparison operators.
+@@ -173,6 +176,8 @@ class ParameterSource(enum.IntEnum):
+     """The value was provided by the command line args."""
+     ENVIRONMENT = enum.auto()
+     """The value was provided with an environment variable."""
++    INHERITED = enum.auto()
++    """The value was inherited from a parent context's parameter."""
+     DEFAULT_MAP = enum.auto()
+     """Used a default provided by :attr:`Context.default_map`."""
+     DEFAULT = enum.auto()
+@@ -2100,6 +2105,15 @@ class Parameter:
+                         its deprecation in --help. The message can be customized
+                         by using a string as the value. A deprecated parameter
+                         cannot be required, a ValueError will be raised otherwise.
++    :param inherit: If ``True``, take the value explicitly provided to a
++        parameter of the same name in a parent context when no value is
++        given on the command line or through an environment variable. A
++        string names the parent parameter to inherit from instead. An
++        inherited value takes precedence over the default map and the
++        default.
++
++    .. versionchanged:: 8.4
++        Added the ``inherit`` parameter.
+ 
+     .. versionchanged:: 8.2.0
+         Introduction of ``deprecated``.
+@@ -2174,6 +2188,7 @@ class Parameter:
+         ]
+         | None = None,
+         deprecated: bool | str = False,
++        inherit: bool | str = False,
+     ) -> None:
+         self.name: str | None
+         self.opts: list[str]
+@@ -2202,6 +2217,7 @@ class Parameter:
+         self.envvar = envvar
+         self._custom_shell_complete = shell_complete
+         self.deprecated = deprecated
++        self.inherit = inherit
+ 
+         if __debug__:
+             if self.type.is_composite and nargs != self.type.arity:
+@@ -2350,6 +2366,12 @@ class Parameter:
+                 value = envvar_value
+                 source = ParameterSource.ENVIRONMENT
+ 
++        if value is UNSET and self.inherit:
++            inherited_value = self.value_from_parent(ctx)
++            if inherited_value is not UNSET:
++                value = inherited_value
++                source = ParameterSource.INHERITED
++
+         if value is UNSET:
+             default_map_value = ctx.lookup_default(self.name)  # type: ignore[arg-type]
+             if default_map_value is not None or ctx._default_map_has(self.name):
+@@ -2364,6 +2386,38 @@ class Parameter:
+ 
+         return value, source
+ 
++    def value_from_parent(self, ctx: Context) -> t.Any:
++        """Search the parent contexts, from the nearest to the root, for a
++        value explicitly provided to the parameter named by :attr:`inherit`
++        (or this parameter's own name if :attr:`inherit` is ``True``).
++
++        Returns :attr:`UNSET` if no such value is found.
++
++        :meta private:
++        """
++        name = self.inherit if isinstance(self.inherit, str) else self.name
++
++        if name is None:
++            return UNSET
++
++        parent = ctx.parent
++
++        while parent is not None:
++            if name in parent.params:
++                source = parent.get_parameter_source(name)
++                value = parent.params[name]
++
++                if (
++                    source is not None
++                    and source < ParameterSource.DEFAULT_MAP
++                    and value is not UNSET
++                ):
++                    return value
++
++            parent = parent.parent
++
++        return UNSET
++
+     def type_cast_value(self, ctx: Context, value: t.Any) -> t.Any:
+         """Convert and validate a value against the parameter's
+         :attr:`type`, :attr:`multiple`, and :attr:`nargs`.

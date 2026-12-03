@@ -1,0 +1,95 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index d940dd8..66cdc93 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2712,8 +2712,15 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param unique: if this is set to ``True`` together with ``multiple``,
++        duplicate values are removed, keeping the first occurrence.
++    :param max_count: the maximum number of values a ``multiple`` option
++        accepts. More values fail with a usage error.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionchanged:: 8.3.4
++        Added the ``unique`` and ``max_count`` parameters.
++
+     .. versionchanged:: 8.2
+         ``envvar`` used with ``flag_value`` will always use the ``flag_value``,
+         previously it would use the value of the environment variable.
+@@ -2755,6 +2762,8 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        unique: bool = False,
++        max_count: int | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         if help:
+@@ -2871,6 +2880,8 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.unique = unique
++        self.max_count = max_count
+ 
+         if __debug__:
+             if deprecated and prompt:
+@@ -2894,6 +2905,16 @@ class Option(Parameter):
+                 if self.is_flag:
+                     raise TypeError("'count' is not valid with 'is_flag'.")
+ 
++            if self.unique and not self.multiple:
++                raise TypeError("'unique' is only valid with 'multiple'.")
++
++            if self.max_count is not None:
++                if not self.multiple:
++                    raise TypeError("'max_count' is only valid with 'multiple'.")
++
++                if self.max_count < 1:
++                    raise ValueError("'max_count' must be at least 1.")
++
+     def to_info_dict(self) -> dict[str, t.Any]:
+         """
+         .. versionchanged:: 8.3.0
+@@ -3373,6 +3394,39 @@ class Option(Parameter):
+         # in the normal case, rely on Parameter.process_value
+         return super().process_value(ctx, value)
+ 
++    def type_cast_value(self, ctx: Context, value: t.Any) -> t.Any:
++        """Convert and validate the value, then apply :attr:`unique` and
++        :attr:`max_count` to the collected values of a ``multiple`` option.
++        """
++        value = super().type_cast_value(ctx, value)
++
++        if not self.multiple:
++            return value
++
++        if self.unique:
++            # Compare with ``==`` rather than hashing, converted values are not
++            # guaranteed to be hashable.
++            unique_values: list[t.Any] = []
++
++            for item in value:
++                if item not in unique_values:
++                    unique_values.append(item)
++
++            value = tuple(unique_values)
++
++        if self.max_count is not None and len(value) > self.max_count:
++            raise BadParameter(
++                ngettext(
++                    "At most {max_count} value is allowed, but {len} were given.",
++                    "At most {max_count} values are allowed, but {len} were given.",
++                    self.max_count,
++                ).format(max_count=self.max_count, len=len(value)),
++                ctx=ctx,
++                param=self,
++            )
++
++        return value
++
+ 
+ class Argument(Parameter):
+     """Arguments are positional parameters to a command.  They generally

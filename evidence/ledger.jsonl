@@ -69,3 +69,11 @@
 {"ts": "2026-12-03T12:54:37", "event": "selftest", "task": "group-subcommand-abbreviations", "corruption": "reference silently changes existing behaviour", "caught": true}
 {"ts": "2026-12-03T12:55:17", "event": "selftest", "task": "group-subcommand-abbreviations", "corruption": "solution diff pasted into instruction", "caught": true}
 {"ts": "2026-12-03T12:55:57", "event": "selftest", "task": "group-subcommand-abbreviations", "corruption": "clause R1 deleted from instruction", "caught": true}
+{"ts": "2026-12-03T18:24:17", "event": "blind_solve", "task": "group-subcommand-abbreviations", "reward": 1.0, "f2p": "18/18"}
+{"ts": "2026-12-03T18:24:17", "event": "blind_solve", "task": "completion-unique-values", "reward": 1.0, "f2p": "24/24"}
+{"ts": "2026-12-03T18:26:02", "event": "blind_solve", "task": "byte-size-param-type", "reward": 1.0, "f2p": "22/22"}
+{"ts": "2026-12-03T18:26:04", "event": "blind_solve", "task": "inherit-parent-param-value", "reward": 1.0, "f2p": "22/22"}
+{"ts": "2026-12-03T18:27:50", "event": "blind_solve", "task": "option-help-group-sections", "reward": 1.0, "f2p": "20/20"}
+{"ts": "2026-12-03T18:28:10", "event": "blind_solve", "task": "option-conflicts-with-requires", "reward": 1.0, "f2p": "25/25"}
+{"ts": "2026-12-03T18:29:48", "event": "blind_solve", "task": "option-unique-max-count", "reward": 1.0, "f2p": "22/22"}
+{"ts": "2026-12-03T18:29:49", "event": "blind_solve", "task": "result-check-exit-code", "reward": 1.0, "f2p": "20/20"}

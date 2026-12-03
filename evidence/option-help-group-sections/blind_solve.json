@@ -1,0 +1,12 @@
+{
+  "task": "option-help-group-sections",
+  "reward": 1.0,
+  "patch_lines": 64,
+  "f2p_passed": 20,
+  "f2p_total": 20,
+  "p2p_failed_count": 0,
+  "f2p_failed": [],
+  "turns": 9,
+  "llm_is_error": false,
+  "est_cost_usd": 0.2334062
+}

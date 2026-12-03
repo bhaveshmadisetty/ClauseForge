@@ -6,3 +6,4 @@ __pycache__/
 evidence/**/attempt*/out/*.log
 !evidence/**/attempt*/out/container.log
 transcript.txt
+/Innodata _ IDEA SUBMISSION.pptx

@@ -25,6 +25,7 @@ def main(argv=None):
     h = sub.add_parser("harbor"); h.add_argument("tasks", nargs="+")
     x = sub.add_parser("crosskill"); x.add_argument("--repo", default="click")
     sub.add_parser("report")
+    b = sub.add_parser("blind"); b.add_argument("--repo", default="click"); b.add_argument("--jobs", type=int, default=2); b.add_argument("--tasks", default="")
     st = sub.add_parser("selftest"); st.add_argument("--repo", default="click"); st.add_argument("--limit", type=int, default=3)
     a = ap.parse_args(argv)
 
@@ -61,6 +62,10 @@ def main(argv=None):
         from .selftest import selftest
         r = selftest(load_adapter(a.repo), a.limit)
         print(f"caught {r['caught']}/{r['total']}")
+    elif a.cmd == "blind":
+        from .blind import blind
+        r = blind(load_adapter(a.repo), a.jobs, a.tasks.split(",") if a.tasks else None)
+        print(f"blind solve: mean reward {r['mean_reward']}, fully solved {r['fully_solved']}/{r['tasks']}")
     elif a.cmd == "report":
         from .report import report
         report()
