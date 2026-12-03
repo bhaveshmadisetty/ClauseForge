@@ -2,7 +2,7 @@
   "nop": {
     "reward": 0.0,
     "exit": 0,
-    "seconds": 62,
+    "seconds": 55,
     "details": {
       "reward": 0.0,
       "f2p_total": 20,
@@ -32,12 +32,13 @@
       "p2p_total": 1436,
       "p2p_failed": [],
       "p2p_failed_count": 0
-    }
+    },
+    "infra_retries": []
   },
   "oracle": {
     "reward": 1.0,
     "exit": 0,
-    "seconds": 57,
+    "seconds": 58,
     "details": {
       "reward": 1.0,
       "f2p_total": 20,
@@ -46,7 +47,8 @@
       "p2p_total": 1436,
       "p2p_failed": [],
       "p2p_failed_count": 0
-    }
+    },
+    "infra_retries": []
   },
   "passed": true
 }

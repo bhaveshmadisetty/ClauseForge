@@ -1,0 +1,52 @@
+{
+  "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 97,
+    "details": {
+      "reward": 0.0,
+      "f2p_total": 20,
+      "f2p_passed": 0,
+      "f2p_failed": [
+        "tests/test_feature_help_formatting.py::test_r1_decorator_forwards_help_group",
+        "tests/test_feature_help_formatting.py::test_r1_grouped_option_not_in_options_section",
+        "tests/test_feature_help_formatting.py::test_r1_option_attribute_default_and_value",
+        "tests/test_feature_help_formatting.py::test_r1_ungrouped_options_unchanged",
+        "tests/test_feature_help_formatting.py::test_r2_exact_output",
+        "tests/test_feature_help_formatting.py::test_r2_group_section_after_options_section",
+        "tests/test_feature_help_formatting.py::test_r2_heading_used_verbatim",
+        "tests/test_feature_help_formatting.py::test_r2_sections_aligned_independently",
+        "tests/test_feature_help_formatting.py::test_r3_groups_in_declaration_order_not_alphabetical",
+        "tests/test_feature_help_formatting.py::test_r3_interleaved_declarations_are_collected",
+        "tests/test_feature_help_formatting.py::test_r3_options_within_group_in_declaration_order",
+        "tests/test_feature_help_formatting.py::test_r4_all_hidden_group_has_no_section",
+        "tests/test_feature_help_formatting.py::test_r4_hidden_option_does_not_affect_order",
+        "tests/test_feature_help_formatting.py::test_r4_mixed_hidden_and_visible_in_group",
+        "tests/test_feature_help_formatting.py::test_r4_options_section_omitted_when_no_ungrouped_options",
+        "tests/test_feature_help_formatting.py::test_r5_group_multiple_sections_before_commands",
+        "tests/test_feature_help_formatting.py::test_r5_group_option_sections_before_commands",
+        "tests/test_feature_help_formatting.py::test_r6_empty_string_rejected",
+        "tests/test_feature_help_formatting.py::test_r6_rejected_via_decorator",
+        "tests/test_feature_help_formatting.py::test_r6_whitespace_only_rejected"
+      ],
+      "p2p_total": 1436,
+      "p2p_failed": [],
+      "p2p_failed_count": 0
+    }
+  },
+  "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 109,
+    "details": {
+      "reward": 1.0,
+      "f2p_total": 20,
+      "f2p_passed": 20,
+      "f2p_failed": [],
+      "p2p_total": 1436,
+      "p2p_failed": [],
+      "p2p_failed_count": 0
+    }
+  },
+  "passed": true
+}

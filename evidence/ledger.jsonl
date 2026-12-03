@@ -4,3 +4,68 @@
 {"ts": "2026-12-03T12:13:50", "event": "validate", "cell": "testing-runner", "attempt": 0, "accepted": true, "failed": []}
 {"ts": "2026-12-03T12:13:50", "event": "cell_done", "cell": "testing-runner", "accepted": true, "slug": "result-check-exit-code", "cost_usd": 0.5755}
 {"ts": "2026-12-03T12:13:50", "event": "batch_done", "accepted": 1, "total": 1}
+{"ts": "2026-12-03T12:16:08", "event": "batch_start", "repo": "click", "cells": ["param-type-rules", "option-interaction", "help-formatting", "group-dispatch", "value-source", "shell-completion", "multi-value"]}
+{"ts": "2026-12-03T12:18:48", "event": "generate", "cell": "group-dispatch", "cost_usd": 0.7311491999999999, "turns": 14, "seconds": 146.7}
+{"ts": "2026-12-03T12:18:51", "event": "generate", "cell": "param-type-rules", "cost_usd": 0.7730376, "turns": 14, "seconds": 149.7}
+{"ts": "2026-12-03T12:19:18", "event": "validate", "cell": "group-dispatch", "attempt": 0, "accepted": true, "failed": []}
+{"ts": "2026-12-03T12:19:19", "event": "validate", "cell": "param-type-rules", "attempt": 0, "accepted": true, "failed": []}
+{"ts": "2026-12-03T12:19:43", "event": "generate", "cell": "help-formatting", "cost_usd": 1.0070257999999999, "turns": 22, "seconds": 202.1}
+{"ts": "2026-12-03T12:20:18", "event": "generate", "cell": "option-interaction", "cost_usd": 1.166314, "turns": 30, "seconds": 236.6}
+{"ts": "2026-12-03T12:20:27", "event": "validate", "cell": "help-formatting", "attempt": 0, "accepted": true, "failed": []}
+{"ts": "2026-12-03T12:21:20", "event": "validate", "cell": "option-interaction", "attempt": 0, "accepted": true, "failed": []}
+{"ts": "2026-12-03T12:21:57", "event": "cell_done", "cell": "group-dispatch", "accepted": true, "slug": "group-subcommand-abbreviations", "cost_usd": 0.7311}
+{"ts": "2026-12-03T12:21:58", "event": "cell_done", "cell": "param-type-rules", "accepted": true, "slug": "byte-size-param-type", "cost_usd": 0.773}
+{"ts": "2026-12-03T12:23:53", "event": "cell_done", "cell": "help-formatting", "accepted": true, "slug": "option-help-group-sections", "cost_usd": 1.007}
+{"ts": "2026-12-03T12:23:59", "event": "cell_done", "cell": "option-interaction", "accepted": false, "slug": "option-conflicts-with-requires", "cost_usd": 1.1663}
+{"ts": "2026-12-03T12:26:43", "event": "generate", "cell": "value-source", "cost_usd": 0.3855434, "turns": 6, "seconds": 270.9}
+{"ts": "2026-12-03T12:26:44", "event": "validate", "cell": "value-source", "attempt": 0, "accepted": false, "failed": ["G0_deliverables_present"]}
+{"ts": "2026-12-03T12:26:50", "event": "generate", "cell": "shell-completion", "cost_usd": 0.431453, "turns": 13, "seconds": 277.1}
+{"ts": "2026-12-03T12:26:51", "event": "validate", "cell": "shell-completion", "attempt": 0, "accepted": false, "failed": ["G0_deliverables_present"]}
+{"ts": "2026-12-03T12:27:04", "event": "generate", "cell": "multi-value", "cost_usd": 0, "turns": 1, "seconds": 180.8}
+{"ts": "2026-12-03T12:27:04", "event": "validate", "cell": "multi-value", "attempt": 0, "accepted": false, "failed": ["G0_deliverables_present"]}
+{"ts": "2026-12-03T12:29:58", "event": "repair", "cell": "value-source", "attempt": 1, "cost_usd": 0.3855434}
+{"ts": "2026-12-03T12:30:02", "event": "validate", "cell": "value-source", "attempt": 1, "accepted": false, "failed": ["G0_deliverables_present"]}
+{"ts": "2026-12-03T12:32:28", "event": "repair", "cell": "shell-completion", "attempt": 1, "cost_usd": 1.0009204}
+{"ts": "2026-12-03T12:32:53", "event": "repair", "cell": "multi-value", "attempt": 1, "cost_usd": 0.7940976000000002}
+{"ts": "2026-12-03T12:33:01", "event": "repair", "cell": "value-source", "attempt": 2, "cost_usd": 1.0924577999999998}
+{"ts": "2026-12-03T12:33:14", "event": "validate", "cell": "shell-completion", "attempt": 1, "accepted": true, "failed": []}
+{"ts": "2026-12-03T12:33:33", "event": "validate", "cell": "multi-value", "attempt": 1, "accepted": true, "failed": []}
+{"ts": "2026-12-03T12:33:51", "event": "validate", "cell": "value-source", "attempt": 2, "accepted": true, "failed": []}
+{"ts": "2026-12-03T12:36:32", "event": "cell_done", "cell": "shell-completion", "accepted": true, "slug": "completion-unique-values", "cost_usd": 1.4324}
+{"ts": "2026-12-03T12:36:38", "event": "cell_done", "cell": "multi-value", "accepted": true, "slug": "option-unique-max-count", "cost_usd": 0.7941}
+{"ts": "2026-12-03T12:36:45", "event": "cell_done", "cell": "value-source", "accepted": true, "slug": "inherit-parent-param-value", "cost_usd": 1.8635}
+{"ts": "2026-12-03T12:36:45", "event": "batch_done", "accepted": 6, "total": 7}
+{"ts": "2026-12-03T12:36:48", "event": "batch_start", "repo": "click", "cells": ["testing-runner"]}
+{"ts": "2026-12-03T12:37:19", "event": "validate", "cell": "testing-runner", "attempt": 0, "accepted": true, "failed": []}
+{"ts": "2026-12-03T12:39:12", "event": "cell_done", "cell": "testing-runner", "accepted": true, "slug": "result-check-exit-code", "cost_usd": 0.5755}
+{"ts": "2026-12-03T12:39:12", "event": "batch_done", "accepted": 1, "total": 1}
+{"ts": "2026-12-03T12:39:19", "event": "batch_start", "repo": "click", "cells": ["option-interaction"]}
+{"ts": "2026-12-03T12:39:51", "event": "validate", "cell": "option-interaction", "attempt": 0, "accepted": true, "failed": []}
+{"ts": "2026-12-03T12:41:41", "event": "cell_done", "cell": "option-interaction", "accepted": true, "slug": "option-conflicts-with-requires", "cost_usd": 1.1663}
+{"ts": "2026-12-03T12:41:41", "event": "batch_done", "accepted": 1, "total": 1}
+{"ts": "2026-12-03T12:42:17", "event": "crosskill_row", "task": "byte-size-param-type", "max_pass_by_other": 0.0}
+{"ts": "2026-12-03T12:42:56", "event": "crosskill_row", "task": "completion-unique-values", "max_pass_by_other": 0.0}
+{"ts": "2026-12-03T12:43:34", "event": "crosskill_row", "task": "group-subcommand-abbreviations", "max_pass_by_other": 0.0}
+{"ts": "2026-12-03T12:44:11", "event": "crosskill_row", "task": "inherit-parent-param-value", "max_pass_by_other": 0.0}
+{"ts": "2026-12-03T12:44:53", "event": "crosskill_row", "task": "option-conflicts-with-requires", "max_pass_by_other": 0.0}
+{"ts": "2026-12-03T12:45:29", "event": "crosskill_row", "task": "option-help-group-sections", "max_pass_by_other": 0.0}
+{"ts": "2026-12-03T12:46:05", "event": "crosskill_row", "task": "option-unique-max-count", "max_pass_by_other": 0.0}
+{"ts": "2026-12-03T12:46:36", "event": "crosskill_row", "task": "result-check-exit-code", "max_pass_by_other": 0.0}
+{"ts": "2026-12-03T12:47:08", "event": "selftest", "task": "byte-size-param-type", "corruption": "hollow tests (every body = assert True)", "caught": true}
+{"ts": "2026-12-03T12:47:37", "event": "selftest", "task": "byte-size-param-type", "corruption": "weak suite (only first test kept)", "caught": true}
+{"ts": "2026-12-03T12:48:10", "event": "selftest", "task": "byte-size-param-type", "corruption": "wrong reference (a near-miss mutant shipped as the solution)", "caught": true}
+{"ts": "2026-12-03T12:48:43", "event": "selftest", "task": "byte-size-param-type", "corruption": "reference silently changes existing behaviour", "caught": true}
+{"ts": "2026-12-03T12:49:16", "event": "selftest", "task": "byte-size-param-type", "corruption": "solution diff pasted into instruction", "caught": true}
+{"ts": "2026-12-03T12:49:45", "event": "selftest", "task": "byte-size-param-type", "corruption": "clause R1 deleted from instruction", "caught": true}
+{"ts": "2026-12-03T12:50:14", "event": "selftest", "task": "completion-unique-values", "corruption": "hollow tests (every body = assert True)", "caught": true}
+{"ts": "2026-12-03T12:50:44", "event": "selftest", "task": "completion-unique-values", "corruption": "weak suite (only first test kept)", "caught": true}
+{"ts": "2026-12-03T12:51:07", "event": "selftest", "task": "completion-unique-values", "corruption": "wrong reference (a near-miss mutant shipped as the solution)", "caught": true}
+{"ts": "2026-12-03T12:51:30", "event": "selftest", "task": "completion-unique-values", "corruption": "reference silently changes existing behaviour", "caught": true}
+{"ts": "2026-12-03T12:52:00", "event": "selftest", "task": "completion-unique-values", "corruption": "solution diff pasted into instruction", "caught": true}
+{"ts": "2026-12-03T12:52:29", "event": "selftest", "task": "completion-unique-values", "corruption": "clause R1 deleted from instruction", "caught": true}
+{"ts": "2026-12-03T12:52:57", "event": "selftest", "task": "group-subcommand-abbreviations", "corruption": "hollow tests (every body = assert True)", "caught": true}
+{"ts": "2026-12-03T12:53:33", "event": "selftest", "task": "group-subcommand-abbreviations", "corruption": "weak suite (only first test kept)", "caught": true}
+{"ts": "2026-12-03T12:54:05", "event": "selftest", "task": "group-subcommand-abbreviations", "corruption": "wrong reference (a near-miss mutant shipped as the solution)", "caught": true}
+{"ts": "2026-12-03T12:54:37", "event": "selftest", "task": "group-subcommand-abbreviations", "corruption": "reference silently changes existing behaviour", "caught": true}
+{"ts": "2026-12-03T12:55:17", "event": "selftest", "task": "group-subcommand-abbreviations", "corruption": "solution diff pasted into instruction", "caught": true}
+{"ts": "2026-12-03T12:55:57", "event": "selftest", "task": "group-subcommand-abbreviations", "corruption": "clause R1 deleted from instruction", "caught": true}

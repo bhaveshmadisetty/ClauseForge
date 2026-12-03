@@ -34,11 +34,20 @@ def run_cell(adapter: dict, cell: dict, run_harbor: bool = True, reuse: bool = F
         prev = read_json(ev / "session.json", {})
         session, models = prev.get("session_id"), set(prev.get("models", []))
         cost = prev.get("cost_usd", 0.0)
+        session_cost = prev.get("session_cost", cost)
     else:
         gen = claude(prompt, cwd=wt)
+        if gen["is_error"] or not (wt / "_task" / "meta.json").exists():
+            # API error / rate limit / early stop: retry generation once in a fresh session
+            log_event("generate_incomplete", cell=cid, is_error=gen["is_error"], turns=gen["turns"],
+                      message=str(gen["result"])[:300])
+            cost += gen["cost_usd"]
+            gen = claude(prompt, cwd=wt)
         cost += gen["cost_usd"]; models.update(gen["models"])
-        log_event("generate", cell=cid, cost_usd=gen["cost_usd"], turns=gen["turns"], seconds=gen["duration_s"])
+        log_event("generate", cell=cid, cost_usd=gen["cost_usd"], turns=gen["turns"], seconds=gen["duration_s"],
+                  is_error=gen["is_error"])
         session = gen["session_id"]
+        session_cost = gen["cost_usd"]
         write_json(ev / "session.json", {"session_id": session, "models": gen["models"], "cost_usd": cost})
 
     verdict = None
@@ -71,10 +80,15 @@ def run_cell(adapter: dict, cell: dict, run_harbor: bool = True, reuse: bool = F
             findings="\n".join(f"- {f}" for f in verdict["findings"]),
             logs=log_excerpts(ev / f"attempt{attempt}", verdict) if "mutants" in verdict else "(none)"),
             cwd=wt, resume=session)
-        cost += fix["cost_usd"]; models.update(fix["models"])
+        # a resumed session reports its CUMULATIVE cost; count only the increase
+        session_cost = max(session_cost, 0.0)
+        cost += max(0.0, fix["cost_usd"] - session_cost); session_cost = max(session_cost, fix["cost_usd"])
+        models.update(fix["models"])
         session = fix["session_id"] or session
-        write_json(ev / "session.json", {"session_id": session, "models": sorted(models), "cost_usd": cost})
-        log_event("repair", cell=cid, attempt=attempt + 1, cost_usd=fix["cost_usd"])
+        write_json(ev / "session.json", {"session_id": session, "models": sorted(models), "cost_usd": cost,
+                                         "session_cost": session_cost})
+        log_event("repair", cell=cid, attempt=attempt + 1, session_cost_usd=fix["cost_usd"],
+                  is_error=fix["is_error"], turns=fix["turns"])
 
     record = {"cell": cid, "accepted": verdict["accepted"], "attempts": attempts,
               "llm_cost_usd": round(cost, 4), "models": sorted(models)}

@@ -1,0 +1,160 @@
+# taskfactory — a validated feature-task factory for AI coding agents
+
+**Innodata × Hack2skill AI Hackathon — Track 1 (Coding Task Factory)** · target repo: **pallets/click** @ `8.3.3`
+(`c06d2d0a6aee6bcc50bd8257be2a4a592f4e75d0`) · task interface: **Harbor 0.25**
+
+taskfactory turns a repository + a *variation taxonomy* into **Harbor task packages** for feature
+development, and refuses to ship any package it cannot prove valid by executing code.
+
+```
+taxonomy cell ──► generator (Claude Code, headless, edit-only sandbox at the pinned commit)
+                     │  writes: reference impl · instruction.md (clauses R1..Rn) · clause-tagged tests
+                     │          · one near-miss mutant per clause
+                     ▼
+               Docker gates (G0–G7)  ──fail──► findings + logs fed back ──► repair (≤2 rounds)
+                     │ pass
+                     ▼
+               Harbor packager ──► `harbor run -a nop` = 0.0 and `-a oracle` = 1.0 (G8)
+                     ▼
+               tasks/<slug>/ + evidence/<slug>/  ──►  cross-kill matrix · gate self-test · REPORT.md
+```
+
+## Results (click 8.3.3, one batch, no manual edits; details in [REPORT.md](REPORT.md))
+
+| Metric | Value |
+|---|---|
+| Taxonomy cells run → tasks accepted | **8 → 8** (4 needed a repair round) |
+| Harbor `nop` / `oracle` reward | **0.0 / 1.0 on all 8** |
+| Requirement clauses / fail-to-pass tests | 55 clauses / 173 tests (all clauses covered) |
+| Regression tests protected per task | 1,436 (full click suite) |
+| Near-miss mutants caught | **55 / 55** |
+| Cross-kill: pairs where another task's solution passes ≥1 of a task's feature tests | **0 / 56** |
+| Gate self-test: deliberate corruptions caught by the intended gate | **18 / 18** |
+| LLM cost | $7.14 total (≈ $0.89 per accepted task) |
+
+* **Sample outputs:** [`tasks/`](tasks) — every accepted package, ready for `harbor run`.
+* **Validation evidence:** [`REPORT.md`](REPORT.md) (generated) and raw logs/results in [`evidence/`](evidence).
+
+## Quick start
+
+Requirements: Docker (running), git, [uv](https://docs.astral.sh/uv/) (or Python 3.12), and the
+[Claude Code CLI](https://docs.claude.com/en/docs/claude-code) logged in (`claude` on PATH) for generation.
+
+```bash
+uv venv .venv --python 3.12
+uv pip install --python .venv "harbor==0.25.*" pyyaml        # Windows: .venv/Scripts/python.exe
+export PYTHONPATH=factory PYTHONIOENCODING=utf-8
+
+python -m tf generate --jobs 4          # every taxonomy cell -> validated Harbor task
+python -m tf generate --cells multi-value,help-formatting   # selected cells
+python -m tf crosskill                  # behavioural-distinctness matrix across accepted tasks
+python -m tf selftest                   # corrupt good tasks on purpose; check gates catch it
+python -m tf report                     # evidence/ -> REPORT.md
+```
+
+Verify any shipped task with Harbor directly (no LLM needed):
+
+```bash
+harbor run -p tasks/result-check-exit-code -a nop    -k 1 -o jobs/nop    -y   # reward 0.0
+harbor run -p tasks/result-check-exit-code -a oracle -k 1 -o jobs/oracle -y   # reward 1.0
+python -m tf harbor tasks/*                                                   # all tasks, both agents
+```
+
+`python -m tf generate --reuse` re-validates existing generations without calling the LLM.
+
+## Task package layout (Harbor 0.25, schema 1.4)
+
+```
+tasks/<slug>/
+├── task.toml              # base_commit (40-char), repository_url, license, taxonomy cell, counts, generator
+├── instruction.md         # the ONLY thing the agent sees: motivation + numbered clauses R1..Rn
+├── environment/Dockerfile # clones click, checks out base_commit, wipes git history, pip install -e .
+├── solution/              # solution.patch (reference impl, src/ only) + solve.sh
+└── tests/
+    ├── test_feature_*.py  # hidden feature tests, named test_r<k>_* (clause traceability)
+    ├── fail_to_pass.json  # feature tests: fail at base, pass with reference
+    ├── pass_to_pass.json  # every test passing at base (full click suite, ~1436 ids)
+    ├── test.sh            # verifier entry point
+    ├── tf_results.py      # pytest plugin recording per-test outcomes
+    └── grade.py           # reward rule (below)
+```
+
+**Reward** (as specified by the organisers): any `pass_to_pass` test failing → **0.0**; otherwise
+the **fraction of `fail_to_pass` tests passing** (1.0 when all pass). The verifier runs in a *separate*
+fresh container that receives only the agent's `/app/src`, so an agent cannot edit tests or the grader.
+New names are imported inside each test, so a partial implementation earns partial credit.
+
+## Validation gates
+
+All verdicts come from executing code in Docker or Harbor. No gate uses an LLM to judge.
+
+| Gate | Check | Why it matters |
+|---|---|---|
+| G0 | deliverables present; feature tests collect (≥4) | malformed generations are rejected early |
+| G1 | reference patch applies at the pinned commit | package reproducible from `base_commit` |
+| G2 | reference passes **every** feature test, 3 runs | correct and not flaky |
+| G3 | reference passes **every** test that passed at base (full suite) | protects existing functionality |
+| G4 | feature tests **fail** at base; base-passing ones are pruned from F2P | tests detect *missing* behaviour |
+| G5 | every clause R*k* has ≥1 fail-to-pass `test_rk_*`; every clause appears in instruction.md | no untested requirement, no hidden requirement |
+| G6 | **near-miss mutants**: one subtly wrong implementation per clause; each must fail ≥1 test | tests detect *incorrect* behaviour, not just absence |
+| G7 | instruction.md quotes ≤25% of the solution's code lines | no solution leakage |
+| G8 | Harbor itself: `nop` → 0.0 and `oracle` → 1.0 | conforms to the task interface end to end |
+
+Batch-level evidence:
+* **Cross-kill matrix** (`tf crosskill`): task B's reference is run against task A's tests. If B's
+  solution passed A's tests, the two tasks would not differ in behaviour.
+* **Gate self-test** (`tf selftest`): accepted tasks are deliberately corrupted (hollow tests, a weak
+  suite, a wrong reference, a regression-breaking reference, a leaked solution, a deleted clause), and
+  the report shows whether the intended gate rejects each one.
+
+## Design decisions
+
+* **Synthesis, not mining.** Features are *invented* (and grepped for absence at the base commit) instead of
+  reverted from history. This avoids contamination ("the model saw the upstream PR") and the
+  revert-conflict problem we measured during research (5/5 HEAD reverts conflicted).
+* **Taxonomy-driven variation** ([`factory/taxonomy.yaml`](factory/taxonomy.yaml)). Each cell fixes a
+  click subsystem *and* a behaviour dimension (parsing rules, cross-parameter constraints, rendering,
+  command resolution, value precedence, test harness, completion, collection semantics). That forces
+  tasks to differ in kind. The concrete feature is chosen by the generator, and the cross-kill matrix measures the result.
+* **Clause-level traceability.** Requirements are numbered and every test is named after the clause it
+  verifies, which makes "every tested behaviour is specified" and "every clause is tested" checkable by machine.
+* **Near-miss mutants written with the task.** Generic mutation tools test the *code*. Clause-targeted
+  mutants test whether the *tests* pin down each requirement, which is what the jury asks for
+  ("feature tests detect missing **or incorrect** behaviour").
+* **Generator cannot run code.** Claude Code runs headless with only Read/Edit/Write/Glob/Grep in a git
+  worktree at the base commit. All execution happens in our Docker gates, and failures go back to the same
+  session as structured findings plus log excerpts (repair loop, ≤2 rounds). Nothing is edited by hand.
+* **Repo adapter.** Everything repo-specific lives in [`factory/repos/<repo>/`](factory/repos/click)
+  (`adapter.yaml` + a Dockerfile template). Pointing the factory at zod or jsoncpp means adding an adapter
+  and changing the test-runner plugin. The pipeline code itself does not change.
+
+## Tools and models used (declared)
+
+| Component | Tool / model |
+|---|---|
+| Task generation and repair | Claude Code CLI (headless `claude -p`), default model of the logged-in account; the model ids actually used are recorded per task in `task.toml` → `generator` and in `evidence/*/validation.json` |
+| Sandbox / execution | Docker, `python:3.12-slim-bookworm`, pytest 8.3.3 |
+| Task interface and runner | Harbor 0.25.0 (`nop`, `oracle` agents) |
+| Building this pipeline | Claude Code was used as a coding assistant |
+
+LLM cost per task is logged in `evidence/ledger.jsonl` and summarised in REPORT.md.
+
+## Limitations (honest statement)
+
+* The generator writes the reference, tests and mutants in one session, so it can make one consistent
+  misunderstanding in all three. The gates prove the package is *internally* consistent and the
+  tests are strong. They do not prove the spec is the *only* reasonable reading of the instruction. A blind
+  second implementation from the instruction alone (`harbor run -a claude-code`) is the next gate. It is
+  supported by Harbor, but we did not run it at scale for lack of API budget.
+* Mutant strength is limited by the generator's imagination. Each mutant targets one clause, and
+  a classical mutation tool (e.g. mutmut on changed lines) would add a second, independent signal.
+* Difficulty labels come from the taxonomy and are not calibrated against agent solve rates yet.
+* Only click is implemented end to end. zod and jsoncpp need their own adapter (build + test-result plugin).
+* Observed incidents (both handled automatically, both logged in `evidence/ledger.jsonl`): (a) with 4 Claude
+  sessions running in parallel, 3 first generation calls ended early with no files written; the repair loop
+  recovered all three, and the pipeline now retries an incomplete generation explicitly. (b) One Harbor oracle
+  run returned a null reward because Docker could not resolve the compose container under concurrent load (an infra error, not a
+  task verdict; see `evidence/_cells/option-interaction/record_first_run.json`). The Harbor gate now
+  retries null rewards up to 3 times.
+* `pass_to_pass` is the whole click suite (~6 s), which is cheap for click. Larger repos would need
+  test selection.

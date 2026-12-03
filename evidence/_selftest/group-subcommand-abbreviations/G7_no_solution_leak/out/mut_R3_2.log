@@ -1,0 +1,52 @@
+.......FFF........                                                       [100%]
+=================================== FAILURES ===================================
+________________ test_r3_exact_match_beats_longer_prefix_match _________________
+
+    def test_r3_exact_match_beats_longer_prefix_match():
+        cli = _make_cli(["log", "login"])
+        result = CliRunner().invoke(cli, ["log"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: cli [OPTIONS] COMMAND [ARGS]...
+E         Try 'cli --help' for help.
+E         
+E         Error: Ambiguous command 'log'. Possible matches: log, login.
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_feature_group_dispatch.py:100: AssertionError
+________________ test_r3_hidden_command_reachable_by_exact_name ________________
+
+    def test_r3_hidden_command_reachable_by_exact_name():
+        cli = _make_cli(["debug", "deploy"], hidden=("debug",))
+        result = CliRunner().invoke(cli, ["debug"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: cli [OPTIONS] COMMAND [ARGS]...
+E         Try 'cli --help' for help.
+E         
+E         Error: No such command 'debug'.
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_feature_group_dispatch.py:107: AssertionError
+______________ test_r3_normalized_exact_match_beats_prefix_match _______________
+
+    def test_r3_normalized_exact_match_beats_prefix_match():
+        cli = _make_cli(["log", "login"], context_settings={"token_normalize_func": str.lower})
+        result = CliRunner().invoke(cli, ["LOG"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: cli [OPTIONS] COMMAND [ARGS]...
+E         Try 'cli --help' for help.
+E         
+E         Error: Ambiguous command 'LOG'. Possible matches: log, login.
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_feature_group_dispatch.py:114: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_group_dispatch.py::test_r3_exact_match_beats_longer_prefix_match
+FAILED tests/test_feature_group_dispatch.py::test_r3_hidden_command_reachable_by_exact_name
+FAILED tests/test_feature_group_dispatch.py::test_r3_normalized_exact_match_beats_prefix_match
+3 failed, 15 passed in 0.23s

@@ -1,0 +1,54 @@
+{
+  "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 103,
+    "details": {
+      "reward": 0.0,
+      "f2p_total": 22,
+      "f2p_passed": 0,
+      "f2p_failed": [
+        "tests/test_feature_multi_value.py::test_r1_decorator_stores_values",
+        "tests/test_feature_multi_value.py::test_r1_defaults_are_stored_on_option",
+        "tests/test_feature_multi_value.py::test_r1_explicit_defaults_keep_duplicates",
+        "tests/test_feature_multi_value.py::test_r2_compared_after_type_conversion",
+        "tests/test_feature_multi_value.py::test_r2_duplicates_removed_first_occurrence_kept",
+        "tests/test_feature_multi_value.py::test_r2_order_of_first_occurrences_preserved",
+        "tests/test_feature_multi_value.py::test_r3_reordered_tuple_is_not_duplicate",
+        "tests/test_feature_multi_value.py::test_r3_whole_tuple_compared",
+        "tests/test_feature_multi_value.py::test_r4_exactly_max_count_accepted",
+        "tests/test_feature_multi_value.py::test_r4_no_values_accepted",
+        "tests/test_feature_multi_value.py::test_r4_singular_message",
+        "tests/test_feature_multi_value.py::test_r4_too_many_values_error",
+        "tests/test_feature_multi_value.py::test_r5_error_reports_deduplicated_count",
+        "tests/test_feature_multi_value.py::test_r5_limit_checked_after_dedup",
+        "tests/test_feature_multi_value.py::test_r6_default_exceeding_max_count_errors",
+        "tests/test_feature_multi_value.py::test_r6_default_is_deduplicated",
+        "tests/test_feature_multi_value.py::test_r6_envvar_exceeding_max_count_errors",
+        "tests/test_feature_multi_value.py::test_r6_envvar_is_deduplicated",
+        "tests/test_feature_multi_value.py::test_r7_max_count_one_allowed",
+        "tests/test_feature_multi_value.py::test_r7_max_count_requires_multiple",
+        "tests/test_feature_multi_value.py::test_r7_max_count_zero_rejected",
+        "tests/test_feature_multi_value.py::test_r7_unique_requires_multiple"
+      ],
+      "p2p_total": 1436,
+      "p2p_failed": [],
+      "p2p_failed_count": 0
+    }
+  },
+  "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 81,
+    "details": {
+      "reward": 1.0,
+      "f2p_total": 22,
+      "f2p_passed": 22,
+      "f2p_failed": [],
+      "p2p_total": 1436,
+      "p2p_failed": [],
+      "p2p_failed_count": 0
+    }
+  },
+  "passed": true
+}

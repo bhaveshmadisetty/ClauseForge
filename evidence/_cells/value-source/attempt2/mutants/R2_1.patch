@@ -1,0 +1,113 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index d940dd8..17c556b 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -173,6 +173,12 @@ class ParameterSource(enum.IntEnum):
+     """The value was provided by the command line args."""
+     ENVIRONMENT = enum.auto()
+     """The value was provided with an environment variable."""
++    INHERITED = enum.auto()
++    """The value was inherited from a parent context. See the ``inherit``
++    parameter of :class:`Parameter`.
++
++    .. versionadded:: 8.4
++    """
+     DEFAULT_MAP = enum.auto()
+     """Used a default provided by :attr:`Context.default_map`."""
+     DEFAULT = enum.auto()
+@@ -2100,6 +2106,15 @@ class Parameter:
+                         its deprecation in --help. The message can be customized
+                         by using a string as the value. A deprecated parameter
+                         cannot be required, a ValueError will be raised otherwise.
++    :param inherit: If ``True``, a value not given on the command line or
++        through an environment variable is inherited from the nearest parent
++        context in which a parameter of the same name was explicitly provided.
++        A string names the parent parameter to inherit from instead. Inherited
++        values take precedence over the default map and the default, and are
++        reported as :attr:`ParameterSource.INHERITED`.
++
++    .. versionchanged:: 8.4
++        Added the ``inherit`` parameter.
+ 
+     .. versionchanged:: 8.2.0
+         Introduction of ``deprecated``.
+@@ -2174,6 +2189,7 @@ class Parameter:
+         ]
+         | None = None,
+         deprecated: bool | str = False,
++        inherit: bool | str = False,
+     ) -> None:
+         self.name: str | None
+         self.opts: list[str]
+@@ -2202,6 +2218,7 @@ class Parameter:
+         self.envvar = envvar
+         self._custom_shell_complete = shell_complete
+         self.deprecated = deprecated
++        self.inherit = inherit
+ 
+         if __debug__:
+             if self.type.is_composite and nargs != self.type.arity:
+@@ -2327,8 +2344,9 @@ class Parameter:
+         """Returns the parameter value produced by the parser.
+ 
+         If the parser did not produce a value from user input, the value is either
+-        sourced from the environment variable, the default map, or the parameter's
+-        default value. In that order of precedence.
++        sourced from the environment variable, a parent context (if :attr:`inherit`
++        is set), the default map, or the parameter's default value. In that order
++        of precedence.
+ 
+         If no value is found, an internal sentinel value is returned.
+ 
+@@ -2350,6 +2368,12 @@ class Parameter:
+                 value = envvar_value
+                 source = ParameterSource.ENVIRONMENT
+ 
++        if value is UNSET and self.inherit:
++            inherited_value = self.value_from_parent(ctx)
++            if inherited_value is not UNSET:
++                value = inherited_value
++                source = ParameterSource.ENVIRONMENT
++
+         if value is UNSET:
+             default_map_value = ctx.lookup_default(self.name)  # type: ignore[arg-type]
+             if default_map_value is not None or ctx._default_map_has(self.name):
+@@ -2565,6 +2589,38 @@ class Parameter:
+ 
+         return rv
+ 
++    def value_from_parent(self, ctx: Context) -> t.Any:
++        """Look up the value to inherit from the parent contexts, walking
++        from the nearest parent up to the root. Only values that were
++        explicitly provided (not from the default map or a default) in a
++        parent context are considered.
++
++        If :attr:`inherit` is a string, the parent parameter with that name
++        is looked up, otherwise the parameter's own :attr:`name` is used.
++
++        Returns an internal sentinel value if nothing can be inherited.
++
++        :meta private:
++        """
++        name = self.inherit if isinstance(self.inherit, str) else self.name
++        node = ctx.parent
++
++        while node is not None:
++            if name in node.params:
++                source = node.get_parameter_source(name)  # type: ignore[arg-type]
++                value = node.params[name]  # type: ignore[index]
++
++                if (
++                    value is not UNSET
++                    and source is not None
++                    and source < ParameterSource.DEFAULT_MAP
++                ):
++                    return value
++
++            node = node.parent
++
++        return UNSET
++
+     def handle_parse_result(
+         self, ctx: Context, opts: cabc.Mapping[str, t.Any], args: list[str]
+     ) -> tuple[t.Any, list[str]]:

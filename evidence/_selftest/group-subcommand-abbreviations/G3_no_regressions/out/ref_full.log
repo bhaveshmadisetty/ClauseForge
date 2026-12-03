@@ -1,0 +1,1642 @@
+........................................................................ [  4%]
+.........FF............................................................. [  9%]
+.........................F........................x..................... [ 14%]
+..................F..................................................... [ 19%]
+............F........................................................F.. [ 24%]
+............FFFFFFFFFFFFF.FF............................................ [ 29%]
+........................................................................ [ 34%]
+........................................................................ [ 38%]
+........................................................................ [ 43%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 58%]
+..........................FFFFFFFF...................................... [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 73%]
+.....................sssssssssssssssssssss................ss............ [ 77%]
+........................................................................ [ 82%]
+........................................................................ [ 87%]
+........................................................................ [ 92%]
+........................................................................ [ 97%]
+......................................                                   [100%]
+=================================== FAILURES ===================================
+_____________________________ test_subcommand_help _____________________________
+
+runner = <click.testing.CliRunner object at 0x76c79360e4b0>
+
+    def test_subcommand_help(runner):
+        @click.group()
+        @click.argument("name")
+        @click.argument("val")
+        @click.option("--opt")
+        @click.pass_context
+        def cli(ctx, name, val, opt):
+            ctx.obj = dict(name=name, val=val)
+    
+        @cli.command()
+        @click.pass_obj
+        def cmd(obj):
+            click.echo(f"CMD for {obj['name']} with value {obj['val']}")
+    
+        result = runner.invoke(cli, ["foo", "bar", "cmd", "--help"])
+        assert not result.exception
+>       assert "Usage: cli NAME VAL cmd [OPTIONS]" in result.output
+E       AssertionError: assert 'Usage: cli NAME VAL cmd [OPTIONS]' in 'usage: cli NAME VAL cmd [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n'
+E        +  where 'usage: cli NAME VAL cmd [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
+
+tests/test_arguments.py:530: AssertionError
+_________________________ test_nested_subcommand_help __________________________
+
+runner = <click.testing.CliRunner object at 0x76c78dbb78f0>
+
+    def test_nested_subcommand_help(runner):
+        @click.group()
+        @click.argument("arg1")
+        @click.option("--opt1")
+        def cli(arg1, opt1):
+            pass
+    
+        @cli.group()
+        @click.argument("arg2")
+        @click.option("--opt2")
+        def cmd(arg2, opt2):
+            pass
+    
+        @cmd.command()
+        def subcmd():
+            click.echo("subcommand")
+    
+        result = runner.invoke(cli, ["arg1", "cmd", "arg2", "subcmd", "--help"])
+        assert not result.exception
+>       assert "Usage: cli ARG1 cmd ARG2 subcmd [OPTIONS]" in result.output
+E       AssertionError: assert 'Usage: cli ARG1 cmd ARG2 subcmd [OPTIONS]' in 'usage: cli ARG1 cmd ARG2 subcmd [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n'
+E        +  where 'usage: cli ARG1 cmd ARG2 subcmd [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
+
+tests/test_arguments.py:552: AssertionError
+__________________________ test_choice_argument_none ___________________________
+
+runner = <click.testing.CliRunner object at 0x76c78dab4440>
+
+    def test_choice_argument_none(runner):
+        @click.command()
+        @click.argument(
+            "method", type=click.Choice(["not-none", None], case_sensitive=False)
+        )
+        def cli(method: str | None):
+            assert isinstance(method, str) or method is None
+            click.echo(repr(method), nl=False)
+    
+        result = runner.invoke(cli, ["not-none"])
+        assert not result.exception
+        assert result.output == repr("not-none")
+    
+        result = runner.invoke(cli, ["none"])
+        assert not result.exception
+        assert result.output == repr(None)
+    
+        result = runner.invoke(cli, [])
+        assert result.exception
+        assert (
+            "Error: Missing argument '{not-none|none}'. "
+            "Choose from:\n\tnot-none,\n\tnone\n" in result.stderr
+        )
+    
+        result = runner.invoke(cli, ["--help"])
+>       assert result.output.startswith("Usage: cli [OPTIONS] {not-none|none}\n")
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x76c792d8afb0>('Usage: cli [OPTIONS] {not-none|none}\n')
+E        +    where <built-in method startswith of str object at 0x76c792d8afb0> = 'usage: cli [OPTIONS] {not-none|none}\n\nOptions:\n  --help  Show this message and exit.\n'.startswith
+E        +      where 'usage: cli [OPTIONS] {not-none|none}\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
+
+tests/test_basic.py:569: AssertionError
+_____________________ test_aliased_command_canonical_name ______________________
+
+runner = <click.testing.CliRunner object at 0x76c78da0dbe0>
+
+    def test_aliased_command_canonical_name(runner):
+        class AliasedGroup(click.Group):
+            def get_command(self, ctx, cmd_name):
+                return push
+    
+            def resolve_command(self, ctx, args):
+                _, command, args = super().resolve_command(ctx, args)
+                return command.name, command, args
+    
+        cli = AliasedGroup()
+    
+        @cli.command()
+        def push():
+            click.echo("push command")
+    
+        result = runner.invoke(cli, ["pu", "--help"])
+        assert not result.exception
+>       assert result.output.startswith("Usage: root push [OPTIONS]")
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x76c792db6730>('Usage: root push [OPTIONS]')
+E        +    where <built-in method startswith of str object at 0x76c792db6730> = 'usage: root push [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n'.startswith
+E        +      where 'usage: root push [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
+
+tests/test_commands.py:319: AssertionError
+_____________________________ test_no_state_leaks ______________________________
+
+runner = <click.testing.CliRunner object at 0x76c792bf1160>
+
+    def test_no_state_leaks(runner):
+        """Demonstrate state leaks with a specific case of the generic test above.
+    
+        Use a logger as a real-world example of a common fixture which, due to its global
+        nature, can leak state if not clean-up properly in a callback.
+        """
+        # Keeps track of callback calls.
+        called = []
+    
+        class DebugLoggerOption(Option):
+            """A custom option to set the name of the debug logger."""
+    
+            logger_name: str
+            """The ID of the logger to use."""
+    
+            def reset_loggers(self):
+                """Forces logger managed by the option to be reset to the default level."""
+                logger = logging.getLogger(self.logger_name)
+                logger.setLevel(logging.NOTSET)
+    
+                # Logger has been properly reset to its initial state.
+                assert logger.level == logging.NOTSET
+                assert logger.getEffectiveLevel() == logging.WARNING
+    
+                called.append(True)
+    
+            def set_level(self, ctx: Context, param: Parameter, value: str) -> None:
+                """Set the logger to DEBUG level."""
+                # Keep the logger name around so we can reset it later when winding down
+                # the option.
+                self.logger_name = value
+    
+                # Get the global logger object.
+                logger = logging.getLogger(self.logger_name)
+    
+                # Check pre-conditions: new logger is not set, but inherits its level from
+                # default <root> logger. That's the exact same state we are expecting our
+                # logger to be in after being messed with by the CLI.
+                assert logger.level == logging.NOTSET
+                assert logger.getEffectiveLevel() == logging.WARNING
+    
+                logger.setLevel(logging.DEBUG)
+                ctx.call_on_close(self.reset_loggers)
+                return value
+    
+            def __init__(self, *args, **kwargs) -> None:
+                kwargs.setdefault("callback", self.set_level)
+                super().__init__(*args, **kwargs)
+    
+        @click.command()
+        @click.option("--debug-logger-name", is_eager=True, cls=DebugLoggerOption)
+        @help_option()
+        @click.pass_context
+        def messing_with_logger(ctx, debug_logger_name):
+            # Introspect context to make sure logger name are aligned.
+            assert debug_logger_name == ctx.command.params[0].logger_name
+    
+            logger = logging.getLogger(debug_logger_name)
+    
+            # Logger's level has been properly set to DEBUG by DebugLoggerOption.
+            assert logger.level == logging.DEBUG
+            assert logger.getEffectiveLevel() == logging.DEBUG
+    
+            logger.debug("Blah blah blah")
+    
+            ctx.exit()
+    
+            click.echo("This will never be printed as we exited early")
+    
+        # Call the CLI to mess with the custom logger.
+        result = runner.invoke(
+            messing_with_logger, ["--debug-logger-name", "my_logger", "--help"]
+        )
+    
+        assert called == [True]
+    
+        # Check the custom logger has been reverted to it initial state by the option
+        # callback after being messed with by the CLI.
+        logger = logging.getLogger("my_logger")
+        assert logger.level == logging.NOTSET
+        assert logger.getEffectiveLevel() == logging.WARNING
+    
+        assert not result.exception
+>       assert result.output.startswith("Usage: messing-with-logger [OPTIONS]")
+E       AssertionError: assert False
+E        +  where False = <built-in method startswith of str object at 0x76c78db01f20>('Usage: messing-with-logger [OPTIONS]')
+E        +    where <built-in method startswith of str object at 0x76c78db01f20> = 'usage: messing-with-logger [OPTIONS]\n\nOptions:\n  --debug-logger-name TEXT\n  --help                    Show this message and exit.\n'.startswith
+E        +      where 'usage: messing-with-logger [OPTIONS]\n\nOptions:\n  --debug-logger-name TEXT\n  --help                    Show this message and exit.\n' = <Result okay>.output
+
+tests/test_context.py:519: AssertionError
+__________________ test_r2_subcommand_context_uses_full_name ___________________
+
+    def test_r2_subcommand_context_uses_full_name():
+        cli = _make_cli(["status", "build"])
+        result = CliRunner().invoke(cli, ["b", "--help"])
+        assert result.exit_code == 0, result.output
+>       assert "Usage: cli build [OPTIONS]" in result.output
+E       AssertionError: assert 'Usage: cli build [OPTIONS]' in 'group:build\nusage: cli build [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n'
+E        +  where 'group:build\nusage: cli build [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
+
+tests/test_feature_group_dispatch.py:62: AssertionError
+___________________________ test_basic_functionality ___________________________
+
+runner = <click.testing.CliRunner object at 0x76c78d8c4bc0>
+
+    def test_basic_functionality(runner):
+        @click.command()
+        def cli():
+            """First paragraph.
+    
+            This is a very long second
+            paragraph and not correctly
+            wrapped but it will be rewrapped.
+    
+            \b
+            This is
+            a paragraph
+            without rewrapping.
+    
+            \b
+            1
+             2
+              3
+    
+            And this is a paragraph
+            that will be rewrapped again.
+            """
+    
+        result = runner.invoke(cli, ["--help"], terminal_width=60)
+        assert not result.exception
+>       assert result.output.splitlines() == [
+            "Usage: cli [OPTIONS]",
+            "",
+            "  First paragraph.",
+            "",
+            "  This is a very long second paragraph and not correctly",
+            "  wrapped but it will be rewrapped.",
+            "",
+            "  This is",
+            "  a paragraph",
+            "  without rewrapping.",
+            "",
+            "  1",
+            "   2",
+            "    3",
+            "",
+            "  And this is a paragraph that will be rewrapped again.",
+            "",
+            "Options:",
+            "  --help  Show this message and exit.",
+        ]
+E       AssertionError: assert ['usage: cli ...rapped.', ...] == ['Usage: cli ...rapped.', ...]
+E         
+E         At index 0 diff: 'usage: cli [OPTIONS]' != 'Usage: cli [OPTIONS]'
+E         Use -v to get more diff
+
+tests/test_formatting.py:29: AssertionError
+______________________ test_wrapping_long_options_strings ______________________
+
+runner = <click.testing.CliRunner object at 0x76c792c531d0>
+
+    def test_wrapping_long_options_strings(runner):
+        @click.group()
+        def cli():
+            """Top level command"""
+    
+        @cli.group()
+        def a_very_long():
+            """Second level"""
+    
+        @a_very_long.command()
+        @click.argument("first")
+        @click.argument("second")
+        @click.argument("third")
+        @click.argument("fourth")
+        @click.argument("fifth")
+        @click.argument("sixth")
+        def command():
+            """A command."""
+    
+        # 54 is chosen as a length where the second line is one character
+        # longer than the maximum length.
+        result = runner.invoke(cli, ["a-very-long", "command", "--help"], terminal_width=54)
+        assert not result.exception
+>       assert result.output.splitlines() == [
+            "Usage: cli a-very-long command [OPTIONS] FIRST SECOND",
+            "                               THIRD FOURTH FIFTH",
+            "                               SIXTH",
+            "",
+            "  A command.",
+            "",
+            "Options:",
+            "  --help  Show this message and exit.",
+        ]
+E       AssertionError: assert ['usage: cli ...nd.', '', ...] == ['Usage: cli ...nd.', '', ...]
+E         
+E         At index 0 diff: 'usage: cli a-very-long command [OPTIONS] FIRST SECOND' != 'Usage: cli a-very-long command [OPTIONS] FIRST SECOND'
+E         Use -v to get more diff
+
+tests/test_formatting.py:75: AssertionError
+_______________________ test_wrapping_long_command_name ________________________
+
+runner = <click.testing.CliRunner object at 0x76c78d9a6180>
+
+    def test_wrapping_long_command_name(runner):
+        @click.group()
+        def cli():
+            """Top level command"""
+    
+        @cli.group()
+        def a_very_very_very_long():
+            """Second level"""
+    
+        @a_very_very_very_long.command()
+        @click.argument("first")
+        @click.argument("second")
+        @click.argument("third")
+        @click.argument("fourth")
+        @click.argument("fifth")
+        @click.argument("sixth")
+        def command():
+            """A command."""
+    
+        result = runner.invoke(
+            cli, ["a-very-very-very-long", "command", "--help"], terminal_width=54
+        )
+        assert not result.exception
+>       assert result.output.splitlines() == [
+            "Usage: cli a-very-very-very-long command ",
+            "           [OPTIONS] FIRST SECOND THIRD FOURTH FIFTH",
+            "           SIXTH",
+            "",
+            "  A command.",
+            "",
+            "Options:",
+            "  --help  Show this message and exit.",
+        ]
+E       AssertionError: assert ['usage: cli ...nd.', '', ...] == ['Usage: cli ...nd.', '', ...]
+E         
+E         At index 0 diff: 'usage: cli a-very-very-very-long command ' != 'Usage: cli a-very-very-very-long command '
+E         Use -v to get more diff
+
+tests/test_formatting.py:110: AssertionError
+_______________________ test_formatting_empty_help_lines _______________________
+
+runner = <click.testing.CliRunner object at 0x76c78d9a7890>
+
+    def test_formatting_empty_help_lines(runner):
+        @click.command()
+        def cli():
+            # fmt: off
+            """Top level command
+    
+            """
+            # fmt: on
+    
+        result = runner.invoke(cli, ["--help"])
+        assert not result.exception
+>       assert result.output.splitlines() == [
+            "Usage: cli [OPTIONS]",
+            "",
+            "  Top level command",
+            "",
+            "",
+            "",
+            "Options:",
+            "  --help  Show this message and exit.",
+        ]
+E       AssertionError: assert ['usage: cli ..., '', '', ...] == ['Usage: cli ..., '', '', ...]
+E         
+E         At index 0 diff: 'usage: cli [OPTIONS]' != 'Usage: cli [OPTIONS]'
+E         Use -v to get more diff
+
+tests/test_formatting.py:133: AssertionError
+_________________________ test_formatting_usage_error __________________________
+
+runner = <click.testing.CliRunner object at 0x76c78d9a5e20>
+
+    def test_formatting_usage_error(runner):
+        @click.command()
+        @click.argument("arg")
+        def cmd(arg):
+            click.echo(f"arg:{arg}")
+    
+        result = runner.invoke(cmd, [])
+        assert result.exit_code == 2
+>       assert result.output.splitlines() == [
+            "Usage: cmd [OPTIONS] ARG",
+            "Try 'cmd --help' for help.",
+            "",
+            "Error: Missing argument 'ARG'.",
+        ]
+E       assert ['usage: cmd ...ument 'ARG'."] == ['Usage: cmd ...ument 'ARG'."]
+E         
+E         At index 0 diff: 'usage: cmd [OPTIONS] ARG' != 'Usage: cmd [OPTIONS] ARG'
+E         Use -v to get more diff
+
+tests/test_formatting.py:153: AssertionError
+_______________ test_formatting_usage_error_metavar_missing_arg ________________
+
+runner = <click.testing.CliRunner object at 0x76c78d9a75f0>
+
+    def test_formatting_usage_error_metavar_missing_arg(runner):
+        """
+        :author: @r-m-n
+        Including attribution to #612
+        """
+    
+        @click.command()
+        @click.argument("arg", metavar="metavar")
+        def cmd(arg):
+            pass
+    
+        result = runner.invoke(cmd, [])
+        assert result.exit_code == 2
+>       assert result.output.splitlines() == [
+            "Usage: cmd [OPTIONS] metavar",
+            "Try 'cmd --help' for help.",
+            "",
+            "Error: Missing argument 'metavar'.",
+        ]
+E       assert ['usage: cmd ...t 'metavar'."] == ['Usage: cmd ...t 'metavar'."]
+E         
+E         At index 0 diff: 'usage: cmd [OPTIONS] metavar' != 'Usage: cmd [OPTIONS] metavar'
+E         Use -v to get more diff
+
+tests/test_formatting.py:174: AssertionError
+_________________ test_formatting_usage_error_metavar_bad_arg __________________
+
+runner = <click.testing.CliRunner object at 0x76c78d9b5790>
+
+    def test_formatting_usage_error_metavar_bad_arg(runner):
+        @click.command()
+        @click.argument("arg", type=click.INT, metavar="metavar")
+        def cmd(arg):
+            pass
+    
+        result = runner.invoke(cmd, ["3.14"])
+        assert result.exit_code == 2
+>       assert result.output.splitlines() == [
+            "Usage: cmd [OPTIONS] metavar",
+            "Try 'cmd --help' for help.",
+            "",
+            "Error: Invalid value for 'metavar': '3.14' is not a valid integer.",
+        ]
+E       AssertionError: assert ['usage: cmd ...lid integer.'] == ['Usage: cmd ...lid integer.']
+E         
+E         At index 0 diff: 'usage: cmd [OPTIONS] metavar' != 'Usage: cmd [OPTIONS] metavar'
+E         Use -v to get more diff
+
+tests/test_formatting.py:190: AssertionError
+______________________ test_formatting_usage_error_nested ______________________
+
+runner = <click.testing.CliRunner object at 0x76c78d9b6630>
+
+    def test_formatting_usage_error_nested(runner):
+        @click.group()
+        def cmd():
+            pass
+    
+        @cmd.command()
+        @click.argument("bar")
+        def foo(bar):
+            click.echo(f"foo:{bar}")
+    
+        result = runner.invoke(cmd, ["foo"])
+        assert result.exit_code == 2
+>       assert result.output.splitlines() == [
+            "Usage: cmd foo [OPTIONS] BAR",
+            "Try 'cmd foo --help' for help.",
+            "",
+            "Error: Missing argument 'BAR'.",
+        ]
+E       assert ['usage: cmd ...ument 'BAR'."] == ['Usage: cmd ...ument 'BAR'."]
+E         
+E         At index 0 diff: 'usage: cmd foo [OPTIONS] BAR' != 'Usage: cmd foo [OPTIONS] BAR'
+E         Use -v to get more diff
+
+tests/test_formatting.py:210: AssertionError
+_____________________ test_formatting_usage_error_no_help ______________________
+
+runner = <click.testing.CliRunner object at 0x76c78d9b7650>
+
+    def test_formatting_usage_error_no_help(runner):
+        @click.command(add_help_option=False)
+        @click.argument("arg")
+        def cmd(arg):
+            click.echo(f"arg:{arg}")
+    
+        result = runner.invoke(cmd, [])
+        assert result.exit_code == 2
+>       assert result.output.splitlines() == [
+            "Usage: cmd [OPTIONS] ARG",
+            "",
+            "Error: Missing argument 'ARG'.",
+        ]
+E       assert ['usage: cmd ...ument 'ARG'."] == ['Usage: cmd ...ument 'ARG'."]
+E         
+E         At index 0 diff: 'usage: cmd [OPTIONS] ARG' != 'Usage: cmd [OPTIONS] ARG'
+E         Use -v to get more diff
+
+tests/test_formatting.py:226: AssertionError
+______________________ test_formatting_usage_custom_help _______________________
+
+runner = <click.testing.CliRunner object at 0x76c78d9b5ca0>
+
+    def test_formatting_usage_custom_help(runner):
+        @click.command(context_settings=dict(help_option_names=["--man"]))
+        @click.argument("arg")
+        def cmd(arg):
+            click.echo(f"arg:{arg}")
+    
+        result = runner.invoke(cmd, [])
+        assert result.exit_code == 2
+>       assert result.output.splitlines() == [
+            "Usage: cmd [OPTIONS] ARG",
+            "Try 'cmd --man' for help.",
+            "",
+            "Error: Missing argument 'ARG'.",
+        ]
+E       assert ['usage: cmd ...ument 'ARG'."] == ['Usage: cmd ...ument 'ARG'."]
+E         
+E         At index 0 diff: 'usage: cmd [OPTIONS] ARG' != 'Usage: cmd [OPTIONS] ARG'
+E         Use -v to get more diff
+
+tests/test_formatting.py:241: AssertionError
+_____________________ test_formatting_custom_type_metavar ______________________
+
+runner = <click.testing.CliRunner object at 0x76c78d9a7650>
+
+    def test_formatting_custom_type_metavar(runner):
+        class MyType(click.ParamType):
+            def get_metavar(self, param: click.Parameter, ctx: click.Context):
+                return "MY_TYPE"
+    
+        @click.command("foo")
+        @click.help_option()
+        @click.argument("param", type=MyType())
+        def cmd(param):
+            pass
+    
+        result = runner.invoke(cmd, "--help")
+        assert not result.exception
+>       assert result.output.splitlines() == [
+            "Usage: foo [OPTIONS] MY_TYPE",
+            "",
+            "Options:",
+            "  --help  Show this message and exit.",
+        ]
+E       AssertionError: assert ['usage: foo ...ge and exit.'] == ['Usage: foo ...ge and exit.']
+E         
+E         At index 0 diff: 'usage: foo [OPTIONS] MY_TYPE' != 'Usage: foo [OPTIONS] MY_TYPE'
+E         Use -v to get more diff
+
+tests/test_formatting.py:262: AssertionError
+__________________________ test_truncating_docstring ___________________________
+
+runner = <click.testing.CliRunner object at 0x76c78d9a72f0>
+
+    def test_truncating_docstring(runner):
+        @click.command()
+        @click.pass_context
+        def cli(ctx):
+            """First paragraph.
+    
+            This is a very long second
+            paragraph and not correctly
+            wrapped but it will be rewrapped.
+            \f
+    
+            :param click.core.Context ctx: Click context.
+            """
+    
+        result = runner.invoke(cli, ["--help"], terminal_width=60)
+        assert not result.exception
+>       assert result.output.splitlines() == [
+            "Usage: cli [OPTIONS]",
+            "",
+            "  First paragraph.",
+            "",
+            "  This is a very long second paragraph and not correctly",
+            "  wrapped but it will be rewrapped.",
+            "",
+            "Options:",
+            "  --help  Show this message and exit.",
+        ]
+E       AssertionError: assert ['usage: cli ...rapped.', ...] == ['Usage: cli ...rapped.', ...]
+E         
+E         At index 0 diff: 'usage: cli [OPTIONS]' != 'Usage: cli [OPTIONS]'
+E         Use -v to get more diff
+
+tests/test_formatting.py:286: AssertionError
+______________________ test_truncating_docstring_no_help _______________________
+
+runner = <click.testing.CliRunner object at 0x76c78d9a6870>
+
+    def test_truncating_docstring_no_help(runner):
+        @click.command()
+        @click.pass_context
+        def cli(ctx):
+            """
+            \f
+    
+            This text should be truncated.
+            """
+    
+        result = runner.invoke(cli, ["--help"], terminal_width=60)
+        assert not result.exception
+>       assert result.output.splitlines() == [
+            "Usage: cli [OPTIONS]",
+            "",
+            "Options:",
+            "  --help  Show this message and exit.",
+        ]
+E       AssertionError: assert ['usage: cli ...ge and exit.'] == ['Usage: cli ...ge and exit.']
+E         
+E         At index 0 diff: 'usage: cli [OPTIONS]' != 'Usage: cli [OPTIONS]'
+E         Use -v to get more diff
+
+tests/test_formatting.py:311: AssertionError
+___________________________ test_global_show_default ___________________________
+
+runner = <click.testing.CliRunner object at 0x76c78d9a6d20>
+
+    def test_global_show_default(runner):
+        @click.command(context_settings=dict(show_default=True))
+        @click.option("-f", "in_file", default="out.txt", help="Output file name")
+        def cli():
+            pass
+    
+        result = runner.invoke(cli, ["--help"])
+        # the default to "--help" is not shown because it is False
+>       assert result.output.splitlines() == [
+            "Usage: cli [OPTIONS]",
+            "",
+            "Options:",
+            "  -f TEXT  Output file name  [default: out.txt]",
+            "  --help   Show this message and exit.",
+        ]
+E       AssertionError: assert ['usage: cli ...ge and exit.'] == ['Usage: cli ...ge and exit.']
+E         
+E         At index 0 diff: 'usage: cli [OPTIONS]' != 'Usage: cli [OPTIONS]'
+E         Use -v to get more diff
+
+tests/test_formatting.py:346: AssertionError
+__________________ test_formatting_with_options_metavar_empty __________________
+
+runner = <click.testing.CliRunner object at 0x76c78d9a5220>
+
+    def test_formatting_with_options_metavar_empty(runner):
+        cli = click.Command("cli", options_metavar="", params=[click.Argument(["var"])])
+        result = runner.invoke(cli, ["--help"])
+>       assert "Usage: cli VAR\n" in result.output
+E       AssertionError: assert 'Usage: cli VAR\n' in 'usage: cli VAR\n\nOptions:\n  --help  Show this message and exit.\n'
+E        +  where 'usage: cli VAR\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
+
+tests/test_formatting.py:358: AssertionError
+_ test_dual_options_custom_type_sentinel_flag_value[args5-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got unexpected extra argument (.+)\\n-sentinel0] _
+
+runner = <click.testing.CliRunner object at 0x76c78d72ad80>
+sentinel = <object object at 0x76c79439b670>
+args = ['--no-config', '/tmp/tmpaw50i_vh']
+expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got unexpected extra argument (.+)\\n")
+
+    @pytest.mark.parametrize("sentinel", (OBJECT_SENTINEL, EnumSentinel.FALSY_SENTINEL))
+    @pytest.mark.parametrize(
+        ("args", "expected"),
+        (
+            # Option default to None.
+            ([], None),
+            # Config has no default value, and no flag value, so it requires an argument.
+            (
+                ["--config"],
+                re.compile(re.escape("Error: Option '--config' requires an argument.\n")),
+            ),
+            (
+                ["--no-config", "--config"],
+                re.compile(re.escape("Error: Option '--config' requires an argument.\n")),
+            ),
+            # Passing --no-config defaults to the sentinel value because of the flag_value,
+            # and then the custom type receives that sentinel and returns a message.
+            (["--no-config"], "No configuration file provided."),
+            # Passing --config with an argument returns the file path.
+            (["--config", "foo.conf"], "foo.conf"),
+            # An argument is not allowed for --no-config, so it raises an error.
+            (
+                ["--no-config", "foo.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Got unexpected extra argument (.+)\n"
+                ),
+            ),
+            # Passing --config with an argument that does not exist raises an error.
+            (
+                ["--config", "random-file.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File 'random-file.conf' does not exist.\n"
+                ),
+            ),
+            (
+                ["--config", "--no-config"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File '--no-config' does not exist.\n"
+                ),
+            ),
+            (
+                ["--config", "--no-config", "foo.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File '--no-config' does not exist.\n"
+                ),
+            ),
+            # --config is passed last and overrides the --no-config option.
+            (["--no-config", "--config", "foo.conf"], "foo.conf"),
+        ),
+    )
+    def test_dual_options_custom_type_sentinel_flag_value(runner, sentinel, args, expected):
+        """Check that an object-based sentinel, used as a flag value, is returned as-is
+        to a custom type that is shared by two options, competing for the same variable
+        name.
+    
+        A reproduction of
+        https://github.com/pallets/click/issues/3024#issuecomment-3146511356
+        """
+    
+        class ConfigParamType(click.ParamType):
+            """A custom type that accepts a file path or a sentinel value."""
+    
+            def convert(self, value, param, ctx):
+                if value is sentinel:
+                    return "No configuration file provided."
+                else:
+                    return click.Path(exists=True, dir_okay=False).convert(
+                        value, param, ctx
+                    )
+    
+        @click.command()
+        @click.option("-c", "--config", type=ConfigParamType())
+        @click.option("--no-config", "config", flag_value=sentinel, type=ConfigParamType())
+        def main(config):
+            click.echo(repr(config), nl=False)
+    
+        with tempfile.NamedTemporaryFile(mode="w") as named_tempfile:
+            if "foo.conf" in args:
+                named_tempfile.write("Blah blah")
+                named_tempfile.flush()
+                args = [named_tempfile.name if a == "foo.conf" else a for a in args]
+    
+            result = runner.invoke(main, args)
+    
+            if isinstance(expected, re.Pattern):
+>               assert re.match(expected, result.output)
+E               assert None
+E                +  where None = <function match at 0x76c7941f3920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got unexpected extra argument (.+)\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Got unexpected extra argument (/tmp/tmpaw50i_vh)\n")
+E                +    where <function match at 0x76c7941f3920> = re.match
+E                +    and   "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Got unexpected extra argument (/tmp/tmpaw50i_vh)\n" = <Result SystemExit(2)>.output
+
+tests/test_options.py:2053: AssertionError
+_ test_dual_options_custom_type_sentinel_flag_value[args5-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got unexpected extra argument (.+)\\n-EnumSentinel.FALSY_SENTINEL] _
+
+runner = <click.testing.CliRunner object at 0x76c78d757830>
+sentinel = <EnumSentinel.FALSY_SENTINEL: <object object at 0x76c792bb8030>>
+args = ['--no-config', '/tmp/tmp30icosau']
+expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got unexpected extra argument (.+)\\n")
+
+    @pytest.mark.parametrize("sentinel", (OBJECT_SENTINEL, EnumSentinel.FALSY_SENTINEL))
+    @pytest.mark.parametrize(
+        ("args", "expected"),
+        (
+            # Option default to None.
+            ([], None),
+            # Config has no default value, and no flag value, so it requires an argument.
+            (
+                ["--config"],
+                re.compile(re.escape("Error: Option '--config' requires an argument.\n")),
+            ),
+            (
+                ["--no-config", "--config"],
+                re.compile(re.escape("Error: Option '--config' requires an argument.\n")),
+            ),
+            # Passing --no-config defaults to the sentinel value because of the flag_value,
+            # and then the custom type receives that sentinel and returns a message.
+            (["--no-config"], "No configuration file provided."),
+            # Passing --config with an argument returns the file path.
+            (["--config", "foo.conf"], "foo.conf"),
+            # An argument is not allowed for --no-config, so it raises an error.
+            (
+                ["--no-config", "foo.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Got unexpected extra argument (.+)\n"
+                ),
+            ),
+            # Passing --config with an argument that does not exist raises an error.
+            (
+                ["--config", "random-file.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File 'random-file.conf' does not exist.\n"
+                ),
+            ),
+            (
+                ["--config", "--no-config"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File '--no-config' does not exist.\n"
+                ),
+            ),
+            (
+                ["--config", "--no-config", "foo.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File '--no-config' does not exist.\n"
+                ),
+            ),
+            # --config is passed last and overrides the --no-config option.
+            (["--no-config", "--config", "foo.conf"], "foo.conf"),
+        ),
+    )
+    def test_dual_options_custom_type_sentinel_flag_value(runner, sentinel, args, expected):
+        """Check that an object-based sentinel, used as a flag value, is returned as-is
+        to a custom type that is shared by two options, competing for the same variable
+        name.
+    
+        A reproduction of
+        https://github.com/pallets/click/issues/3024#issuecomment-3146511356
+        """
+    
+        class ConfigParamType(click.ParamType):
+            """A custom type that accepts a file path or a sentinel value."""
+    
+            def convert(self, value, param, ctx):
+                if value is sentinel:
+                    return "No configuration file provided."
+                else:
+                    return click.Path(exists=True, dir_okay=False).convert(
+                        value, param, ctx
+                    )
+    
+        @click.command()
+        @click.option("-c", "--config", type=ConfigParamType())
+        @click.option("--no-config", "config", flag_value=sentinel, type=ConfigParamType())
+        def main(config):
+            click.echo(repr(config), nl=False)
+    
+        with tempfile.NamedTemporaryFile(mode="w") as named_tempfile:
+            if "foo.conf" in args:
+                named_tempfile.write("Blah blah")
+                named_tempfile.flush()
+                args = [named_tempfile.name if a == "foo.conf" else a for a in args]
+    
+            result = runner.invoke(main, args)
+    
+            if isinstance(expected, re.Pattern):
+>               assert re.match(expected, result.output)
+E               assert None
+E                +  where None = <function match at 0x76c7941f3920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got unexpected extra argument (.+)\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Got unexpected extra argument (/tmp/tmp30icosau)\n")
+E                +    where <function match at 0x76c7941f3920> = re.match
+E                +    and   "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Got unexpected extra argument (/tmp/tmp30icosau)\n" = <Result SystemExit(2)>.output
+
+tests/test_options.py:2053: AssertionError
+_ test_dual_options_custom_type_sentinel_flag_value[args6-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\\n-sentinel0] _
+
+runner = <click.testing.CliRunner object at 0x76c78d7578c0>
+sentinel = <object object at 0x76c79439b670>
+args = ['--config', 'random-file.conf']
+expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\\n")
+
+    @pytest.mark.parametrize("sentinel", (OBJECT_SENTINEL, EnumSentinel.FALSY_SENTINEL))
+    @pytest.mark.parametrize(
+        ("args", "expected"),
+        (
+            # Option default to None.
+            ([], None),
+            # Config has no default value, and no flag value, so it requires an argument.
+            (
+                ["--config"],
+                re.compile(re.escape("Error: Option '--config' requires an argument.\n")),
+            ),
+            (
+                ["--no-config", "--config"],
+                re.compile(re.escape("Error: Option '--config' requires an argument.\n")),
+            ),
+            # Passing --no-config defaults to the sentinel value because of the flag_value,
+            # and then the custom type receives that sentinel and returns a message.
+            (["--no-config"], "No configuration file provided."),
+            # Passing --config with an argument returns the file path.
+            (["--config", "foo.conf"], "foo.conf"),
+            # An argument is not allowed for --no-config, so it raises an error.
+            (
+                ["--no-config", "foo.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Got unexpected extra argument (.+)\n"
+                ),
+            ),
+            # Passing --config with an argument that does not exist raises an error.
+            (
+                ["--config", "random-file.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File 'random-file.conf' does not exist.\n"
+                ),
+            ),
+            (
+                ["--config", "--no-config"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File '--no-config' does not exist.\n"
+                ),
+            ),
+            (
+                ["--config", "--no-config", "foo.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File '--no-config' does not exist.\n"
+                ),
+            ),
+            # --config is passed last and overrides the --no-config option.
+            (["--no-config", "--config", "foo.conf"], "foo.conf"),
+        ),
+    )
+    def test_dual_options_custom_type_sentinel_flag_value(runner, sentinel, args, expected):
+        """Check that an object-based sentinel, used as a flag value, is returned as-is
+        to a custom type that is shared by two options, competing for the same variable
+        name.
+    
+        A reproduction of
+        https://github.com/pallets/click/issues/3024#issuecomment-3146511356
+        """
+    
+        class ConfigParamType(click.ParamType):
+            """A custom type that accepts a file path or a sentinel value."""
+    
+            def convert(self, value, param, ctx):
+                if value is sentinel:
+                    return "No configuration file provided."
+                else:
+                    return click.Path(exists=True, dir_okay=False).convert(
+                        value, param, ctx
+                    )
+    
+        @click.command()
+        @click.option("-c", "--config", type=ConfigParamType())
+        @click.option("--no-config", "config", flag_value=sentinel, type=ConfigParamType())
+        def main(config):
+            click.echo(repr(config), nl=False)
+    
+        with tempfile.NamedTemporaryFile(mode="w") as named_tempfile:
+            if "foo.conf" in args:
+                named_tempfile.write("Blah blah")
+                named_tempfile.flush()
+                args = [named_tempfile.name if a == "foo.conf" else a for a in args]
+    
+            result = runner.invoke(main, args)
+    
+            if isinstance(expected, re.Pattern):
+>               assert re.match(expected, result.output)
+E               assert None
+E                +  where None = <function match at 0x76c7941f3920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\n")
+E                +    where <function match at 0x76c7941f3920> = re.match
+E                +    and   "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\n" = <Result SystemExit(2)>.output
+
+tests/test_options.py:2053: AssertionError
+_ test_dual_options_custom_type_sentinel_flag_value[args6-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\\n-EnumSentinel.FALSY_SENTINEL] _
+
+runner = <click.testing.CliRunner object at 0x76c78d7b3290>
+sentinel = <EnumSentinel.FALSY_SENTINEL: <object object at 0x76c792bb8030>>
+args = ['--config', 'random-file.conf']
+expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\\n")
+
+    @pytest.mark.parametrize("sentinel", (OBJECT_SENTINEL, EnumSentinel.FALSY_SENTINEL))
+    @pytest.mark.parametrize(
+        ("args", "expected"),
+        (
+            # Option default to None.
+            ([], None),
+            # Config has no default value, and no flag value, so it requires an argument.
+            (
+                ["--config"],
+                re.compile(re.escape("Error: Option '--config' requires an argument.\n")),
+            ),
+            (
+                ["--no-config", "--config"],
+                re.compile(re.escape("Error: Option '--config' requires an argument.\n")),
+            ),
+            # Passing --no-config defaults to the sentinel value because of the flag_value,
+            # and then the custom type receives that sentinel and returns a message.
+            (["--no-config"], "No configuration file provided."),
+            # Passing --config with an argument returns the file path.
+            (["--config", "foo.conf"], "foo.conf"),
+            # An argument is not allowed for --no-config, so it raises an error.
+            (
+                ["--no-config", "foo.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Got unexpected extra argument (.+)\n"
+                ),
+            ),
+            # Passing --config with an argument that does not exist raises an error.
+            (
+                ["--config", "random-file.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File 'random-file.conf' does not exist.\n"
+                ),
+            ),
+            (
+                ["--config", "--no-config"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File '--no-config' does not exist.\n"
+                ),
+            ),
+            (
+                ["--config", "--no-config", "foo.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File '--no-config' does not exist.\n"
+                ),
+            ),
+            # --config is passed last and overrides the --no-config option.
+            (["--no-config", "--config", "foo.conf"], "foo.conf"),
+        ),
+    )
+    def test_dual_options_custom_type_sentinel_flag_value(runner, sentinel, args, expected):
+        """Check that an object-based sentinel, used as a flag value, is returned as-is
+        to a custom type that is shared by two options, competing for the same variable
+        name.
+    
+        A reproduction of
+        https://github.com/pallets/click/issues/3024#issuecomment-3146511356
+        """
+    
+        class ConfigParamType(click.ParamType):
+            """A custom type that accepts a file path or a sentinel value."""
+    
+            def convert(self, value, param, ctx):
+                if value is sentinel:
+                    return "No configuration file provided."
+                else:
+                    return click.Path(exists=True, dir_okay=False).convert(
+                        value, param, ctx
+                    )
+    
+        @click.command()
+        @click.option("-c", "--config", type=ConfigParamType())
+        @click.option("--no-config", "config", flag_value=sentinel, type=ConfigParamType())
+        def main(config):
+            click.echo(repr(config), nl=False)
+    
+        with tempfile.NamedTemporaryFile(mode="w") as named_tempfile:
+            if "foo.conf" in args:
+                named_tempfile.write("Blah blah")
+                named_tempfile.flush()
+                args = [named_tempfile.name if a == "foo.conf" else a for a in args]
+    
+            result = runner.invoke(main, args)
+    
+            if isinstance(expected, re.Pattern):
+>               assert re.match(expected, result.output)
+E               assert None
+E                +  where None = <function match at 0x76c7941f3920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\n")
+E                +    where <function match at 0x76c7941f3920> = re.match
+E                +    and   "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\n" = <Result SystemExit(2)>.output
+
+tests/test_options.py:2053: AssertionError
+_ test_dual_options_custom_type_sentinel_flag_value[args7-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-sentinel0] _
+
+runner = <click.testing.CliRunner object at 0x76c78d7b1ee0>
+sentinel = <object object at 0x76c79439b670>, args = ['--config', '--no-config']
+expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n")
+
+    @pytest.mark.parametrize("sentinel", (OBJECT_SENTINEL, EnumSentinel.FALSY_SENTINEL))
+    @pytest.mark.parametrize(
+        ("args", "expected"),
+        (
+            # Option default to None.
+            ([], None),
+            # Config has no default value, and no flag value, so it requires an argument.
+            (
+                ["--config"],
+                re.compile(re.escape("Error: Option '--config' requires an argument.\n")),
+            ),
+            (
+                ["--no-config", "--config"],
+                re.compile(re.escape("Error: Option '--config' requires an argument.\n")),
+            ),
+            # Passing --no-config defaults to the sentinel value because of the flag_value,
+            # and then the custom type receives that sentinel and returns a message.
+            (["--no-config"], "No configuration file provided."),
+            # Passing --config with an argument returns the file path.
+            (["--config", "foo.conf"], "foo.conf"),
+            # An argument is not allowed for --no-config, so it raises an error.
+            (
+                ["--no-config", "foo.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Got unexpected extra argument (.+)\n"
+                ),
+            ),
+            # Passing --config with an argument that does not exist raises an error.
+            (
+                ["--config", "random-file.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File 'random-file.conf' does not exist.\n"
+                ),
+            ),
+            (
+                ["--config", "--no-config"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File '--no-config' does not exist.\n"
+                ),
+            ),
+            (
+                ["--config", "--no-config", "foo.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File '--no-config' does not exist.\n"
+                ),
+            ),
+            # --config is passed last and overrides the --no-config option.
+            (["--no-config", "--config", "foo.conf"], "foo.conf"),
+        ),
+    )
+    def test_dual_options_custom_type_sentinel_flag_value(runner, sentinel, args, expected):
+        """Check that an object-based sentinel, used as a flag value, is returned as-is
+        to a custom type that is shared by two options, competing for the same variable
+        name.
+    
+        A reproduction of
+        https://github.com/pallets/click/issues/3024#issuecomment-3146511356
+        """
+    
+        class ConfigParamType(click.ParamType):
+            """A custom type that accepts a file path or a sentinel value."""
+    
+            def convert(self, value, param, ctx):
+                if value is sentinel:
+                    return "No configuration file provided."
+                else:
+                    return click.Path(exists=True, dir_okay=False).convert(
+                        value, param, ctx
+                    )
+    
+        @click.command()
+        @click.option("-c", "--config", type=ConfigParamType())
+        @click.option("--no-config", "config", flag_value=sentinel, type=ConfigParamType())
+        def main(config):
+            click.echo(repr(config), nl=False)
+    
+        with tempfile.NamedTemporaryFile(mode="w") as named_tempfile:
+            if "foo.conf" in args:
+                named_tempfile.write("Blah blah")
+                named_tempfile.flush()
+                args = [named_tempfile.name if a == "foo.conf" else a for a in args]
+    
+            result = runner.invoke(main, args)
+    
+            if isinstance(expected, re.Pattern):
+>               assert re.match(expected, result.output)
+E               assert None
+E                +  where None = <function match at 0x76c7941f3920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n")
+E                +    where <function match at 0x76c7941f3920> = re.match
+E                +    and   "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n" = <Result SystemExit(2)>.output
+
+tests/test_options.py:2053: AssertionError
+_ test_dual_options_custom_type_sentinel_flag_value[args7-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-EnumSentinel.FALSY_SENTINEL] _
+
+runner = <click.testing.CliRunner object at 0x76c78d7b1df0>
+sentinel = <EnumSentinel.FALSY_SENTINEL: <object object at 0x76c792bb8030>>
+args = ['--config', '--no-config']
+expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n")
+
+    @pytest.mark.parametrize("sentinel", (OBJECT_SENTINEL, EnumSentinel.FALSY_SENTINEL))
+    @pytest.mark.parametrize(
+        ("args", "expected"),
+        (
+            # Option default to None.
+            ([], None),
+            # Config has no default value, and no flag value, so it requires an argument.
+            (
+                ["--config"],
+                re.compile(re.escape("Error: Option '--config' requires an argument.\n")),
+            ),
+            (
+                ["--no-config", "--config"],
+                re.compile(re.escape("Error: Option '--config' requires an argument.\n")),
+            ),
+            # Passing --no-config defaults to the sentinel value because of the flag_value,
+            # and then the custom type receives that sentinel and returns a message.
+            (["--no-config"], "No configuration file provided."),
+            # Passing --config with an argument returns the file path.
+            (["--config", "foo.conf"], "foo.conf"),
+            # An argument is not allowed for --no-config, so it raises an error.
+            (
+                ["--no-config", "foo.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Got unexpected extra argument (.+)\n"
+                ),
+            ),
+            # Passing --config with an argument that does not exist raises an error.
+            (
+                ["--config", "random-file.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File 'random-file.conf' does not exist.\n"
+                ),
+            ),
+            (
+                ["--config", "--no-config"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File '--no-config' does not exist.\n"
+                ),
+            ),
+            (
+                ["--config", "--no-config", "foo.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File '--no-config' does not exist.\n"
+                ),
+            ),
+            # --config is passed last and overrides the --no-config option.
+            (["--no-config", "--config", "foo.conf"], "foo.conf"),
+        ),
+    )
+    def test_dual_options_custom_type_sentinel_flag_value(runner, sentinel, args, expected):
+        """Check that an object-based sentinel, used as a flag value, is returned as-is
+        to a custom type that is shared by two options, competing for the same variable
+        name.
+    
+        A reproduction of
+        https://github.com/pallets/click/issues/3024#issuecomment-3146511356
+        """
+    
+        class ConfigParamType(click.ParamType):
+            """A custom type that accepts a file path or a sentinel value."""
+    
+            def convert(self, value, param, ctx):
+                if value is sentinel:
+                    return "No configuration file provided."
+                else:
+                    return click.Path(exists=True, dir_okay=False).convert(
+                        value, param, ctx
+                    )
+    
+        @click.command()
+        @click.option("-c", "--config", type=ConfigParamType())
+        @click.option("--no-config", "config", flag_value=sentinel, type=ConfigParamType())
+        def main(config):
+            click.echo(repr(config), nl=False)
+    
+        with tempfile.NamedTemporaryFile(mode="w") as named_tempfile:
+            if "foo.conf" in args:
+                named_tempfile.write("Blah blah")
+                named_tempfile.flush()
+                args = [named_tempfile.name if a == "foo.conf" else a for a in args]
+    
+            result = runner.invoke(main, args)
+    
+            if isinstance(expected, re.Pattern):
+>               assert re.match(expected, result.output)
+E               assert None
+E                +  where None = <function match at 0x76c7941f3920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n")
+E                +    where <function match at 0x76c7941f3920> = re.match
+E                +    and   "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n" = <Result SystemExit(2)>.output
+
+tests/test_options.py:2053: AssertionError
+_ test_dual_options_custom_type_sentinel_flag_value[args8-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-sentinel0] _
+
+runner = <click.testing.CliRunner object at 0x76c78d7b3260>
+sentinel = <object object at 0x76c79439b670>
+args = ['--config', '--no-config', '/tmp/tmp34igp8we']
+expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n")
+
+    @pytest.mark.parametrize("sentinel", (OBJECT_SENTINEL, EnumSentinel.FALSY_SENTINEL))
+    @pytest.mark.parametrize(
+        ("args", "expected"),
+        (
+            # Option default to None.
+            ([], None),
+            # Config has no default value, and no flag value, so it requires an argument.
+            (
+                ["--config"],
+                re.compile(re.escape("Error: Option '--config' requires an argument.\n")),
+            ),
+            (
+                ["--no-config", "--config"],
+                re.compile(re.escape("Error: Option '--config' requires an argument.\n")),
+            ),
+            # Passing --no-config defaults to the sentinel value because of the flag_value,
+            # and then the custom type receives that sentinel and returns a message.
+            (["--no-config"], "No configuration file provided."),
+            # Passing --config with an argument returns the file path.
+            (["--config", "foo.conf"], "foo.conf"),
+            # An argument is not allowed for --no-config, so it raises an error.
+            (
+                ["--no-config", "foo.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Got unexpected extra argument (.+)\n"
+                ),
+            ),
+            # Passing --config with an argument that does not exist raises an error.
+            (
+                ["--config", "random-file.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File 'random-file.conf' does not exist.\n"
+                ),
+            ),
+            (
+                ["--config", "--no-config"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File '--no-config' does not exist.\n"
+                ),
+            ),
+            (
+                ["--config", "--no-config", "foo.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File '--no-config' does not exist.\n"
+                ),
+            ),
+            # --config is passed last and overrides the --no-config option.
+            (["--no-config", "--config", "foo.conf"], "foo.conf"),
+        ),
+    )
+    def test_dual_options_custom_type_sentinel_flag_value(runner, sentinel, args, expected):
+        """Check that an object-based sentinel, used as a flag value, is returned as-is
+        to a custom type that is shared by two options, competing for the same variable
+        name.
+    
+        A reproduction of
+        https://github.com/pallets/click/issues/3024#issuecomment-3146511356
+        """
+    
+        class ConfigParamType(click.ParamType):
+            """A custom type that accepts a file path or a sentinel value."""
+    
+            def convert(self, value, param, ctx):
+                if value is sentinel:
+                    return "No configuration file provided."
+                else:
+                    return click.Path(exists=True, dir_okay=False).convert(
+                        value, param, ctx
+                    )
+    
+        @click.command()
+        @click.option("-c", "--config", type=ConfigParamType())
+        @click.option("--no-config", "config", flag_value=sentinel, type=ConfigParamType())
+        def main(config):
+            click.echo(repr(config), nl=False)
+    
+        with tempfile.NamedTemporaryFile(mode="w") as named_tempfile:
+            if "foo.conf" in args:
+                named_tempfile.write("Blah blah")
+                named_tempfile.flush()
+                args = [named_tempfile.name if a == "foo.conf" else a for a in args]
+    
+            result = runner.invoke(main, args)
+    
+            if isinstance(expected, re.Pattern):
+>               assert re.match(expected, result.output)
+E               assert None
+E                +  where None = <function match at 0x76c7941f3920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n")
+E                +    where <function match at 0x76c7941f3920> = re.match
+E                +    and   "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n" = <Result SystemExit(2)>.output
+
+tests/test_options.py:2053: AssertionError
+_ test_dual_options_custom_type_sentinel_flag_value[args8-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-EnumSentinel.FALSY_SENTINEL] _
+
+runner = <click.testing.CliRunner object at 0x76c78d7b1910>
+sentinel = <EnumSentinel.FALSY_SENTINEL: <object object at 0x76c792bb8030>>
+args = ['--config', '--no-config', '/tmp/tmp0yj5udbx']
+expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n")
+
+    @pytest.mark.parametrize("sentinel", (OBJECT_SENTINEL, EnumSentinel.FALSY_SENTINEL))
+    @pytest.mark.parametrize(
+        ("args", "expected"),
+        (
+            # Option default to None.
+            ([], None),
+            # Config has no default value, and no flag value, so it requires an argument.
+            (
+                ["--config"],
+                re.compile(re.escape("Error: Option '--config' requires an argument.\n")),
+            ),
+            (
+                ["--no-config", "--config"],
+                re.compile(re.escape("Error: Option '--config' requires an argument.\n")),
+            ),
+            # Passing --no-config defaults to the sentinel value because of the flag_value,
+            # and then the custom type receives that sentinel and returns a message.
+            (["--no-config"], "No configuration file provided."),
+            # Passing --config with an argument returns the file path.
+            (["--config", "foo.conf"], "foo.conf"),
+            # An argument is not allowed for --no-config, so it raises an error.
+            (
+                ["--no-config", "foo.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Got unexpected extra argument (.+)\n"
+                ),
+            ),
+            # Passing --config with an argument that does not exist raises an error.
+            (
+                ["--config", "random-file.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File 'random-file.conf' does not exist.\n"
+                ),
+            ),
+            (
+                ["--config", "--no-config"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File '--no-config' does not exist.\n"
+                ),
+            ),
+            (
+                ["--config", "--no-config", "foo.conf"],
+                re.compile(
+                    r"Usage: main \[OPTIONS\]\n"
+                    r"Try 'main --help' for help.\n"
+                    r"\n"
+                    r"Error: Invalid value for '-c' / '--config': "
+                    r"File '--no-config' does not exist.\n"
+                ),
+            ),
+            # --config is passed last and overrides the --no-config option.
+            (["--no-config", "--config", "foo.conf"], "foo.conf"),
+        ),
+    )
+    def test_dual_options_custom_type_sentinel_flag_value(runner, sentinel, args, expected):
+        """Check that an object-based sentinel, used as a flag value, is returned as-is
+        to a custom type that is shared by two options, competing for the same variable
+        name.
+    
+        A reproduction of
+        https://github.com/pallets/click/issues/3024#issuecomment-3146511356
+        """
+    
+        class ConfigParamType(click.ParamType):
+            """A custom type that accepts a file path or a sentinel value."""
+    
+            def convert(self, value, param, ctx):
+                if value is sentinel:
+                    return "No configuration file provided."
+                else:
+                    return click.Path(exists=True, dir_okay=False).convert(
+                        value, param, ctx
+                    )
+    
+        @click.command()
+        @click.option("-c", "--config", type=ConfigParamType())
+        @click.option("--no-config", "config", flag_value=sentinel, type=ConfigParamType())
+        def main(config):
+            click.echo(repr(config), nl=False)
+    
+        with tempfile.NamedTemporaryFile(mode="w") as named_tempfile:
+            if "foo.conf" in args:
+                named_tempfile.write("Blah blah")
+                named_tempfile.flush()
+                args = [named_tempfile.name if a == "foo.conf" else a for a in args]
+    
+            result = runner.invoke(main, args)
+    
+            if isinstance(expected, re.Pattern):
+>               assert re.match(expected, result.output)
+E               assert None
+E                +  where None = <function match at 0x76c7941f3920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n")
+E                +    where <function match at 0x76c7941f3920> = re.match
+E                +    and   "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n" = <Result SystemExit(2)>.output
+
+tests/test_options.py:2053: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_arguments.py::test_subcommand_help - AssertionError: assert...
+FAILED tests/test_arguments.py::test_nested_subcommand_help - AssertionError:...
+FAILED tests/test_basic.py::test_choice_argument_none - AssertionError: asser...
+FAILED tests/test_commands.py::test_aliased_command_canonical_name - Assertio...
+FAILED tests/test_context.py::test_no_state_leaks - AssertionError: assert False
+FAILED tests/test_feature_group_dispatch.py::test_r2_subcommand_context_uses_full_name
+FAILED tests/test_formatting.py::test_basic_functionality - AssertionError: a...
+FAILED tests/test_formatting.py::test_wrapping_long_options_strings - Asserti...
+FAILED tests/test_formatting.py::test_wrapping_long_command_name - AssertionE...
+FAILED tests/test_formatting.py::test_formatting_empty_help_lines - Assertion...
+FAILED tests/test_formatting.py::test_formatting_usage_error - assert ['usage...
+FAILED tests/test_formatting.py::test_formatting_usage_error_metavar_missing_arg
+FAILED tests/test_formatting.py::test_formatting_usage_error_metavar_bad_arg
+FAILED tests/test_formatting.py::test_formatting_usage_error_nested - assert ...
+FAILED tests/test_formatting.py::test_formatting_usage_error_no_help - assert...
+FAILED tests/test_formatting.py::test_formatting_usage_custom_help - assert [...
+FAILED tests/test_formatting.py::test_formatting_custom_type_metavar - Assert...
+FAILED tests/test_formatting.py::test_truncating_docstring - AssertionError: ...
+FAILED tests/test_formatting.py::test_truncating_docstring_no_help - Assertio...
+FAILED tests/test_formatting.py::test_global_show_default - AssertionError: a...
+FAILED tests/test_formatting.py::test_formatting_with_options_metavar_empty
+FAILED tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args5-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got unexpected extra argument (.+)\\n-sentinel0]
+FAILED tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args5-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got unexpected extra argument (.+)\\n-EnumSentinel.FALSY_SENTINEL]
+FAILED tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args6-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\\n-sentinel0]
+FAILED tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args6-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\\n-EnumSentinel.FALSY_SENTINEL]
+FAILED tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args7-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-sentinel0]
+FAILED tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args7-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-EnumSentinel.FALSY_SENTINEL]
+FAILED tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args8-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-sentinel0]
+FAILED tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args8-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-EnumSentinel.FALSY_SENTINEL]
+29 failed, 1425 passed, 23 skipped, 30000 deselected, 1 xfailed in 12.08s

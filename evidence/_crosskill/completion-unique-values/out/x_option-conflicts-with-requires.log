@@ -1,0 +1,1190 @@
+FFFFFFFFFFFFFFFFFFFFFFFF                                                 [100%]
+=================================== FAILURES ===================================
+___________________________ test_r1_default_is_false ___________________________
+
+    def test_r1_default_is_false():
+        opt = click.Option(["--tag"], multiple=True)
+        arg = click.Argument(["files"], nargs=-1)
+>       assert opt.complete_unique is False
+E       AttributeError: 'Option' object has no attribute 'complete_unique'
+
+tests/test_feature_shell_completion.py:52: AttributeError
+_____________________ test_r1_attribute_set_via_decorators _____________________
+
+    def test_r1_attribute_set_via_decorators():
+        @click.command()
+        @click.option("--tag", multiple=True, complete_unique=True)
+>       @click.argument("files", nargs=-1, complete_unique=True)
+
+tests/test_feature_shell_completion.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7fecfa8bdfa0>
+param_decls = ('files',), required = False
+attrs = {'complete_unique': True, 'nargs': -1}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:3487: TypeError
+_____________________ test_r1_false_keeps_repeated_values ______________________
+
+    def test_r1_false_keeps_repeated_values():
+>       cli = _tag_cli(complete_unique=False)
+
+tests/test_feature_shell_completion.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_shell_completion.py:25: in _tag_cli
+    click.Option(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7fecfab02de0>
+param_decls = ['--tag'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = Choice(['a', 'ab', 'b']), help = None
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+conflicts_with = None, requires = None, attrs = {'complete_unique': False}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        conflicts_with: str | cabc.Sequence[str] | None = None,
+        requires: str | cabc.Sequence[str] | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:2842: TypeError
+_________________ test_r1_false_keeps_repeated_argument_values _________________
+
+    def test_r1_false_keeps_repeated_argument_values():
+>       cli = _files_cli(complete_unique=False)
+
+tests/test_feature_shell_completion.py:74: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_shell_completion.py:39: in _files_cli
+    click.Argument(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7fecfa8bff20>
+param_decls = ['files'], required = False
+attrs = {'complete_unique': False, 'nargs': -1, 'type': Choice(['x', 'y', 'z'])}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:3487: TypeError
+_____________________ test_r2_option_excludes_given_value ______________________
+
+    def test_r2_option_excludes_given_value():
+>       cli = _tag_cli(complete_unique=True)
+
+tests/test_feature_shell_completion.py:82: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_shell_completion.py:25: in _tag_cli
+    click.Option(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7fecfa8be270>
+param_decls = ['--tag'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = Choice(['a', 'ab', 'b']), help = None
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+conflicts_with = None, requires = None, attrs = {'complete_unique': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        conflicts_with: str | cabc.Sequence[str] | None = None,
+        requires: str | cabc.Sequence[str] | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:2842: TypeError
+_____________________ test_r2_option_excludes_with_prefix ______________________
+
+    def test_r2_option_excludes_with_prefix():
+>       cli = _tag_cli(complete_unique=True)
+
+tests/test_feature_shell_completion.py:87: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_shell_completion.py:25: in _tag_cli
+    click.Option(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7fecfa8bf350>
+param_decls = ['--tag'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = Choice(['a', 'ab', 'b']), help = None
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+conflicts_with = None, requires = None, attrs = {'complete_unique': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        conflicts_with: str | cabc.Sequence[str] | None = None,
+        requires: str | cabc.Sequence[str] | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:2842: TypeError
+____________________ test_r2_option_excludes_several_values ____________________
+
+    def test_r2_option_excludes_several_values():
+>       cli = _tag_cli(complete_unique=True)
+
+tests/test_feature_shell_completion.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_shell_completion.py:25: in _tag_cli
+    click.Option(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7fecfa8c2de0>
+param_decls = ['--tag'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = Choice(['a', 'ab', 'b']), help = None
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+conflicts_with = None, requires = None, attrs = {'complete_unique': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        conflicts_with: str | cabc.Sequence[str] | None = None,
+        requires: str | cabc.Sequence[str] | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:2842: TypeError
+___________________ test_r2_option_nothing_given_offers_all ____________________
+
+    def test_r2_option_nothing_given_offers_all():
+>       cli = _tag_cli(complete_unique=True)
+
+tests/test_feature_shell_completion.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_shell_completion.py:25: in _tag_cli
+    click.Option(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7fecfa8c3d70>
+param_decls = ['--tag'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = Choice(['a', 'ab', 'b']), help = None
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+conflicts_with = None, requires = None, attrs = {'complete_unique': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        conflicts_with: str | cabc.Sequence[str] | None = None,
+        requires: str | cabc.Sequence[str] | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:2842: TypeError
+____________________ test_r3_argument_excludes_given_value _____________________
+
+    def test_r3_argument_excludes_given_value():
+>       cli = _files_cli(complete_unique=True)
+
+tests/test_feature_shell_completion.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_shell_completion.py:39: in _files_cli
+    click.Argument(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7fecfa8bfaa0>
+param_decls = ['files'], required = False
+attrs = {'complete_unique': True, 'nargs': -1, 'type': Choice(['x', 'y', 'z'])}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:3487: TypeError
+___________________ test_r3_argument_excludes_several_values ___________________
+
+    def test_r3_argument_excludes_several_values():
+>       cli = _files_cli(complete_unique=True)
+
+tests/test_feature_shell_completion.py:110: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_shell_completion.py:39: in _files_cli
+    click.Argument(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7fecfa8bef90>
+param_decls = ['files'], required = False
+attrs = {'complete_unique': True, 'nargs': -1, 'type': Choice(['x', 'y', 'z'])}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:3487: TypeError
+_________________________ test_r3_argument_with_prefix _________________________
+
+    def test_r3_argument_with_prefix():
+>       cli = _files_cli(complete_unique=True)
+
+tests/test_feature_shell_completion.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_shell_completion.py:39: in _files_cli
+    click.Argument(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7fecfa8ba1e0>
+param_decls = ['files'], required = False
+attrs = {'complete_unique': True, 'nargs': -1, 'type': Choice(['x', 'y', 'z'])}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:3487: TypeError
+______________________ test_r4_custom_string_completions _______________________
+
+    def test_r4_custom_string_completions():
+        def complete(ctx, param, incomplete):
+            return ["one", "two", "three"]
+    
+        cli = click.Command(
+            "cli",
+            params=[
+>               click.Option(
+                    ["--name"],
+                    multiple=True,
+                    shell_complete=complete,
+                    complete_unique=True,
+                )
+            ],
+        )
+
+tests/test_feature_shell_completion.py:129: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7fecfa8c3050>
+param_decls = ['--name'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+conflicts_with = None, requires = None
+attrs = {'complete_unique': True, 'shell_complete': <function test_r4_custom_string_completions.<locals>.complete at 0x7fecfa8d5e40>}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        conflicts_with: str | cabc.Sequence[str] | None = None,
+        requires: str | cabc.Sequence[str] | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:2842: TypeError
+___________________ test_r4_custom_items_keep_help_and_order ___________________
+
+    def test_r4_custom_items_keep_help_and_order():
+        def complete(ctx, param, incomplete):
+            return [
+                CompletionItem("zeta", help="last letter"),
+                CompletionItem("alpha", help="first letter"),
+                CompletionItem("mu", help="middle letter"),
+            ]
+    
+        cli = click.Command(
+            "cli",
+            params=[
+>               click.Argument(
+                    ["names"], nargs=-1, shell_complete=complete, complete_unique=True
+                )
+            ],
+        )
+
+tests/test_feature_shell_completion.py:151: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7fecfa8c0800>
+param_decls = ['names'], required = False
+attrs = {'complete_unique': True, 'nargs': -1, 'shell_complete': <function test_r4_custom_items_keep_help_and_order.<locals>.complete at 0x7fecfa8d65c0>}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:3487: TypeError
+_____________________ test_r5_default_values_not_excluded ______________________
+
+    def test_r5_default_values_not_excluded():
+>       cli = _tag_cli(complete_unique=True, default=("a",))
+
+tests/test_feature_shell_completion.py:165: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_shell_completion.py:25: in _tag_cli
+    click.Option(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7fecfa8c39b0>
+param_decls = ['--tag'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = Choice(['a', 'ab', 'b']), help = None
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+conflicts_with = None, requires = None
+attrs = {'complete_unique': True, 'default': ('a',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        conflicts_with: str | cabc.Sequence[str] | None = None,
+        requires: str | cabc.Sequence[str] | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:2842: TypeError
+_____________ test_r5_default_not_excluded_when_other_value_given ______________
+
+    def test_r5_default_not_excluded_when_other_value_given():
+>       cli = _tag_cli(complete_unique=True, default=("a",))
+
+tests/test_feature_shell_completion.py:170: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_shell_completion.py:25: in _tag_cli
+    click.Option(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7fecfa8b93d0>
+param_decls = ['--tag'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = Choice(['a', 'ab', 'b']), help = None
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+conflicts_with = None, requires = None
+attrs = {'complete_unique': True, 'default': ('a',)}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        conflicts_with: str | cabc.Sequence[str] | None = None,
+        requires: str | cabc.Sequence[str] | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:2842: TypeError
+______________________ test_r5_envvar_values_not_excluded ______________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fecfa8bf8c0>
+
+    def test_r5_envvar_values_not_excluded(monkeypatch):
+        monkeypatch.setenv("CU_TEST_TAGS", "a b")
+>       cli = _tag_cli(complete_unique=True, envvar="CU_TEST_TAGS")
+
+tests/test_feature_shell_completion.py:176: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_shell_completion.py:25: in _tag_cli
+    click.Option(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7fecfa8bfc20>
+param_decls = ['--tag'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = Choice(['a', 'ab', 'b']), help = None
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+conflicts_with = None, requires = None
+attrs = {'complete_unique': True, 'envvar': 'CU_TEST_TAGS'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        conflicts_with: str | cabc.Sequence[str] | None = None,
+        requires: str | cabc.Sequence[str] | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:2842: TypeError
+____________________ test_r6_int_values_compared_as_strings ____________________
+
+    def test_r6_int_values_compared_as_strings():
+>       cli = _int_cli(["1", "2", "3"])
+
+tests/test_feature_shell_completion.py:202: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_shell_completion.py:190: in _int_cli
+    click.Option(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7fecfa8c0140>
+param_decls = ['--n'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = <class 'int'>, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+conflicts_with = None, requires = None
+attrs = {'complete_unique': True, 'shell_complete': <function _int_cli.<locals>.complete at 0x7fecfa8d7600>}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        conflicts_with: str | cabc.Sequence[str] | None = None,
+        requires: str | cabc.Sequence[str] | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:2842: TypeError
+__________________ test_r6_converted_value_used_not_raw_text ___________________
+
+    def test_r6_converted_value_used_not_raw_text():
+>       cli = _int_cli(["1", "01", "2"])
+
+tests/test_feature_shell_completion.py:207: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_shell_completion.py:190: in _int_cli
+    click.Option(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7fecfa8c1d00>
+param_decls = ['--n'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = <class 'int'>, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+conflicts_with = None, requires = None
+attrs = {'complete_unique': True, 'shell_complete': <function _int_cli.<locals>.complete at 0x7fecfa8d7ec0>}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        conflicts_with: str | cabc.Sequence[str] | None = None,
+        requires: str | cabc.Sequence[str] | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:2842: TypeError
+_______________________ test_r6_case_insensitive_choice ________________________
+
+    def test_r6_case_insensitive_choice():
+        cli = click.Command(
+            "cli",
+            params=[
+>               click.Option(
+                    ["--color"],
+                    multiple=True,
+                    type=click.Choice(["red", "green", "blue"], case_sensitive=False),
+                    complete_unique=True,
+                )
+            ],
+        )
+
+tests/test_feature_shell_completion.py:215: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7fecfa8c12b0>
+param_decls = ['--color'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = Choice(['red', 'green', 'blue']), help = None
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+conflicts_with = None, requires = None, attrs = {'complete_unique': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        conflicts_with: str | cabc.Sequence[str] | None = None,
+        requires: str | cabc.Sequence[str] | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:2842: TypeError
+____________________ test_r7_option_without_multiple_raises ____________________
+
+    def test_r7_option_without_multiple_raises():
+        with pytest.raises(TypeError, match=re.escape(MESSAGE)):
+>           click.Option(["--x"], complete_unique=True)
+
+tests/test_feature_shell_completion.py:231: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7fecfa8c9a60>
+param_decls = ['--x'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+conflicts_with = None, requires = None, attrs = {'complete_unique': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        conflicts_with: str | cabc.Sequence[str] | None = None,
+        requires: str | cabc.Sequence[str] | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:2842: TypeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_r7_option_without_multiple_raises():
+>       with pytest.raises(TypeError, match=re.escape(MESSAGE)):
+E       AssertionError: Regex pattern did not match.
+E        Regex: "'complete_unique'\\ requires\\ 'multiple=True'\\ or\\ 'nargs=\\-1'\\."
+E        Input: "Parameter.__init__() got an unexpected keyword argument 'complete_unique'"
+
+tests/test_feature_shell_completion.py:230: AssertionError
+_____________________ test_r7_option_with_nargs_two_raises _____________________
+
+    def test_r7_option_with_nargs_two_raises():
+        with pytest.raises(TypeError, match=re.escape(MESSAGE)):
+>           click.Option(["--x"], nargs=2, complete_unique=True)
+
+tests/test_feature_shell_completion.py:236: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7fecfa8c0800>
+param_decls = ['--x'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+conflicts_with = None, requires = None
+attrs = {'complete_unique': True, 'nargs': 2}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        conflicts_with: str | cabc.Sequence[str] | None = None,
+        requires: str | cabc.Sequence[str] | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:2842: TypeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_r7_option_with_nargs_two_raises():
+>       with pytest.raises(TypeError, match=re.escape(MESSAGE)):
+E       AssertionError: Regex pattern did not match.
+E        Regex: "'complete_unique'\\ requires\\ 'multiple=True'\\ or\\ 'nargs=\\-1'\\."
+E        Input: "Parameter.__init__() got an unexpected keyword argument 'complete_unique'"
+
+tests/test_feature_shell_completion.py:235: AssertionError
+______________________ test_r7_argument_nargs_one_raises _______________________
+
+    def test_r7_argument_nargs_one_raises():
+        with pytest.raises(TypeError, match=re.escape(MESSAGE)):
+>           click.Argument(["x"], complete_unique=True)
+
+tests/test_feature_shell_completion.py:241: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7fecfa8bf9e0>
+param_decls = ['x'], required = True, attrs = {'complete_unique': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:3487: TypeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_r7_argument_nargs_one_raises():
+>       with pytest.raises(TypeError, match=re.escape(MESSAGE)):
+E       AssertionError: Regex pattern did not match.
+E        Regex: "'complete_unique'\\ requires\\ 'multiple=True'\\ or\\ 'nargs=\\-1'\\."
+E        Input: "Parameter.__init__() got an unexpected keyword argument 'complete_unique'"
+
+tests/test_feature_shell_completion.py:240: AssertionError
+______________________ test_r7_argument_nargs_two_raises _______________________
+
+    def test_r7_argument_nargs_two_raises():
+        with pytest.raises(TypeError, match=re.escape(MESSAGE)):
+>           click.Argument(["x"], nargs=2, complete_unique=True)
+
+tests/test_feature_shell_completion.py:246: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7fecfa8b9c10>
+param_decls = ['x'], required = True
+attrs = {'complete_unique': True, 'nargs': 2}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:3487: TypeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_r7_argument_nargs_two_raises():
+>       with pytest.raises(TypeError, match=re.escape(MESSAGE)):
+E       AssertionError: Regex pattern did not match.
+E        Regex: "'complete_unique'\\ requires\\ 'multiple=True'\\ or\\ 'nargs=\\-1'\\."
+E        Input: "Parameter.__init__() got an unexpected keyword argument 'complete_unique'"
+
+tests/test_feature_shell_completion.py:245: AssertionError
+___________________________ test_r7_decorator_raises ___________________________
+
+    def test_r7_decorator_raises():
+        with pytest.raises(TypeError, match=re.escape(MESSAGE)):
+    
+            @click.command()
+>           @click.option("--x", complete_unique=True)
+
+tests/test_feature_shell_completion.py:253: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7fecfa8caa50>
+param_decls = ('--x',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+conflicts_with = None, requires = None, attrs = {'complete_unique': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        conflicts_with: str | cabc.Sequence[str] | None = None,
+        requires: str | cabc.Sequence[str] | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:2842: TypeError
+
+During handling of the above exception, another exception occurred:
+
+    def test_r7_decorator_raises():
+>       with pytest.raises(TypeError, match=re.escape(MESSAGE)):
+E       AssertionError: Regex pattern did not match.
+E        Regex: "'complete_unique'\\ requires\\ 'multiple=True'\\ or\\ 'nargs=\\-1'\\."
+E        Input: "Parameter.__init__() got an unexpected keyword argument 'complete_unique'"
+
+tests/test_feature_shell_completion.py:250: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_shell_completion.py::test_r1_default_is_false - Att...
+FAILED tests/test_feature_shell_completion.py::test_r1_attribute_set_via_decorators
+FAILED tests/test_feature_shell_completion.py::test_r1_false_keeps_repeated_values
+FAILED tests/test_feature_shell_completion.py::test_r1_false_keeps_repeated_argument_values
+FAILED tests/test_feature_shell_completion.py::test_r2_option_excludes_given_value
+FAILED tests/test_feature_shell_completion.py::test_r2_option_excludes_with_prefix
+FAILED tests/test_feature_shell_completion.py::test_r2_option_excludes_several_values
+FAILED tests/test_feature_shell_completion.py::test_r2_option_nothing_given_offers_all
+FAILED tests/test_feature_shell_completion.py::test_r3_argument_excludes_given_value
+FAILED tests/test_feature_shell_completion.py::test_r3_argument_excludes_several_values
+FAILED tests/test_feature_shell_completion.py::test_r3_argument_with_prefix
+FAILED tests/test_feature_shell_completion.py::test_r4_custom_string_completions
+FAILED tests/test_feature_shell_completion.py::test_r4_custom_items_keep_help_and_order
+FAILED tests/test_feature_shell_completion.py::test_r5_default_values_not_excluded
+FAILED tests/test_feature_shell_completion.py::test_r5_default_not_excluded_when_other_value_given
+FAILED tests/test_feature_shell_completion.py::test_r5_envvar_values_not_excluded
+FAILED tests/test_feature_shell_completion.py::test_r6_int_values_compared_as_strings
+FAILED tests/test_feature_shell_completion.py::test_r6_converted_value_used_not_raw_text
+FAILED tests/test_feature_shell_completion.py::test_r6_case_insensitive_choice
+FAILED tests/test_feature_shell_completion.py::test_r7_option_without_multiple_raises
+FAILED tests/test_feature_shell_completion.py::test_r7_option_with_nargs_two_raises
+FAILED tests/test_feature_shell_completion.py::test_r7_argument_nargs_one_raises
+FAILED tests/test_feature_shell_completion.py::test_r7_argument_nargs_two_raises
+FAILED tests/test_feature_shell_completion.py::test_r7_decorator_raises - Ass...
+24 failed in 1.36s

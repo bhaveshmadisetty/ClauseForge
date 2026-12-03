@@ -1,0 +1,89 @@
+....FFF.F......FF....F                                                   [100%]
+=================================== FAILURES ===================================
+_____________________________ test_r2_binary_units _____________________________
+
+    def test_r2_binary_units():
+>       assert _convert("1KiB") == 1024
+E       AssertionError: assert 1000 == 1024
+E        +  where 1000 = _convert('1KiB')
+
+tests/test_feature_param_type_rules.py:60: AssertionError
+________________________ test_r2_units_case_insensitive ________________________
+
+    def test_r2_units_case_insensitive():
+        assert _convert("3gb") == 3_000_000_000
+>       assert _convert("1kib") == 1024
+E       AssertionError: assert 1000 == 1024
+E        +  where 1000 = _convert('1kib')
+
+tests/test_feature_param_type_rules.py:68: AssertionError
+_______________________ test_r3_fractional_whole_results _______________________
+
+    def test_r3_fractional_whole_results():
+        assert _convert("1.5KB") == 1500
+>       assert _convert("0.5KiB") == 512
+E       AssertionError: assert 500 == 512
+E        +  where 500 = _convert('0.5KiB')
+
+tests/test_feature_param_type_rules.py:78: AssertionError
+_________________ test_r3_fractional_with_unit_not_whole_fails _________________
+
+    def test_r3_fractional_with_unit_not_whole_fails():
+        assert _error("1.0001KB") == "'1.0001KB' is not a whole number of bytes."
+>       assert _error("0.3KiB") == "'0.3KiB' is not a whole number of bytes."
+
+tests/test_feature_param_type_rules.py:91: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = '0.3KiB', type_kwargs = {}
+excinfo = <ExceptionInfo for raises contextmanager>
+
+    def _error(value, **type_kwargs):
+>       with pytest.raises(click.BadParameter) as excinfo:
+E       Failed: DID NOT RAISE <class 'click.exceptions.BadParameter'>
+
+tests/test_feature_param_type_rules.py:21: Failed
+___________________________ test_r6_max_string_bound ___________________________
+
+    def test_r6_max_string_bound():
+        result = _run(["--size", "2KB"], max="1KiB")
+        assert result.exit_code == 2
+>       assert "2000 is not in the range x<=1024." in result.output
+E       assert '2000 is not in the range x<=1024.' in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--size': 2000 is not in the range x<=1000.\n"
+E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--size': 2000 is not in the range x<=1000.\n" = <Result SystemExit(2)>.output
+
+tests/test_feature_param_type_rules.py:136: AssertionError
+___________________________ test_r6_bounds_inclusive ___________________________
+
+    def test_r6_bounds_inclusive():
+>       assert _convert("1KiB", max="1KiB") == 1024
+E       AssertionError: assert 1000 == 1024
+E        +  where 1000 = _convert('1KiB', max='1KiB')
+
+tests/test_feature_param_type_rules.py:140: AssertionError
+______________________________ test_r7_info_dict _______________________________
+
+    def test_r7_info_dict():
+>       assert click.ByteSize(min="1KiB").to_info_dict() == {
+            "param_type": "ByteSize",
+            "name": "byte size",
+            "min": 1024,
+            "max": None,
+        }
+E       AssertionError: assert {'max': None,...': 'ByteSize'} == {'max': None,...': 'ByteSize'}
+E         
+E         Omitting 3 identical items, use -vv to show
+E         Differing items:
+E         {'min': 1000} != {'min': 1024}
+E         Use -v to get more diff
+
+tests/test_feature_param_type_rules.py:180: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_param_type_rules.py::test_r2_binary_units - Asserti...
+FAILED tests/test_feature_param_type_rules.py::test_r2_units_case_insensitive
+FAILED tests/test_feature_param_type_rules.py::test_r3_fractional_whole_results
+FAILED tests/test_feature_param_type_rules.py::test_r3_fractional_with_unit_not_whole_fails
+FAILED tests/test_feature_param_type_rules.py::test_r6_max_string_bound - ass...
+FAILED tests/test_feature_param_type_rules.py::test_r6_bounds_inclusive - Ass...
+FAILED tests/test_feature_param_type_rules.py::test_r7_info_dict - AssertionE...
+7 failed, 15 passed in 0.22s

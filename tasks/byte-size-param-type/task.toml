@@ -1,0 +1,40 @@
+schema_version = "1.4"
+
+# The agent edits only the library source; this dir is copied into a FRESH verifier sandbox,
+# so the agent cannot tamper with tests or the grader.
+artifacts = ["/app/src"]
+
+[task]
+name = "taskfactory/click-byte-size-param-type"
+description = "Add click.ByteSize, a parameter type that parses sizes like '10MB' or '1.5 GiB' into an exact int number of bytes with inclusive bounds and precise error messages."
+authors = [{ name = "taskfactory" }]
+keywords = ["python", "click", "feature", "param-type-rules"]
+
+[metadata]
+repository_url = "https://github.com/pallets/click"
+base_ref = "8.3.3"
+base_commit = "c06d2d0a6aee6bcc50bd8257be2a4a592f4e75d0"
+base_commit_hash = "c06d2d0a6aee6bcc50bd8257be2a4a592f4e75d0"
+license = "BSD-3-Clause"
+category = "feature"
+difficulty = "medium"
+taxonomy_cell = "param-type-rules"
+behaviour_dimension = "value parsing & validation rules"
+clauses = 7
+fail_to_pass_tests = 22
+pass_to_pass_tests = 1436
+near_miss_mutants_killed = "7/7"
+generator = "taskfactory 0.1.0 / claude-opus-5-5[1m]"
+
+[verifier]
+timeout_sec = 900.0
+environment_mode = "separate"
+
+[agent]
+timeout_sec = 3600.0
+
+[environment]
+build_timeout_sec = 1800.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240

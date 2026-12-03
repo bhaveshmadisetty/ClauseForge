@@ -1,0 +1,70 @@
+........................................................................ [  4%]
+........................................................................ [  9%]
+..................................................x..................... [ 14%]
+........................................................................ [ 19%]
+...................................................................FF... [ 24%]
+........................................................................ [ 29%]
+........................................................................ [ 34%]
+........................................................................ [ 38%]
+........................................................................ [ 43%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 58%]
+........................................................................ [ 63%]
+........................................................................ [ 68%]
+........................................................................ [ 72%]
+.........................sssssssssssssssssssss................ss........ [ 77%]
+........................................................................ [ 82%]
+........................................................................ [ 87%]
+........................................................................ [ 92%]
+........................................................................ [ 97%]
+..........................................                               [100%]
+=================================== FAILURES ===================================
+____________________ test_r1_surrounding_whitespace_ignored ____________________
+
+    def test_r1_surrounding_whitespace_ignored():
+        result = _run(["--size", "  42  "])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: cli [OPTIONS]
+E         Try 'cli --help' for help.
+E         
+E         Error: Invalid value for '--size': '  42  ' is not a valid byte size.
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_feature_param_type_rules.py:38: AssertionError
+__________________ test_r1_whitespace_between_number_and_unit __________________
+
+    def test_r1_whitespace_between_number_and_unit():
+        result = _run(["--size", "10 KB"])
+        assert result.exit_code == 0, result.output
+        assert result.output == "10000\n"
+>       assert _convert(" 3 MiB ") == 3 * 1024**2
+
+tests/test_feature_param_type_rules.py:47: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_param_type_rules.py:17: in _convert
+    return click.ByteSize(**type_kwargs).convert(value, None, None)
+src/click/types.py:830: in convert
+    self.fail(invalid, param, ctx)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = ByteSize, message = "' 3 MiB ' is not a valid byte size.", param = None
+ctx = None
+
+    def fail(
+        self,
+        message: str,
+        param: Parameter | None = None,
+        ctx: Context | None = None,
+    ) -> t.NoReturn:
+        """Helper method to fail with an invalid value message."""
+>       raise BadParameter(message, ctx=ctx, param=param)
+E       click.exceptions.BadParameter: ' 3 MiB ' is not a valid byte size.
+
+src/click/types.py:144: BadParameter
+=========================== short test summary info ============================
+FAILED tests/test_feature_param_type_rules.py::test_r1_surrounding_whitespace_ignored
+FAILED tests/test_feature_param_type_rules.py::test_r1_whitespace_between_number_and_unit
+2 failed, 1456 passed, 23 skipped, 30000 deselected, 1 xfailed in 11.63s

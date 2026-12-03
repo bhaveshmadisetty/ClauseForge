@@ -1,0 +1,13 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+_________________________ test_r1_default_is_disabled __________________________
+
+    def test_r1_default_is_disabled():
+        cli = click.Group("cli")
+>       assert cli.allow_abbreviations is False
+E       AttributeError: 'Group' object has no attribute 'allow_abbreviations'
+
+tests/test_feature_group_dispatch.py:28: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_group_dispatch.py::test_r1_default_is_disabled - At...
+1 failed in 0.06s

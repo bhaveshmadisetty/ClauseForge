@@ -1,0 +1,97 @@
+{
+  "cell": "param-type-rules",
+  "accepted": true,
+  "attempts": [
+    {
+      "attempt": 0,
+      "gates": {
+        "G1_patch_applies": true,
+        "G0_tests_collected": true,
+        "G2_reference_passes_feature_tests_x3": true,
+        "G3_no_regressions": true,
+        "G4_feature_tests_fail_on_base": true,
+        "G5_every_clause_tested": true,
+        "G5b_clauses_stated_in_instruction": true,
+        "G6_near_miss_mutants_killed": true,
+        "G7_no_solution_leak": true,
+        "G8_harbor_nop_0_oracle_1": true
+      },
+      "findings": []
+    }
+  ],
+  "llm_cost_usd": 0.773,
+  "models": [
+    "claude-opus-5-5[1m]"
+  ],
+  "slug": "byte-size-param-type",
+  "task_dir": "tasks\\byte-size-param-type",
+  "stats": {
+    "feature_tests": 22,
+    "f2p": 22,
+    "p2p": 1436,
+    "clauses": 7,
+    "patch_added_lines": 121
+  },
+  "mutants": {
+    "R1_0": "killed",
+    "R2_1": "killed",
+    "R3_2": "killed",
+    "R4_3": "killed",
+    "R5_4": "killed",
+    "R6_5": "killed",
+    "R7_6": "killed"
+  },
+  "mutant_kill_rate": 1.0,
+  "leak_ratio": 0.0,
+  "pruned_base_passing": [],
+  "gates": {
+    "G1_patch_applies": true,
+    "G0_tests_collected": true,
+    "G2_reference_passes_feature_tests_x3": true,
+    "G3_no_regressions": true,
+    "G4_feature_tests_fail_on_base": true,
+    "G5_every_clause_tested": true,
+    "G5b_clauses_stated_in_instruction": true,
+    "G6_near_miss_mutants_killed": true,
+    "G7_no_solution_leak": true,
+    "G8_harbor_nop_0_oracle_1": true
+  },
+  "clauses": [
+    {
+      "id": "R1",
+      "text": "click.ByteSize(min=None, max=None) returns int bytes; digits are bytes; surrounding whitespace and whitespace before the unit are allowed."
+    },
+    {
+      "id": "R2",
+      "text": "Case-insensitive units: B, K/KB..T/TB as powers of 1000, KiB..TiB as powers of 1024."
+    },
+    {
+      "id": "R3",
+      "text": "Fractional numbers allowed but result must be an exact whole number of bytes, else 'is not a whole number of bytes.'"
+    },
+    {
+      "id": "R4",
+      "text": "Malformed input (empty, signs, exponents, bare dots, missing number, unknown unit) fails with 'is not a valid byte size.'"
+    },
+    {
+      "id": "R5",
+      "text": "Non-negative int values pass through unchanged; negative ints fail as invalid byte size."
+    },
+    {
+      "id": "R6",
+      "text": "Inclusive min/max bounds as int or size string; out-of-range error uses IntRange-style range description in bytes."
+    },
+    {
+      "id": "R7",
+      "text": "Help metavar is SIZE; to_info_dict includes param_type, name and resolved min/max."
+    }
+  ],
+  "harbor": {
+    "nop": {
+      "reward": 0.0
+    },
+    "oracle": {
+      "reward": 1.0
+    }
+  }
+}

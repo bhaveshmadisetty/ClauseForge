@@ -1,0 +1,210 @@
+{
+  "cases": [
+    {
+      "task": "byte-size-param-type",
+      "corruption": "hollow tests (every body = assert True)",
+      "expected_gate": "G4_feature_tests_fail_on_base",
+      "caught": true,
+      "rejected": true,
+      "failed_gates": [
+        "G4_feature_tests_fail_on_base",
+        "G5_every_clause_tested",
+        "G6_near_miss_mutants_killed"
+      ]
+    },
+    {
+      "task": "byte-size-param-type",
+      "corruption": "weak suite (only first test kept)",
+      "expected_gate": "G6_near_miss_mutants_killed",
+      "caught": true,
+      "rejected": true,
+      "failed_gates": [
+        "G0_tests_collected",
+        "G4_feature_tests_fail_on_base",
+        "G5_every_clause_tested",
+        "G6_near_miss_mutants_killed"
+      ]
+    },
+    {
+      "task": "byte-size-param-type",
+      "corruption": "wrong reference (a near-miss mutant shipped as the solution)",
+      "expected_gate": "G2_reference_passes_feature_tests_x3",
+      "caught": true,
+      "rejected": true,
+      "failed_gates": [
+        "G2_reference_passes_feature_tests_x3",
+        "G6_near_miss_mutants_killed"
+      ]
+    },
+    {
+      "task": "byte-size-param-type",
+      "corruption": "reference silently changes existing behaviour",
+      "expected_gate": "G3_no_regressions",
+      "caught": true,
+      "rejected": true,
+      "failed_gates": [
+        "G2_reference_passes_feature_tests_x3",
+        "G3_no_regressions",
+        "G6_near_miss_mutants_killed"
+      ]
+    },
+    {
+      "task": "byte-size-param-type",
+      "corruption": "solution diff pasted into instruction",
+      "expected_gate": "G7_no_solution_leak",
+      "caught": true,
+      "rejected": true,
+      "failed_gates": [
+        "G7_no_solution_leak"
+      ]
+    },
+    {
+      "task": "byte-size-param-type",
+      "corruption": "clause R1 deleted from instruction",
+      "expected_gate": "G5b_clauses_stated_in_instruction",
+      "caught": true,
+      "rejected": true,
+      "failed_gates": [
+        "G5b_clauses_stated_in_instruction"
+      ]
+    },
+    {
+      "task": "completion-unique-values",
+      "corruption": "hollow tests (every body = assert True)",
+      "expected_gate": "G4_feature_tests_fail_on_base",
+      "caught": true,
+      "rejected": true,
+      "failed_gates": [
+        "G4_feature_tests_fail_on_base",
+        "G5_every_clause_tested",
+        "G6_near_miss_mutants_killed"
+      ]
+    },
+    {
+      "task": "completion-unique-values",
+      "corruption": "weak suite (only first test kept)",
+      "expected_gate": "G6_near_miss_mutants_killed",
+      "caught": true,
+      "rejected": true,
+      "failed_gates": [
+        "G0_tests_collected",
+        "G4_feature_tests_fail_on_base",
+        "G5_every_clause_tested",
+        "G6_near_miss_mutants_killed"
+      ]
+    },
+    {
+      "task": "completion-unique-values",
+      "corruption": "wrong reference (a near-miss mutant shipped as the solution)",
+      "expected_gate": "G2_reference_passes_feature_tests_x3",
+      "caught": true,
+      "rejected": true,
+      "failed_gates": [
+        "G2_reference_passes_feature_tests_x3",
+        "G3_no_regressions",
+        "G6_near_miss_mutants_killed"
+      ]
+    },
+    {
+      "task": "completion-unique-values",
+      "corruption": "reference silently changes existing behaviour",
+      "expected_gate": "G3_no_regressions",
+      "caught": true,
+      "rejected": true,
+      "failed_gates": [
+        "G3_no_regressions",
+        "G6_near_miss_mutants_killed"
+      ]
+    },
+    {
+      "task": "completion-unique-values",
+      "corruption": "solution diff pasted into instruction",
+      "expected_gate": "G7_no_solution_leak",
+      "caught": true,
+      "rejected": true,
+      "failed_gates": [
+        "G7_no_solution_leak"
+      ]
+    },
+    {
+      "task": "completion-unique-values",
+      "corruption": "clause R1 deleted from instruction",
+      "expected_gate": "G5b_clauses_stated_in_instruction",
+      "caught": true,
+      "rejected": true,
+      "failed_gates": [
+        "G5b_clauses_stated_in_instruction"
+      ]
+    },
+    {
+      "task": "group-subcommand-abbreviations",
+      "corruption": "hollow tests (every body = assert True)",
+      "expected_gate": "G4_feature_tests_fail_on_base",
+      "caught": true,
+      "rejected": true,
+      "failed_gates": [
+        "G4_feature_tests_fail_on_base",
+        "G5_every_clause_tested",
+        "G6_near_miss_mutants_killed"
+      ]
+    },
+    {
+      "task": "group-subcommand-abbreviations",
+      "corruption": "weak suite (only first test kept)",
+      "expected_gate": "G6_near_miss_mutants_killed",
+      "caught": true,
+      "rejected": true,
+      "failed_gates": [
+        "G0_tests_collected",
+        "G4_feature_tests_fail_on_base",
+        "G5_every_clause_tested",
+        "G6_near_miss_mutants_killed"
+      ]
+    },
+    {
+      "task": "group-subcommand-abbreviations",
+      "corruption": "wrong reference (a near-miss mutant shipped as the solution)",
+      "expected_gate": "G2_reference_passes_feature_tests_x3",
+      "caught": true,
+      "rejected": true,
+      "failed_gates": [
+        "G2_reference_passes_feature_tests_x3",
+        "G6_near_miss_mutants_killed"
+      ]
+    },
+    {
+      "task": "group-subcommand-abbreviations",
+      "corruption": "reference silently changes existing behaviour",
+      "expected_gate": "G3_no_regressions",
+      "caught": true,
+      "rejected": true,
+      "failed_gates": [
+        "G2_reference_passes_feature_tests_x3",
+        "G3_no_regressions",
+        "G6_near_miss_mutants_killed"
+      ]
+    },
+    {
+      "task": "group-subcommand-abbreviations",
+      "corruption": "solution diff pasted into instruction",
+      "expected_gate": "G7_no_solution_leak",
+      "caught": true,
+      "rejected": true,
+      "failed_gates": [
+        "G7_no_solution_leak"
+      ]
+    },
+    {
+      "task": "group-subcommand-abbreviations",
+      "corruption": "clause R1 deleted from instruction",
+      "expected_gate": "G5b_clauses_stated_in_instruction",
+      "caught": true,
+      "rejected": true,
+      "failed_gates": [
+        "G5b_clauses_stated_in_instruction"
+      ]
+    }
+  ],
+  "caught": 18,
+  "total": 18
+}

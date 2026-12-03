@@ -1,0 +1,65 @@
+..FF........F.F...                                                       [100%]
+=================================== FAILURES ===================================
+_____________ test_r2_unique_prefix_invokes_command_with_full_name _____________
+
+    def test_r2_unique_prefix_invokes_command_with_full_name():
+        cli = _make_cli(["status", "build"])
+        result = CliRunner().invoke(cli, ["sta"])
+        assert result.exit_code == 0, result.output
+>       assert result.output == "group:status\nran:status\n"
+E       AssertionError: assert 'group:sta\nran:status\n' == 'group:status\nran:status\n'
+E         
+E         - group:status
+E         ?          ---
+E         + group:sta
+E           ran:status
+
+tests/test_feature_group_dispatch.py:55: AssertionError
+__________________ test_r2_subcommand_context_uses_full_name ___________________
+
+    def test_r2_subcommand_context_uses_full_name():
+        cli = _make_cli(["status", "build"])
+        result = CliRunner().invoke(cli, ["b", "--help"])
+        assert result.exit_code == 0, result.output
+>       assert "Usage: cli build [OPTIONS]" in result.output
+E       AssertionError: assert 'Usage: cli build [OPTIONS]' in 'group:b\nUsage: cli b [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n'
+E        +  where 'group:b\nUsage: cli b [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
+
+tests/test_feature_group_dispatch.py:62: AssertionError
+________________ test_r5_hidden_command_not_a_prefix_candidate _________________
+
+    def test_r5_hidden_command_not_a_prefix_candidate():
+        cli = _make_cli(["debug", "deploy"], hidden=("debug",))
+        result = CliRunner().invoke(cli, ["de"])
+        assert result.exit_code == 0, result.output
+>       assert result.output == "group:deploy\nran:deploy\n"
+E       AssertionError: assert 'group:de\nran:deploy\n' == 'group:deploy\nran:deploy\n'
+E         
+E         - group:deploy
+E         ?         ----
+E         + group:de
+E           ran:deploy
+
+tests/test_feature_group_dispatch.py:148: AssertionError
+_______________ test_r6_prefix_compared_against_normalized_names _______________
+
+    def test_r6_prefix_compared_against_normalized_names():
+        cli = _make_cli(["Status", "build"], context_settings={"token_normalize_func": str.lower})
+        result = CliRunner().invoke(cli, ["STA"])
+        assert result.exit_code == 0, result.output
+>       assert result.output == "group:Status\nran:Status\n"
+E       AssertionError: assert 'group:sta\nran:Status\n' == 'group:Status\nran:Status\n'
+E         
+E         - group:Status
+E         ?       ^  ---
+E         + group:sta
+E         ?       ^
+E           ran:Status
+
+tests/test_feature_group_dispatch.py:166: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_group_dispatch.py::test_r2_unique_prefix_invokes_command_with_full_name
+FAILED tests/test_feature_group_dispatch.py::test_r2_subcommand_context_uses_full_name
+FAILED tests/test_feature_group_dispatch.py::test_r5_hidden_command_not_a_prefix_candidate
+FAILED tests/test_feature_group_dispatch.py::test_r6_prefix_compared_against_normalized_names
+4 failed, 14 passed in 0.18s

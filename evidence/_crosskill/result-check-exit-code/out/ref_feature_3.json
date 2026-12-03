@@ -1,0 +1,22 @@
+{
+"tests/test_feature_testing_runner.py::test_r1_default_expected_is_zero_and_raises_on_failure": "passed",
+"tests/test_feature_testing_runner.py::test_r1_explicit_expected_matches_non_zero_code": "passed",
+"tests/test_feature_testing_runner.py::test_r1_success_returns_same_result": "passed",
+"tests/test_feature_testing_runner.py::test_r2_first_line_reports_expected_and_actual": "passed",
+"tests/test_feature_testing_runner.py::test_r2_first_line_when_success_was_not_expected": "passed",
+"tests/test_feature_testing_runner.py::test_r3_none_accepts_exit_code_one": "passed",
+"tests/test_feature_testing_runner.py::test_r3_none_accepts_other_non_zero_codes": "passed",
+"tests/test_feature_testing_runner.py::test_r3_none_fails_on_success": "passed",
+"tests/test_feature_testing_runner.py::test_r4_assertion_is_chained_to_exception": "passed",
+"tests/test_feature_testing_runner.py::test_r4_exception_line_and_full_message": "passed",
+"tests/test_feature_testing_runner.py::test_r5_no_exception_has_no_cause": "passed",
+"tests/test_feature_testing_runner.py::test_r5_system_exit_not_reported_as_exception": "passed",
+"tests/test_feature_testing_runner.py::test_r5_usage_error_has_no_exception_line": "passed",
+"tests/test_feature_testing_runner.py::test_r6_empty_output": "passed",
+"tests/test_feature_testing_runner.py::test_r6_leading_and_inner_newlines_kept": "passed",
+"tests/test_feature_testing_runner.py::test_r6_newline_only_output_is_empty": "passed",
+"tests/test_feature_testing_runner.py::test_r6_output_trailing_newlines_removed": "passed",
+"tests/test_feature_testing_runner.py::test_r7_bool_rejected_even_if_equal": "passed",
+"tests/test_feature_testing_runner.py::test_r7_false_rejected_on_success": "passed",
+"tests/test_feature_testing_runner.py::test_r7_string_rejected": "passed"
+}

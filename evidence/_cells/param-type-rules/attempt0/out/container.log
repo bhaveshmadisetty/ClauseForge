@@ -1,0 +1,13 @@
+base_feature exit=1
+base_full exit=0
+apply ok
+ref_full exit=0
+ref_feature_2 exit=0
+ref_feature_3 exit=0
+mut_R1_0 exit=1
+mut_R2_1 exit=1
+mut_R3_2 exit=1
+mut_R4_3 exit=1
+mut_R5_4 exit=1
+mut_R6_5 exit=1
+mut_R7_6 exit=1

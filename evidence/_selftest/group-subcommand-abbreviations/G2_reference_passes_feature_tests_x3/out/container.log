@@ -1,0 +1,6 @@
+base_feature exit=1
+base_full exit=0
+apply ok
+ref_full exit=1
+ref_feature_2 exit=1
+ref_feature_3 exit=1

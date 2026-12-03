@@ -1,0 +1,66 @@
+........................................................................ [  4%]
+........................................................................ [  9%]
+..................................................x..................... [ 14%]
+........................................................................ [ 19%]
+..................................................................F.F... [ 24%]
+........................................................................ [ 29%]
+........................................................................ [ 33%]
+........................................................................ [ 38%]
+........................................................................ [ 43%]
+........................................................................ [ 48%]
+........................................................................ [ 53%]
+........................................................................ [ 58%]
+........................................................................ [ 63%]
+........................................................................ [ 67%]
+....F................................................................... [ 72%]
+...........................sssssssssssssssssssss................ss...... [ 77%]
+........................................................................ [ 82%]
+........................................................................ [ 87%]
+........................................................................ [ 92%]
+........................................................................ [ 97%]
+............................................                             [100%]
+=================================== FAILURES ===================================
+___________________________ test_r1_default_is_false ___________________________
+
+    def test_r1_default_is_false():
+        opt = click.Option(["--tag"], multiple=True)
+        arg = click.Argument(["files"], nargs=-1)
+>       assert opt.complete_unique is False
+E       assert True is False
+E        +  where True = <Option tag>.complete_unique
+
+tests/test_feature_shell_completion.py:52: AssertionError
+_____________________ test_r1_false_keeps_repeated_values ______________________
+
+    def test_r1_false_keeps_repeated_values():
+        cli = _tag_cli(complete_unique=False)
+>       assert _words(cli, ["--tag", "a", "--tag"], "") == ["a", "ab", "b"]
+E       AssertionError: assert ['ab', 'b'] == ['a', 'ab', 'b']
+E         
+E         At index 0 diff: 'ab' != 'a'
+E         Right contains one more item: 'b'
+E         Use -v to get more diff
+
+tests/test_feature_shell_completion.py:70: AssertionError
+_____________________________ test_option_multiple _____________________________
+
+    def test_option_multiple():
+        cli = Command(
+            "type",
+            params=[Option(["-m"], type=Choice(["a", "b"]), multiple=True), Option(["-f"])],
+        )
+        assert _get_words(cli, ["-m"], "") == ["a", "b"]
+        assert "-m" in _get_words(cli, ["-m", "a"], "-")
+>       assert _get_words(cli, ["-m", "a", "-m"], "") == ["a", "b"]
+E       AssertionError: assert ['b'] == ['a', 'b']
+E         
+E         At index 0 diff: 'b' != 'a'
+E         Right contains one more item: 'b'
+E         Use -v to get more diff
+
+tests/test_shell_completion.py:259: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_shell_completion.py::test_r1_default_is_false - ass...
+FAILED tests/test_feature_shell_completion.py::test_r1_false_keeps_repeated_values
+FAILED tests/test_shell_completion.py::test_option_multiple - AssertionError:...
+3 failed, 1457 passed, 23 skipped, 30000 deselected, 1 xfailed in 8.79s

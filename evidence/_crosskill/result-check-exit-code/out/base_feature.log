@@ -1,0 +1,203 @@
+FFFFFFFFFFFFFFFFFFFF                                                     [100%]
+=================================== FAILURES ===================================
+_____________________ test_r1_success_returns_same_result ______________________
+
+    def test_r1_success_returns_same_result():
+        result = CliRunner().invoke(_echo_cmd("hello\n"))
+>       assert result.check_exit_code() is result
+E       AttributeError: 'Result' object has no attribute 'check_exit_code'
+
+tests/test_feature_testing_runner.py:46: AttributeError
+____________ test_r1_default_expected_is_zero_and_raises_on_failure ____________
+
+    def test_r1_default_expected_is_zero_and_raises_on_failure():
+        result = CliRunner().invoke(_exit_cmd(1))
+        with pytest.raises(AssertionError):
+>           result.check_exit_code()
+E           AttributeError: 'Result' object has no attribute 'check_exit_code'
+
+tests/test_feature_testing_runner.py:53: AttributeError
+_______________ test_r1_explicit_expected_matches_non_zero_code ________________
+
+    def test_r1_explicit_expected_matches_non_zero_code():
+        result = CliRunner().invoke(_usage_cmd(), [])
+        assert result.exit_code == 2
+>       assert result.check_exit_code(2) is result
+E       AttributeError: 'Result' object has no attribute 'check_exit_code'
+
+tests/test_feature_testing_runner.py:59: AttributeError
+________________ test_r2_first_line_reports_expected_and_actual ________________
+
+    def test_r2_first_line_reports_expected_and_actual():
+        result = CliRunner().invoke(_exit_cmd(3))
+        with pytest.raises(AssertionError) as excinfo:
+>           result.check_exit_code()
+E           AttributeError: 'Result' object has no attribute 'check_exit_code'
+
+tests/test_feature_testing_runner.py:67: AttributeError
+_______________ test_r2_first_line_when_success_was_not_expected _______________
+
+    def test_r2_first_line_when_success_was_not_expected():
+        result = CliRunner().invoke(_echo_cmd("x"))
+        with pytest.raises(AssertionError) as excinfo:
+>           result.check_exit_code(5)
+E           AttributeError: 'Result' object has no attribute 'check_exit_code'
+
+tests/test_feature_testing_runner.py:74: AttributeError
+______________________ test_r3_none_accepts_exit_code_one ______________________
+
+    def test_r3_none_accepts_exit_code_one():
+        result = CliRunner().invoke(_exit_cmd(1))
+>       assert result.check_exit_code(None) is result
+E       AttributeError: 'Result' object has no attribute 'check_exit_code'
+
+tests/test_feature_testing_runner.py:80: AttributeError
+__________________ test_r3_none_accepts_other_non_zero_codes ___________________
+
+    def test_r3_none_accepts_other_non_zero_codes():
+        runner = CliRunner()
+        usage = runner.invoke(_usage_cmd(), [])
+>       assert usage.check_exit_code(None) is usage
+E       AttributeError: 'Result' object has no attribute 'check_exit_code'
+
+tests/test_feature_testing_runner.py:86: AttributeError
+________________________ test_r3_none_fails_on_success _________________________
+
+    def test_r3_none_fails_on_success():
+        result = CliRunner().invoke(_echo_cmd("ok\n"))
+        with pytest.raises(AssertionError) as excinfo:
+>           result.check_exit_code(None)
+E           AttributeError: 'Result' object has no attribute 'check_exit_code'
+
+tests/test_feature_testing_runner.py:94: AttributeError
+___________________ test_r4_exception_line_and_full_message ____________________
+
+    def test_r4_exception_line_and_full_message():
+        result = CliRunner().invoke(_raise_cmd())
+        with pytest.raises(AssertionError) as excinfo:
+>           result.check_exit_code()
+E           AttributeError: 'Result' object has no attribute 'check_exit_code'
+
+tests/test_feature_testing_runner.py:103: AttributeError
+__________________ test_r4_assertion_is_chained_to_exception ___________________
+
+    def test_r4_assertion_is_chained_to_exception():
+        result = CliRunner().invoke(_raise_cmd())
+        with pytest.raises(AssertionError) as excinfo:
+>           result.check_exit_code(2)
+E           AttributeError: 'Result' object has no attribute 'check_exit_code'
+
+tests/test_feature_testing_runner.py:112: AttributeError
+________________ test_r5_system_exit_not_reported_as_exception _________________
+
+    def test_r5_system_exit_not_reported_as_exception():
+        result = CliRunner().invoke(_exit_cmd(3, "hi\n"))
+        assert isinstance(result.exception, SystemExit)
+        with pytest.raises(AssertionError) as excinfo:
+>           result.check_exit_code()
+E           AttributeError: 'Result' object has no attribute 'check_exit_code'
+
+tests/test_feature_testing_runner.py:122: AttributeError
+__________________ test_r5_usage_error_has_no_exception_line ___________________
+
+    def test_r5_usage_error_has_no_exception_line():
+        result = CliRunner().invoke(_usage_cmd(), [])
+        with pytest.raises(AssertionError) as excinfo:
+>           result.check_exit_code(0)
+E           AttributeError: 'Result' object has no attribute 'check_exit_code'
+
+tests/test_feature_testing_runner.py:130: AttributeError
+______________________ test_r5_no_exception_has_no_cause _______________________
+
+    def test_r5_no_exception_has_no_cause():
+        result = CliRunner().invoke(_echo_cmd("x\n"))
+        with pytest.raises(AssertionError) as excinfo:
+>           result.check_exit_code(4)
+E           AttributeError: 'Result' object has no attribute 'check_exit_code'
+
+tests/test_feature_testing_runner.py:140: AttributeError
+___________________ test_r6_output_trailing_newlines_removed ___________________
+
+    def test_r6_output_trailing_newlines_removed():
+        result = CliRunner().invoke(_echo_cmd("a\nb\n\n"))
+        with pytest.raises(AssertionError) as excinfo:
+>           result.check_exit_code(1)
+E           AttributeError: 'Result' object has no attribute 'check_exit_code'
+
+tests/test_feature_testing_runner.py:148: AttributeError
+___________________ test_r6_leading_and_inner_newlines_kept ____________________
+
+    def test_r6_leading_and_inner_newlines_kept():
+        result = CliRunner().invoke(_echo_cmd("\nx\n\ny\n"))
+        with pytest.raises(AssertionError) as excinfo:
+>           result.check_exit_code(1)
+E           AttributeError: 'Result' object has no attribute 'check_exit_code'
+
+tests/test_feature_testing_runner.py:155: AttributeError
+_____________________________ test_r6_empty_output _____________________________
+
+    def test_r6_empty_output():
+        result = CliRunner().invoke(_echo_cmd(""))
+        with pytest.raises(AssertionError) as excinfo:
+>           result.check_exit_code(1)
+E           AttributeError: 'Result' object has no attribute 'check_exit_code'
+
+tests/test_feature_testing_runner.py:162: AttributeError
+_____________________ test_r6_newline_only_output_is_empty _____________________
+
+    def test_r6_newline_only_output_is_empty():
+        result = CliRunner().invoke(_echo_cmd("\n\n"))
+        with pytest.raises(AssertionError) as excinfo:
+>           result.check_exit_code(1)
+E           AttributeError: 'Result' object has no attribute 'check_exit_code'
+
+tests/test_feature_testing_runner.py:169: AttributeError
+_____________________ test_r7_bool_rejected_even_if_equal ______________________
+
+    def test_r7_bool_rejected_even_if_equal():
+        result = CliRunner().invoke(_exit_cmd(1))
+        with pytest.raises(TypeError) as excinfo:
+>           result.check_exit_code(True)
+E           AttributeError: 'Result' object has no attribute 'check_exit_code'
+
+tests/test_feature_testing_runner.py:176: AttributeError
+______________________ test_r7_false_rejected_on_success _______________________
+
+    def test_r7_false_rejected_on_success():
+        result = CliRunner().invoke(_echo_cmd(""))
+        with pytest.raises(TypeError) as excinfo:
+>           result.check_exit_code(False)
+E           AttributeError: 'Result' object has no attribute 'check_exit_code'
+
+tests/test_feature_testing_runner.py:183: AttributeError
+___________________________ test_r7_string_rejected ____________________________
+
+    def test_r7_string_rejected():
+        result = CliRunner().invoke(_echo_cmd(""))
+        with pytest.raises(TypeError) as excinfo:
+>           result.check_exit_code("0")
+E           AttributeError: 'Result' object has no attribute 'check_exit_code'
+
+tests/test_feature_testing_runner.py:190: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_testing_runner.py::test_r1_success_returns_same_result
+FAILED tests/test_feature_testing_runner.py::test_r1_default_expected_is_zero_and_raises_on_failure
+FAILED tests/test_feature_testing_runner.py::test_r1_explicit_expected_matches_non_zero_code
+FAILED tests/test_feature_testing_runner.py::test_r2_first_line_reports_expected_and_actual
+FAILED tests/test_feature_testing_runner.py::test_r2_first_line_when_success_was_not_expected
+FAILED tests/test_feature_testing_runner.py::test_r3_none_accepts_exit_code_one
+FAILED tests/test_feature_testing_runner.py::test_r3_none_accepts_other_non_zero_codes
+FAILED tests/test_feature_testing_runner.py::test_r3_none_fails_on_success - ...
+FAILED tests/test_feature_testing_runner.py::test_r4_exception_line_and_full_message
+FAILED tests/test_feature_testing_runner.py::test_r4_assertion_is_chained_to_exception
+FAILED tests/test_feature_testing_runner.py::test_r5_system_exit_not_reported_as_exception
+FAILED tests/test_feature_testing_runner.py::test_r5_usage_error_has_no_exception_line
+FAILED tests/test_feature_testing_runner.py::test_r5_no_exception_has_no_cause
+FAILED tests/test_feature_testing_runner.py::test_r6_output_trailing_newlines_removed
+FAILED tests/test_feature_testing_runner.py::test_r6_leading_and_inner_newlines_kept
+FAILED tests/test_feature_testing_runner.py::test_r6_empty_output - Attribute...
+FAILED tests/test_feature_testing_runner.py::test_r6_newline_only_output_is_empty
+FAILED tests/test_feature_testing_runner.py::test_r7_bool_rejected_even_if_equal
+FAILED tests/test_feature_testing_runner.py::test_r7_false_rejected_on_success
+FAILED tests/test_feature_testing_runner.py::test_r7_string_rejected - Attrib...
+20 failed in 0.28s

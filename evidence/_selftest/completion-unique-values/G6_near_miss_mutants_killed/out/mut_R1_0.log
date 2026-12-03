@@ -1,0 +1,15 @@
+F                                                                        [100%]
+=================================== FAILURES ===================================
+___________________________ test_r1_default_is_false ___________________________
+
+    def test_r1_default_is_false():
+        opt = click.Option(["--tag"], multiple=True)
+        arg = click.Argument(["files"], nargs=-1)
+>       assert opt.complete_unique is False
+E       assert True is False
+E        +  where True = <Option tag>.complete_unique
+
+tests/test_feature_shell_completion.py:52: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_shell_completion.py::test_r1_default_is_false - ass...
+1 failed in 0.14s

@@ -1,0 +1,22 @@
+{
+"tests/test_feature_help_formatting.py::test_r1_decorator_forwards_help_group": "passed",
+"tests/test_feature_help_formatting.py::test_r1_grouped_option_not_in_options_section": "passed",
+"tests/test_feature_help_formatting.py::test_r1_option_attribute_default_and_value": "passed",
+"tests/test_feature_help_formatting.py::test_r1_ungrouped_options_unchanged": "passed",
+"tests/test_feature_help_formatting.py::test_r2_exact_output": "passed",
+"tests/test_feature_help_formatting.py::test_r2_group_section_after_options_section": "passed",
+"tests/test_feature_help_formatting.py::test_r2_heading_used_verbatim": "passed",
+"tests/test_feature_help_formatting.py::test_r2_sections_aligned_independently": "passed",
+"tests/test_feature_help_formatting.py::test_r3_groups_in_declaration_order_not_alphabetical": "passed",
+"tests/test_feature_help_formatting.py::test_r3_interleaved_declarations_are_collected": "passed",
+"tests/test_feature_help_formatting.py::test_r3_options_within_group_in_declaration_order": "passed",
+"tests/test_feature_help_formatting.py::test_r4_all_hidden_group_has_no_section": "passed",
+"tests/test_feature_help_formatting.py::test_r4_hidden_option_does_not_affect_order": "passed",
+"tests/test_feature_help_formatting.py::test_r4_mixed_hidden_and_visible_in_group": "passed",
+"tests/test_feature_help_formatting.py::test_r4_options_section_omitted_when_no_ungrouped_options": "passed",
+"tests/test_feature_help_formatting.py::test_r5_group_multiple_sections_before_commands": "passed",
+"tests/test_feature_help_formatting.py::test_r5_group_option_sections_before_commands": "passed",
+"tests/test_feature_help_formatting.py::test_r6_empty_string_rejected": "passed",
+"tests/test_feature_help_formatting.py::test_r6_rejected_via_decorator": "passed",
+"tests/test_feature_help_formatting.py::test_r6_whitespace_only_rejected": "passed"
+}

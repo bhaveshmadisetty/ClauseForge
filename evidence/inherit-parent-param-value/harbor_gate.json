@@ -1,0 +1,54 @@
+{
+  "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 96,
+    "details": {
+      "reward": 0.0,
+      "f2p_total": 22,
+      "f2p_passed": 0,
+      "f2p_failed": [
+        "tests/test_feature_value_source.py::test_r1_full_member_order",
+        "tests/test_feature_value_source.py::test_r1_inherited_member_ordering",
+        "tests/test_feature_value_source.py::test_r2_argument_can_inherit",
+        "tests/test_feature_value_source.py::test_r2_inherit_attribute_defaults_and_values",
+        "tests/test_feature_value_source.py::test_r2_inherited_value_satisfies_required",
+        "tests/test_feature_value_source.py::test_r2_inherited_value_uses_child_type_and_callback",
+        "tests/test_feature_value_source.py::test_r2_option_inherits_parent_commandline_value",
+        "tests/test_feature_value_source.py::test_r3_child_auto_envvar_beats_inherited",
+        "tests/test_feature_value_source.py::test_r3_child_commandline_beats_inherited",
+        "tests/test_feature_value_source.py::test_r3_child_envvar_beats_inherited",
+        "tests/test_feature_value_source.py::test_r3_inherited_beats_default_map",
+        "tests/test_feature_value_source.py::test_r4_child_default_map_used_when_parent_not_explicit",
+        "tests/test_feature_value_source.py::test_r4_parent_default_is_not_inherited",
+        "tests/test_feature_value_source.py::test_r4_parent_default_map_is_not_inherited",
+        "tests/test_feature_value_source.py::test_r4_parent_envvar_value_is_inherited",
+        "tests/test_feature_value_source.py::test_r5_grandparent_value_reached_through_parent_with_default",
+        "tests/test_feature_value_source.py::test_r5_grandparent_value_reached_through_parent_without_param",
+        "tests/test_feature_value_source.py::test_r5_nearest_ancestor_wins",
+        "tests/test_feature_value_source.py::test_r6_string_ignores_parent_param_with_own_name",
+        "tests/test_feature_value_source.py::test_r6_string_inherits_differently_named_parameter",
+        "tests/test_feature_value_source.py::test_r7_inherited_value_suppresses_prompt",
+        "tests/test_feature_value_source.py::test_r7_prompts_when_nothing_to_inherit"
+      ],
+      "p2p_total": 1436,
+      "p2p_failed": [],
+      "p2p_failed_count": 0
+    }
+  },
+  "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 79,
+    "details": {
+      "reward": 1.0,
+      "f2p_total": 22,
+      "f2p_passed": 22,
+      "f2p_failed": [],
+      "p2p_total": 1436,
+      "p2p_failed": [],
+      "p2p_failed_count": 0
+    }
+  },
+  "passed": true
+}

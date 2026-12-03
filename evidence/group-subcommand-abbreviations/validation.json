@@ -1,0 +1,97 @@
+{
+  "cell": "group-dispatch",
+  "accepted": true,
+  "attempts": [
+    {
+      "attempt": 0,
+      "gates": {
+        "G1_patch_applies": true,
+        "G0_tests_collected": true,
+        "G2_reference_passes_feature_tests_x3": true,
+        "G3_no_regressions": true,
+        "G4_feature_tests_fail_on_base": true,
+        "G5_every_clause_tested": true,
+        "G5b_clauses_stated_in_instruction": true,
+        "G6_near_miss_mutants_killed": true,
+        "G7_no_solution_leak": true,
+        "G8_harbor_nop_0_oracle_1": true
+      },
+      "findings": []
+    }
+  ],
+  "llm_cost_usd": 0.7311,
+  "models": [
+    "claude-opus-5-5[1m]"
+  ],
+  "slug": "group-subcommand-abbreviations",
+  "task_dir": "tasks\\group-subcommand-abbreviations",
+  "stats": {
+    "feature_tests": 18,
+    "f2p": 18,
+    "p2p": 1436,
+    "clauses": 7,
+    "patch_added_lines": 61
+  },
+  "mutants": {
+    "R1_0": "killed",
+    "R2_1": "killed",
+    "R3_2": "killed",
+    "R4_3": "killed",
+    "R5_4": "killed",
+    "R6_5": "killed",
+    "R7_6": "killed"
+  },
+  "mutant_kill_rate": 1.0,
+  "leak_ratio": 0.0,
+  "pruned_base_passing": [],
+  "gates": {
+    "G1_patch_applies": true,
+    "G0_tests_collected": true,
+    "G2_reference_passes_feature_tests_x3": true,
+    "G3_no_regressions": true,
+    "G4_feature_tests_fail_on_base": true,
+    "G5_every_clause_tested": true,
+    "G5b_clauses_stated_in_instruction": true,
+    "G6_near_miss_mutants_killed": true,
+    "G7_no_solution_leak": true,
+    "G8_harbor_nop_0_oracle_1": true
+  },
+  "clauses": [
+    {
+      "id": "R1",
+      "text": "New Group kwarg/attribute allow_abbreviations, default False (no prefix matching)."
+    },
+    {
+      "id": "R2",
+      "text": "A unique prefix invokes the command under its full name, incl. chain mode and CommandCollection."
+    },
+    {
+      "id": "R3",
+      "text": "Exact (or normalized exact) matches take precedence; hidden commands reachable by exact name."
+    },
+    {
+      "id": "R4",
+      "text": "Multiple matches fail with 'Ambiguous command ...' listing sorted names, exit code 2."
+    },
+    {
+      "id": "R5",
+      "text": "Hidden commands are never prefix candidates."
+    },
+    {
+      "id": "R6",
+      "text": "token_normalize_func is applied to both typed name and candidate names; messages use typed/registered names."
+    },
+    {
+      "id": "R7",
+      "text": "An empty subcommand name never prefix-matches and gives 'No such command'."
+    }
+  ],
+  "harbor": {
+    "nop": {
+      "reward": 0.0
+    },
+    "oracle": {
+      "reward": 1.0
+    }
+  }
+}

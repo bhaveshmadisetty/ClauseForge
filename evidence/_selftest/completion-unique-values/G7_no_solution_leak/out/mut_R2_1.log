@@ -1,0 +1,130 @@
+....FFF....F..F.FFF.....                                                 [100%]
+=================================== FAILURES ===================================
+_____________________ test_r2_option_excludes_given_value ______________________
+
+    def test_r2_option_excludes_given_value():
+        cli = _tag_cli(complete_unique=True)
+>       assert _words(cli, ["--tag", "a", "--tag"], "") == ["ab", "b"]
+E       AssertionError: assert ['a', 'ab', 'b'] == ['ab', 'b']
+E         
+E         At index 0 diff: 'a' != 'ab'
+E         Left contains one more item: 'b'
+E         Use -v to get more diff
+
+tests/test_feature_shell_completion.py:83: AssertionError
+_____________________ test_r2_option_excludes_with_prefix ______________________
+
+    def test_r2_option_excludes_with_prefix():
+        cli = _tag_cli(complete_unique=True)
+>       assert _words(cli, ["--tag", "a", "--tag"], "a") == ["ab"]
+E       AssertionError: assert ['a', 'ab'] == ['ab']
+E         
+E         At index 0 diff: 'a' != 'ab'
+E         Left contains one more item: 'ab'
+E         Use -v to get more diff
+
+tests/test_feature_shell_completion.py:88: AssertionError
+____________________ test_r2_option_excludes_several_values ____________________
+
+    def test_r2_option_excludes_several_values():
+        cli = _tag_cli(complete_unique=True)
+>       assert _words(cli, ["--tag", "b", "--tag", "a", "--tag"], "") == ["ab"]
+E       AssertionError: assert ['a', 'ab', 'b'] == ['ab']
+E         
+E         At index 0 diff: 'a' != 'ab'
+E         Left contains 2 more items, first extra item: 'ab'
+E         Use -v to get more diff
+
+tests/test_feature_shell_completion.py:93: AssertionError
+______________________ test_r4_custom_string_completions _______________________
+
+    def test_r4_custom_string_completions():
+        def complete(ctx, param, incomplete):
+            return ["one", "two", "three"]
+    
+        cli = click.Command(
+            "cli",
+            params=[
+                click.Option(
+                    ["--name"],
+                    multiple=True,
+                    shell_complete=complete,
+                    complete_unique=True,
+                )
+            ],
+        )
+>       assert _words(cli, ["--name", "two", "--name"], "") == ["one", "three"]
+E       AssertionError: assert ['one', 'two', 'three'] == ['one', 'three']
+E         
+E         At index 1 diff: 'two' != 'three'
+E         Left contains one more item: 'three'
+E         Use -v to get more diff
+
+tests/test_feature_shell_completion.py:137: AssertionError
+_____________ test_r5_default_not_excluded_when_other_value_given ______________
+
+    def test_r5_default_not_excluded_when_other_value_given():
+        cli = _tag_cli(complete_unique=True, default=("a",))
+>       assert _words(cli, ["--tag", "b", "--tag"], "") == ["a", "ab"]
+E       AssertionError: assert ['a', 'ab', 'b'] == ['a', 'ab']
+E         
+E         Left contains one more item: 'b'
+E         Use -v to get more diff
+
+tests/test_feature_shell_completion.py:171: AssertionError
+____________________ test_r6_int_values_compared_as_strings ____________________
+
+    def test_r6_int_values_compared_as_strings():
+        cli = _int_cli(["1", "2", "3"])
+>       assert _words(cli, ["--n", "1", "--n", "3", "--n"], "") == ["2"]
+E       AssertionError: assert ['1', '2', '3'] == ['2']
+E         
+E         At index 0 diff: '1' != '2'
+E         Left contains 2 more items, first extra item: '2'
+E         Use -v to get more diff
+
+tests/test_feature_shell_completion.py:203: AssertionError
+__________________ test_r6_converted_value_used_not_raw_text ___________________
+
+    def test_r6_converted_value_used_not_raw_text():
+        cli = _int_cli(["1", "01", "2"])
+>       assert _words(cli, ["--n", "01", "--n"], "") == ["01", "2"]
+E       AssertionError: assert ['1', '01', '2'] == ['01', '2']
+E         
+E         At index 0 diff: '1' != '01'
+E         Left contains one more item: '2'
+E         Use -v to get more diff
+
+tests/test_feature_shell_completion.py:208: AssertionError
+_______________________ test_r6_case_insensitive_choice ________________________
+
+    def test_r6_case_insensitive_choice():
+        cli = click.Command(
+            "cli",
+            params=[
+                click.Option(
+                    ["--color"],
+                    multiple=True,
+                    type=click.Choice(["red", "green", "blue"], case_sensitive=False),
+                    complete_unique=True,
+                )
+            ],
+        )
+>       assert _words(cli, ["--color", "RED", "--color"], "") == ["green", "blue"]
+E       AssertionError: assert ['red', 'green', 'blue'] == ['green', 'blue']
+E         
+E         At index 0 diff: 'red' != 'green'
+E         Left contains one more item: 'blue'
+E         Use -v to get more diff
+
+tests/test_feature_shell_completion.py:223: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_shell_completion.py::test_r2_option_excludes_given_value
+FAILED tests/test_feature_shell_completion.py::test_r2_option_excludes_with_prefix
+FAILED tests/test_feature_shell_completion.py::test_r2_option_excludes_several_values
+FAILED tests/test_feature_shell_completion.py::test_r4_custom_string_completions
+FAILED tests/test_feature_shell_completion.py::test_r5_default_not_excluded_when_other_value_given
+FAILED tests/test_feature_shell_completion.py::test_r6_int_values_compared_as_strings
+FAILED tests/test_feature_shell_completion.py::test_r6_converted_value_used_not_raw_text
+FAILED tests/test_feature_shell_completion.py::test_r6_case_insensitive_choice
+8 failed, 16 passed in 0.21s

@@ -1,0 +1,35 @@
+..............FF..                                                       [100%]
+=================================== FAILURES ===================================
+_______________ test_r6_prefix_compared_against_normalized_names _______________
+
+    def test_r6_prefix_compared_against_normalized_names():
+        cli = _make_cli(["Status", "build"], context_settings={"token_normalize_func": str.lower})
+        result = CliRunner().invoke(cli, ["STA"])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: cli [OPTIONS] COMMAND [ARGS]...
+E         Try 'cli --help' for help.
+E         
+E         Error: No such command 'STA'.
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_feature_group_dispatch.py:165: AssertionError
+___________ test_r6_ambiguity_with_normalization_reports_typed_name ____________
+
+    def test_r6_ambiguity_with_normalization_reports_typed_name():
+        cli = _make_cli(
+            ["Start", "Status", "build"],
+            context_settings={"token_normalize_func": str.lower},
+        )
+        result = CliRunner().invoke(cli, ["ST"])
+        assert result.exit_code == 2
+>       assert "Ambiguous command 'ST'. Possible matches: Start, Status." in result.output
+E       assert "Ambiguous command 'ST'. Possible matches: Start, Status." in "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: No such command 'ST'.\n"
+E        +  where "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: No such command 'ST'.\n" = <Result SystemExit(2)>.output
+
+tests/test_feature_group_dispatch.py:176: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_group_dispatch.py::test_r6_prefix_compared_against_normalized_names
+FAILED tests/test_feature_group_dispatch.py::test_r6_ambiguity_with_normalization_reports_typed_name
+2 failed, 16 passed in 0.17s

@@ -1,0 +1,20 @@
+{
+"tests/test_feature_group_dispatch.py::test_r1_default_is_disabled": "passed",
+"tests/test_feature_group_dispatch.py::test_r1_enabled_via_decorator_and_constructor": "passed",
+"tests/test_feature_group_dispatch.py::test_r2_chain_mode_resolves_each_command": "passed",
+"tests/test_feature_group_dispatch.py::test_r2_command_collection_sources_are_candidates": "passed",
+"tests/test_feature_group_dispatch.py::test_r2_non_prefix_still_no_such_command": "passed",
+"tests/test_feature_group_dispatch.py::test_r2_subcommand_context_uses_full_name": "passed",
+"tests/test_feature_group_dispatch.py::test_r2_unique_prefix_invokes_command_with_full_name": "passed",
+"tests/test_feature_group_dispatch.py::test_r3_exact_match_beats_longer_prefix_match": "passed",
+"tests/test_feature_group_dispatch.py::test_r3_hidden_command_reachable_by_exact_name": "passed",
+"tests/test_feature_group_dispatch.py::test_r3_normalized_exact_match_beats_prefix_match": "passed",
+"tests/test_feature_group_dispatch.py::test_r4_candidates_listed_alphabetically": "passed",
+"tests/test_feature_group_dispatch.py::test_r4_two_candidates_is_ambiguous": "passed",
+"tests/test_feature_group_dispatch.py::test_r5_hidden_command_not_a_prefix_candidate": "passed",
+"tests/test_feature_group_dispatch.py::test_r5_only_hidden_match_is_no_such_command": "passed",
+"tests/test_feature_group_dispatch.py::test_r6_ambiguity_with_normalization_reports_typed_name": "passed",
+"tests/test_feature_group_dispatch.py::test_r6_prefix_compared_against_normalized_names": "passed",
+"tests/test_feature_group_dispatch.py::test_r7_empty_name_with_several_commands_is_not_ambiguous": "failed",
+"tests/test_feature_group_dispatch.py::test_r7_empty_name_with_single_command": "failed"
+}

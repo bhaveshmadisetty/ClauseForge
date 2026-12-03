@@ -1,0 +1,150 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index fa485a0..2760180 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -51,6 +51,7 @@ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
++from .types import ByteSize as ByteSize
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
+diff --git a/src/click/types.py b/src/click/types.py
+index e71c1c2..deab714 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -3,6 +3,7 @@ from __future__ import annotations
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -751,6 +752,125 @@ class UUIDParameterType(ParamType):
+         return "UUID"
+ 
+ 
++class ByteSize(ParamType):
++    """Converts a human-readable size such as ``10MB`` or ``1.5 GiB``
++    into an ``int`` number of bytes.
++
++    A size is a non-negative decimal number, optionally followed by a
++    case-insensitive unit. Decimal units (``K``/``KB``, ``M``/``MB``,
++    ``G``/``GB``, ``T``/``TB``) are powers of 1000, binary units
++    (``KiB``, ``MiB``, ``GiB``, ``TiB``) are powers of 1024. A number
++    without a unit, or with the ``B`` unit, is a count of bytes. The
++    resulting size must be a whole number of bytes.
++
++    :param min: The minimum accepted size, inclusive. May be an ``int``
++        number of bytes or a size string.
++    :param max: The maximum accepted size, inclusive. May be an ``int``
++        number of bytes or a size string.
++
++    .. versionadded:: 8.3
++    """
++
++    name = "byte size"
++
++    units: t.ClassVar[dict[str, int]] = {
++        "": 1,
++        "B": 1,
++        "K": 1000,
++        "KB": 1000,
++        "M": 1000**2,
++        "MB": 1000**2,
++        "G": 1000**3,
++        "GB": 1000**3,
++        "T": 1000**4,
++        "TB": 1000**4,
++        "KIB": 1024,
++        "MIB": 1024**2,
++        "GIB": 1024**3,
++        "TIB": 1024**4,
++    }
++
++    _pattern: t.ClassVar[re.Pattern[str]] = re.compile(
++        r"(-?[0-9]+(?:\.[0-9]+)?)\s*([A-Za-z]*)"
++    )
++
++    def __init__(
++        self, min: int | str | None = None, max: int | str | None = None
++    ) -> None:
++        self.min: int | None = None
++        self.max: int | None = None
++        self.min = None if min is None else self.convert(min, None, None)
++        self.max = None if max is None else self.convert(max, None, None)
++
++    def to_info_dict(self) -> dict[str, t.Any]:
++        info_dict = super().to_info_dict()
++        info_dict.update(min=self.min, max=self.max)
++        return info_dict
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
++        return "SIZE"
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> t.Any:
++        from decimal import Decimal
++
++        invalid = _("{value!r} is not a valid byte size.").format(value=value)
++
++        if isinstance(value, int) and not isinstance(value, bool):
++            if value < 0:
++                self.fail(invalid, param, ctx)
++
++            return self._check_range(value, param, ctx)
++
++        match = self._pattern.fullmatch(str(value).strip())
++        multiplier = None if match is None else self.units.get(match[2].upper())
++
++        if match is None or multiplier is None:
++            self.fail(invalid, param, ctx)
++
++        amount = Decimal(match[1]) * multiplier
++
++        if amount != amount.to_integral_value():
++            self.fail(
++                _("{value!r} is not a whole number of bytes.").format(value=value),
++                param,
++                ctx,
++            )
++
++        return self._check_range(int(amount), param, ctx)
++
++    def _check_range(
++        self, rv: int, param: Parameter | None, ctx: Context | None
++    ) -> int:
++        lt_min = self.min is not None and rv < self.min
++        gt_max = self.max is not None and rv > self.max
++
++        if lt_min or gt_max:
++            self.fail(
++                _("{value} is not in the range {range}.").format(
++                    value=rv, range=self._describe_range()
++                ),
++                param,
++                ctx,
++            )
++
++        return rv
++
++    def _describe_range(self) -> str:
++        """Describe the range for use in error messages."""
++        if self.min is None:
++            return f"x<={self.max}"
++
++        if self.max is None:
++            return f"x>={self.min}"
++
++        return f"{self.min}<=x<={self.max}"
++
++    def __repr__(self) -> str:
++        return "ByteSize"
++
++
+ class File(ParamType):
+     """Declares a parameter to be a file for reading or writing.  The file
+     is automatically closed once the context tears down (after the command

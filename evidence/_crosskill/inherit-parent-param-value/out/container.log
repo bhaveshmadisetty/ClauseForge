@@ -1,0 +1,13 @@
+base_feature exit=1
+base_full exit=0
+apply ok
+ref_full exit=0
+ref_feature_2 exit=0
+ref_feature_3 exit=0
+x_byte-size-param-type exit=1
+x_completion-unique-values exit=1
+x_group-subcommand-abbreviations exit=1
+x_option-conflicts-with-requires exit=1
+x_option-help-group-sections exit=1
+x_option-unique-max-count exit=1
+x_result-check-exit-code exit=1

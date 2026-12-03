@@ -92,16 +92,21 @@ def harbor_gate(task_dir: Path, agents=("nop", "oracle")) -> dict:
         harbor = shutil.which("harbor") or "harbor"
     out = {}
     for agent in agents:
-        jobs = ROOT / "jobs" / task_dir.name / agent
-        shutil.rmtree(jobs, ignore_errors=True)
-        t0 = time.time()
-        p = run([harbor, "run", "-p", str(task_dir), "-a", agent, "-k", "1", "-o", str(jobs), "-y"],
-                timeout=3600)
-        rewards = [float(f.read_text().strip() or "nan") for f in jobs.rglob("verifier/reward.txt")]
-        details = [read_json(f) for f in jobs.rglob("verifier/details.json")]
-        out[agent] = {"reward": rewards[0] if rewards else None, "exit": p.returncode,
-                      "seconds": round(time.time() - t0), "details": details[0] if details else None}
-        if not rewards:
+        infra_errors = []
+        for attempt in range(3):   # null reward = environment crash (infra), not a task verdict -> retry
+            jobs = ROOT / "jobs" / task_dir.name / agent
+            shutil.rmtree(jobs, ignore_errors=True)
+            t0 = time.time()
+            p = run([harbor, "run", "-p", str(task_dir), "-a", agent, "-k", "1", "-o", str(jobs), "-y"],
+                    timeout=3600)
+            rewards = [float(f.read_text().strip() or "nan") for f in jobs.rglob("verifier/reward.txt")]
+            details = [read_json(f) for f in jobs.rglob("verifier/details.json")]
+            out[agent] = {"reward": rewards[0] if rewards else None, "exit": p.returncode,
+                          "seconds": round(time.time() - t0), "details": details[0] if details else None,
+                          "infra_retries": infra_errors}
+            if rewards:
+                break
+            infra_errors.append((p.stdout + p.stderr)[-600:])
             out[agent]["stdout_tail"] = (p.stdout + p.stderr)[-1500:]
     out["passed"] = out.get("nop", {}).get("reward") == 0.0 and out.get("oracle", {}).get("reward") == 1.0
     write_json(EVIDENCE / task_dir.name / "harbor_gate.json", out)

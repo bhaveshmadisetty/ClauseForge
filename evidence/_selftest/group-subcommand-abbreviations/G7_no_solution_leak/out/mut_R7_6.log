@@ -1,0 +1,27 @@
+................FF                                                       [100%]
+=================================== FAILURES ===================================
+____________________ test_r7_empty_name_with_single_command ____________________
+
+    def test_r7_empty_name_with_single_command():
+        cli = _make_cli(["run"])
+        result = CliRunner().invoke(cli, [""])
+>       assert result.exit_code == 2
+E       assert 0 == 2
+E        +  where 0 = <Result okay>.exit_code
+
+tests/test_feature_group_dispatch.py:185: AssertionError
+__________ test_r7_empty_name_with_several_commands_is_not_ambiguous ___________
+
+    def test_r7_empty_name_with_several_commands_is_not_ambiguous():
+        cli = _make_cli(["run", "build"])
+        result = CliRunner().invoke(cli, [""])
+        assert result.exit_code == 2
+>       assert "No such command ''." in result.output
+E       assert "No such command ''." in "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: Ambiguous command ''. Possible matches: build, run.\n"
+E        +  where "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: Ambiguous command ''. Possible matches: build, run.\n" = <Result SystemExit(2)>.output
+
+tests/test_feature_group_dispatch.py:194: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_group_dispatch.py::test_r7_empty_name_with_single_command
+FAILED tests/test_feature_group_dispatch.py::test_r7_empty_name_with_several_commands_is_not_ambiguous
+2 failed, 16 passed in 0.10s

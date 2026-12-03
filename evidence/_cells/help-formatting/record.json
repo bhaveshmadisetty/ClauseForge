@@ -1,0 +1,93 @@
+{
+  "cell": "help-formatting",
+  "accepted": true,
+  "attempts": [
+    {
+      "attempt": 0,
+      "gates": {
+        "G1_patch_applies": true,
+        "G0_tests_collected": true,
+        "G2_reference_passes_feature_tests_x3": true,
+        "G3_no_regressions": true,
+        "G4_feature_tests_fail_on_base": true,
+        "G5_every_clause_tested": true,
+        "G5b_clauses_stated_in_instruction": true,
+        "G6_near_miss_mutants_killed": true,
+        "G7_no_solution_leak": true,
+        "G8_harbor_nop_0_oracle_1": true
+      },
+      "findings": []
+    }
+  ],
+  "llm_cost_usd": 1.007,
+  "models": [
+    "claude-opus-5-5[1m]"
+  ],
+  "slug": "option-help-group-sections",
+  "task_dir": "tasks\\option-help-group-sections",
+  "stats": {
+    "feature_tests": 20,
+    "f2p": 20,
+    "p2p": 1436,
+    "clauses": 6,
+    "patch_added_lines": 35
+  },
+  "mutants": {
+    "R1_0": "killed",
+    "R2_1": "killed",
+    "R3_2": "killed",
+    "R4_3": "killed",
+    "R5_4": "killed",
+    "R6_5": "killed"
+  },
+  "mutant_kill_rate": 1.0,
+  "leak_ratio": 0.0,
+  "pruned_base_passing": [],
+  "gates": {
+    "G1_patch_applies": true,
+    "G0_tests_collected": true,
+    "G2_reference_passes_feature_tests_x3": true,
+    "G3_no_regressions": true,
+    "G4_feature_tests_fail_on_base": true,
+    "G5_every_clause_tested": true,
+    "G5b_clauses_stated_in_instruction": true,
+    "G6_near_miss_mutants_killed": true,
+    "G7_no_solution_leak": true,
+    "G8_harbor_nop_0_oracle_1": true
+  },
+  "clauses": [
+    {
+      "id": "R1",
+      "text": "Option accepts help_group (default None), stored as attribute and forwarded by @click.option; grouped options are not listed under Options."
+    },
+    {
+      "id": "R2",
+      "text": "Each group gets a verbatim-named section after Options, formatted like Options with independent column alignment."
+    },
+    {
+      "id": "R3",
+      "text": "Group sections ordered by first visible option; options inside a section keep declaration order."
+    },
+    {
+      "id": "R4",
+      "text": "Hidden options are ignored for grouping; Options section omitted when there are no visible ungrouped options."
+    },
+    {
+      "id": "R5",
+      "text": "For groups, all option sections render before the Commands section."
+    },
+    {
+      "id": "R6",
+      "text": "Empty or whitespace-only help_group raises ValueError with an exact message."
+    }
+  ],
+  "harbor": {
+    "nop": {
+      "reward": 0.0
+    },
+    "oracle": {
+      "reward": 1.0
+    }
+  },
+  "cost_note": "cumulative session cost (resume reports cumulative totals)"
+}

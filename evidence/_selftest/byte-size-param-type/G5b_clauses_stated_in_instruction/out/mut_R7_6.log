@@ -1,0 +1,31 @@
+...................FF.                                                   [100%]
+=================================== FAILURES ===================================
+_____________________________ test_r7_help_metavar _____________________________
+
+    def test_r7_help_metavar():
+        result = _run(["--help"])
+        assert result.exit_code == 0, result.output
+>       assert "--size SIZE" in result.output
+E       AssertionError: assert '--size SIZE' in 'Usage: cli [OPTIONS]\n\nOptions:\n  --size BYTE SIZE\n  --help            Show this message and exit.\n'
+E        +  where 'Usage: cli [OPTIONS]\n\nOptions:\n  --size BYTE SIZE\n  --help            Show this message and exit.\n' = <Result okay>.output
+
+tests/test_feature_param_type_rules.py:165: AssertionError
+___________________________ test_r7_argument_metavar ___________________________
+
+    def test_r7_argument_metavar():
+        @click.command()
+        @click.argument("limit", type=click.ByteSize())
+        def cli(limit):
+            pass
+    
+        result = CliRunner().invoke(cli, ["--help"])
+        assert result.exit_code == 0, result.output
+>       assert "Usage: cli [OPTIONS] SIZE" in result.output
+E       AssertionError: assert 'Usage: cli [OPTIONS] SIZE' in 'Usage: cli [OPTIONS] LIMIT\n\nOptions:\n  --help  Show this message and exit.\n'
+E        +  where 'Usage: cli [OPTIONS] LIMIT\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
+
+tests/test_feature_param_type_rules.py:176: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_param_type_rules.py::test_r7_help_metavar - Asserti...
+FAILED tests/test_feature_param_type_rules.py::test_r7_argument_metavar - Ass...
+2 failed, 20 passed in 0.23s

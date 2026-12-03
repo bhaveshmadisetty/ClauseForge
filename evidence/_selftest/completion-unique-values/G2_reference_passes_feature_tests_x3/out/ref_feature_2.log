@@ -1,0 +1,28 @@
+F.F.....................                                                 [100%]
+=================================== FAILURES ===================================
+___________________________ test_r1_default_is_false ___________________________
+
+    def test_r1_default_is_false():
+        opt = click.Option(["--tag"], multiple=True)
+        arg = click.Argument(["files"], nargs=-1)
+>       assert opt.complete_unique is False
+E       assert True is False
+E        +  where True = <Option tag>.complete_unique
+
+tests/test_feature_shell_completion.py:52: AssertionError
+_____________________ test_r1_false_keeps_repeated_values ______________________
+
+    def test_r1_false_keeps_repeated_values():
+        cli = _tag_cli(complete_unique=False)
+>       assert _words(cli, ["--tag", "a", "--tag"], "") == ["a", "ab", "b"]
+E       AssertionError: assert ['ab', 'b'] == ['a', 'ab', 'b']
+E         
+E         At index 0 diff: 'ab' != 'a'
+E         Right contains one more item: 'b'
+E         Use -v to get more diff
+
+tests/test_feature_shell_completion.py:70: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_shell_completion.py::test_r1_default_is_false - ass...
+FAILED tests/test_feature_shell_completion.py::test_r1_false_keeps_repeated_values
+2 failed, 22 passed in 0.13s

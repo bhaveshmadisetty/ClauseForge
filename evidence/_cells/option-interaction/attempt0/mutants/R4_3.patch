@@ -1,0 +1,129 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index d940dd8..4eb956d 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1268,6 +1268,8 @@ class Command:
+             if value is UNSET:
+                 ctx.params[name] = None
+ 
++        self._check_option_constraints(ctx)
++
+         if args and not ctx.allow_extra_args and not ctx.resilient_parsing:
+             ctx.fail(
+                 ngettext(
+@@ -1281,6 +1283,61 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _check_option_constraints(self, ctx: Context) -> None:
++        """Enforce the :attr:`Option.conflicts_with` and
++        :attr:`Option.requires` constraints declared on this command's
++        options. Only values explicitly provided by the user, from the
++        command line, an environment variable or a prompt, are taken
++        into account.
++
++        :meta private:
++        """
++        params = [p for p in self.get_params(ctx) if isinstance(p, Option)]
++        by_name: dict[str, Option] = {}
++
++        for param in params:
++            if param.name is not None:
++                by_name.setdefault(param.name, param)
++
++        for option in params:
++            for name in (*option.conflicts_with, *option.requires):
++                if name not in by_name:
++                    raise TypeError(
++                        f"{option.get_error_hint(ctx)} references unknown"
++                        f" option {name!r}."
++                    )
++
++        if ctx.resilient_parsing:
++            # Constraints are not enforced during shell completion.
++            return
++
++        def is_provided(name: str) -> bool:
++            source = ctx.get_parameter_source(name)
++            return source is not None and source < ParameterSource.DEFAULT
++
++        for option in params:
++            if option.name is None or not is_provided(option.name):
++                continue
++
++            for name in option.conflicts_with:
++                if is_provided(name):
++                    ctx.fail(
++                        _("{option} cannot be used together with {other}.").format(
++                            option=option.get_error_hint(ctx),
++                            other=by_name[name].get_error_hint(ctx),
++                        )
++                    )
++
++            missing = [name for name in option.requires if not is_provided(name)]
++
++            if missing:
++                ctx.fail(
++                    _("{option} requires {other}.").format(
++                        option=option.get_error_hint(ctx),
++                        other=by_name[missing[0]].get_error_hint(ctx),
++                    )
++                )
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2668,6 +2725,19 @@ class Parameter:
+         return self.type.shell_complete(ctx, self, incomplete)
+ 
+ 
++def _normalize_option_names(names: str | cabc.Sequence[str] | None) -> tuple[str, ...]:
++    """Normalize a single option name or a sequence of option names to a
++    tuple of names.
++    """
++    if names is None:
++        return ()
++
++    if isinstance(names, str):
++        return (names,)
++
++    return tuple(names)
++
++
+ class Option(Parameter):
+     """Options are usually optional values on the command line and
+     have some extra features that arguments don't have.
+@@ -2712,8 +2782,15 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param conflicts_with: The name, or names, of other options of the same
++        command that cannot be provided together with this option.
++    :param requires: The name, or names, of other options of the same
++        command that must be provided whenever this option is provided.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionchanged:: 8.4
++        Added the ``conflicts_with`` and ``requires`` parameters.
++
+     .. versionchanged:: 8.2
+         ``envvar`` used with ``flag_value`` will always use the ``flag_value``,
+         previously it would use the value of the environment variable.
+@@ -2755,6 +2832,8 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: str | cabc.Sequence[str] | None = None,
++        requires: str | cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         if help:
+@@ -2871,6 +2950,8 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.conflicts_with: tuple[str, ...] = _normalize_option_names(conflicts_with)
++        self.requires: tuple[str, ...] = _normalize_option_names(requires)
+ 
+         if __debug__:
+             if deprecated and prompt:

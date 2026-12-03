@@ -1,0 +1,70 @@
+........FFF.F...........                                                 [100%]
+=================================== FAILURES ===================================
+____________________ test_r3_argument_excludes_given_value _____________________
+
+    def test_r3_argument_excludes_given_value():
+        cli = _files_cli(complete_unique=True)
+>       assert _words(cli, ["x"], "") == ["y", "z"]
+E       AssertionError: assert ['x', 'y', 'z'] == ['y', 'z']
+E         
+E         At index 0 diff: 'x' != 'y'
+E         Left contains one more item: 'z'
+E         Use -v to get more diff
+
+tests/test_feature_shell_completion.py:106: AssertionError
+___________________ test_r3_argument_excludes_several_values ___________________
+
+    def test_r3_argument_excludes_several_values():
+        cli = _files_cli(complete_unique=True)
+>       assert _words(cli, ["z", "x"], "") == ["y"]
+E       AssertionError: assert ['x', 'y', 'z'] == ['y']
+E         
+E         At index 0 diff: 'x' != 'y'
+E         Left contains 2 more items, first extra item: 'y'
+E         Use -v to get more diff
+
+tests/test_feature_shell_completion.py:111: AssertionError
+_________________________ test_r3_argument_with_prefix _________________________
+
+    def test_r3_argument_with_prefix():
+        cli = _files_cli(complete_unique=True)
+>       assert _words(cli, ["y"], "y") == []
+E       AssertionError: assert ['y'] == []
+E         
+E         Left contains one more item: 'y'
+E         Use -v to get more diff
+
+tests/test_feature_shell_completion.py:116: AssertionError
+___________________ test_r4_custom_items_keep_help_and_order ___________________
+
+    def test_r4_custom_items_keep_help_and_order():
+        def complete(ctx, param, incomplete):
+            return [
+                CompletionItem("zeta", help="last letter"),
+                CompletionItem("alpha", help="first letter"),
+                CompletionItem("mu", help="middle letter"),
+            ]
+    
+        cli = click.Command(
+            "cli",
+            params=[
+                click.Argument(
+                    ["names"], nargs=-1, shell_complete=complete, complete_unique=True
+                )
+            ],
+        )
+        out = _completions(cli, ["alpha"], "")
+>       assert [c.value for c in out] == ["zeta", "mu"]
+E       AssertionError: assert ['zeta', 'alpha', 'mu'] == ['zeta', 'mu']
+E         
+E         At index 1 diff: 'alpha' != 'mu'
+E         Left contains one more item: 'mu'
+E         Use -v to get more diff
+
+tests/test_feature_shell_completion.py:157: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_shell_completion.py::test_r3_argument_excludes_given_value
+FAILED tests/test_feature_shell_completion.py::test_r3_argument_excludes_several_values
+FAILED tests/test_feature_shell_completion.py::test_r3_argument_with_prefix
+FAILED tests/test_feature_shell_completion.py::test_r4_custom_items_keep_help_and_order
+4 failed, 20 passed in 0.24s

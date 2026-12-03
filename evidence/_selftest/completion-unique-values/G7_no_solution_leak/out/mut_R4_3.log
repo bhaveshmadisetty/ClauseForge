@@ -1,0 +1,84 @@
+...........FF...FF......                                                 [100%]
+=================================== FAILURES ===================================
+______________________ test_r4_custom_string_completions _______________________
+
+    def test_r4_custom_string_completions():
+        def complete(ctx, param, incomplete):
+            return ["one", "two", "three"]
+    
+        cli = click.Command(
+            "cli",
+            params=[
+                click.Option(
+                    ["--name"],
+                    multiple=True,
+                    shell_complete=complete,
+                    complete_unique=True,
+                )
+            ],
+        )
+>       assert _words(cli, ["--name", "two", "--name"], "") == ["one", "three"]
+E       AssertionError: assert ['one', 'two', 'three'] == ['one', 'three']
+E         
+E         At index 1 diff: 'two' != 'three'
+E         Left contains one more item: 'three'
+E         Use -v to get more diff
+
+tests/test_feature_shell_completion.py:137: AssertionError
+___________________ test_r4_custom_items_keep_help_and_order ___________________
+
+    def test_r4_custom_items_keep_help_and_order():
+        def complete(ctx, param, incomplete):
+            return [
+                CompletionItem("zeta", help="last letter"),
+                CompletionItem("alpha", help="first letter"),
+                CompletionItem("mu", help="middle letter"),
+            ]
+    
+        cli = click.Command(
+            "cli",
+            params=[
+                click.Argument(
+                    ["names"], nargs=-1, shell_complete=complete, complete_unique=True
+                )
+            ],
+        )
+        out = _completions(cli, ["alpha"], "")
+>       assert [c.value for c in out] == ["zeta", "mu"]
+E       AssertionError: assert ['zeta', 'alpha', 'mu'] == ['zeta', 'mu']
+E         
+E         At index 1 diff: 'alpha' != 'mu'
+E         Left contains one more item: 'mu'
+E         Use -v to get more diff
+
+tests/test_feature_shell_completion.py:157: AssertionError
+____________________ test_r6_int_values_compared_as_strings ____________________
+
+    def test_r6_int_values_compared_as_strings():
+        cli = _int_cli(["1", "2", "3"])
+>       assert _words(cli, ["--n", "1", "--n", "3", "--n"], "") == ["2"]
+E       AssertionError: assert ['1', '2', '3'] == ['2']
+E         
+E         At index 0 diff: '1' != '2'
+E         Left contains 2 more items, first extra item: '2'
+E         Use -v to get more diff
+
+tests/test_feature_shell_completion.py:203: AssertionError
+__________________ test_r6_converted_value_used_not_raw_text ___________________
+
+    def test_r6_converted_value_used_not_raw_text():
+        cli = _int_cli(["1", "01", "2"])
+>       assert _words(cli, ["--n", "01", "--n"], "") == ["01", "2"]
+E       AssertionError: assert ['1', '01', '2'] == ['01', '2']
+E         
+E         At index 0 diff: '1' != '01'
+E         Left contains one more item: '2'
+E         Use -v to get more diff
+
+tests/test_feature_shell_completion.py:208: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_feature_shell_completion.py::test_r4_custom_string_completions
+FAILED tests/test_feature_shell_completion.py::test_r4_custom_items_keep_help_and_order
+FAILED tests/test_feature_shell_completion.py::test_r6_int_values_compared_as_strings
+FAILED tests/test_feature_shell_completion.py::test_r6_converted_value_used_not_raw_text
+4 failed, 20 passed in 0.23s

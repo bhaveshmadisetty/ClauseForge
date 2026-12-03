@@ -1,0 +1,54 @@
+{
+  "nop": {
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 58,
+    "details": {
+      "reward": 0.0,
+      "f2p_total": 22,
+      "f2p_passed": 0,
+      "f2p_failed": [
+        "tests/test_feature_param_type_rules.py::test_r1_plain_digits_are_bytes",
+        "tests/test_feature_param_type_rules.py::test_r1_surrounding_whitespace_ignored",
+        "tests/test_feature_param_type_rules.py::test_r1_whitespace_between_number_and_unit",
+        "tests/test_feature_param_type_rules.py::test_r2_binary_units",
+        "tests/test_feature_param_type_rules.py::test_r2_decimal_units",
+        "tests/test_feature_param_type_rules.py::test_r2_units_case_insensitive",
+        "tests/test_feature_param_type_rules.py::test_r3_fraction_of_byte_fails",
+        "tests/test_feature_param_type_rules.py::test_r3_fractional_whole_results",
+        "tests/test_feature_param_type_rules.py::test_r3_fractional_with_unit_not_whole_fails",
+        "tests/test_feature_param_type_rules.py::test_r4_malformed_numbers",
+        "tests/test_feature_param_type_rules.py::test_r4_signs_rejected",
+        "tests/test_feature_param_type_rules.py::test_r4_unknown_unit",
+        "tests/test_feature_param_type_rules.py::test_r5_int_passthrough",
+        "tests/test_feature_param_type_rules.py::test_r5_int_zero_default",
+        "tests/test_feature_param_type_rules.py::test_r5_negative_int_fails",
+        "tests/test_feature_param_type_rules.py::test_r6_bounds_inclusive",
+        "tests/test_feature_param_type_rules.py::test_r6_int_input_checked_against_bounds",
+        "tests/test_feature_param_type_rules.py::test_r6_max_string_bound",
+        "tests/test_feature_param_type_rules.py::test_r6_min_and_both_bounds",
+        "tests/test_feature_param_type_rules.py::test_r7_argument_metavar",
+        "tests/test_feature_param_type_rules.py::test_r7_help_metavar",
+        "tests/test_feature_param_type_rules.py::test_r7_info_dict"
+      ],
+      "p2p_total": 1436,
+      "p2p_failed": [],
+      "p2p_failed_count": 0
+    }
+  },
+  "oracle": {
+    "reward": 1.0,
+    "exit": 0,
+    "seconds": 101,
+    "details": {
+      "reward": 1.0,
+      "f2p_total": 22,
+      "f2p_passed": 22,
+      "f2p_failed": [],
+      "p2p_total": 1436,
+      "p2p_failed": [],
+      "p2p_failed_count": 0
+    }
+  },
+  "passed": true
+}
