@@ -227,7 +227,7 @@ box(s, 6.15, 1.5, 3.45, 3.75, TINT)
 stat(s, 6.4, 1.62, 3.0, f"{len(accepted)}/{len(records)}", "taxonomy cells → accepted tasks", NAVY)
 stat(s, 6.4, 2.82, 3.0, f"{mut_killed}/{mut_total}", "near-miss wrong implementations caught", BLUE)
 stat(s, 6.4, 4.02, 3.0, f"{blind_full}/{blind_n}" if blind_n else "—",
-     "solved 100% by an independent agent from the instruction alone", ORANGE)
+     "blind-solved from the instruction alone (specs complete; harder tier is next)", ORANGE)
 
 # 3. Opportunity ----------------------------------------------------------
 s = S[2]

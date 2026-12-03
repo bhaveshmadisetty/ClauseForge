@@ -1,9 +1,11 @@
-"""taskfactory CLI.
+"""ClauseForge CLI.
 
   python -m tf generate [--repo click] [--cells a,b] [--jobs 4] [--no-harbor]
   python -m tf harbor   <task_dir>...         # re-run Harbor nop/oracle gate
   python -m tf crosskill [--repo click]       # behavioural-distinctness matrix across accepted tasks
-  python -m tf report                         # aggregate evidence -> REPORT.md
+  python -m tf selftest [--limit 3]           # corrupt accepted tasks on purpose; gates must reject them
+  python -m tf blind [--tasks a,b]            # independent agent solves from instruction.md; Harbor grades
+  python -m tf report                        # aggregate evidence -> REPORT.md
 """
 from __future__ import annotations
 

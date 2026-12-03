@@ -15,9 +15,9 @@ TASK_TOML = '''schema_version = "1.4"
 artifacts = {artifacts}
 
 [task]
-name = "taskfactory/{repo}-{slug}"
+name = "clauseforge/{repo}-{slug}"
 description = {summary}
-authors = [{{ name = "taskfactory" }}]
+authors = [{{ name = "ClauseForge (Team Last of Us)" }}]
 keywords = {keywords}
 
 [metadata]
@@ -34,7 +34,7 @@ clauses = {n_clauses}
 fail_to_pass_tests = {n_f2p}
 pass_to_pass_tests = {n_p2p}
 near_miss_mutants_killed = "{mutants_killed}"
-generator = "taskfactory {version} / {models}"
+generator = "clauseforge {version} / {models}"
 
 [verifier]
 timeout_sec = 900.0

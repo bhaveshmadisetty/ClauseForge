@@ -7,3 +7,11 @@ evidence/**/attempt*/out/*.log
 !evidence/**/attempt*/out/container.log
 transcript.txt
 /Innodata _ IDEA SUBMISSION.pptx
+# private planning notes (kept locally, not part of the submission)
+/CLAUDE.md
+/HACKATHON_BRIEF.md
+/HARBOR_REFERENCE.md
+/RESEARCH.md
+/research/HARBOR_DEEP_DIVE.md
+/research/TRACK2_PRIOR_ART.md
+/research/example-task/

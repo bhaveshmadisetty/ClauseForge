@@ -23,7 +23,7 @@ taxonomy cell ──► generator (Claude Code, headless, edit-only sandbox at t
 
 | Metric | Value |
 |---|---|
-| Taxonomy cells run → tasks accepted | **8 → 8** (4 needed a repair round) |
+| Taxonomy cells run → tasks accepted | **8 → 8** (3 cells needed repair, 4 rounds in total) |
 | Harbor `nop` / `oracle` reward | **0.0 / 1.0 on all 8** |
 | Requirement clauses / fail-to-pass tests | 55 clauses / 173 tests (all clauses covered) |
 | Regression tests protected per task | 1,436 (full click suite) |
@@ -36,20 +36,38 @@ taxonomy cell ──► generator (Claude Code, headless, edit-only sandbox at t
 * **Sample outputs:** [`tasks/`](tasks) — every accepted package, ready for `harbor run`.
 * **Validation evidence:** [`REPORT.md`](REPORT.md) (generated) and raw logs/results in [`evidence/`](evidence).
 
-## Quick start
+## For judges: verify the shipped tasks in ~5 minutes (no LLM, no API key)
+
+Needs only Docker, git and Python 3.12. These are the organisers' validation commands:
+
+```bash
+pip install -r requirements.txt                 # harbor==0.25.*, pyyaml
+harbor run -p tasks/byte-size-param-type -a nop    -k 1 -o jobs/nop    --no-delete -y   # expect reward 0.0
+harbor run -p tasks/byte-size-param-type -a oracle -k 1 -o jobs/oracle --no-delete -y   # expect reward 1.0
+```
+
+Swap in any directory under [`tasks/`](tasks). Every package pins click `base_commit`
+`c06d2d0a6aee6bcc50bd8257be2a4a592f4e75d0` in `task.toml`. We re-ran all 16 nop/oracle runs from a fresh
+`git clone` of this repo before submitting.
+
+**Manual fixes: none.** No task, test, reference patch or evidence file was edited by hand. All 4 repair rounds
+were automatic (see the gate log in REPORT.md).
+
+## Quick start (run the factory)
 
 Requirements: Docker (running), git, [uv](https://docs.astral.sh/uv/) (or Python 3.12), and the
 [Claude Code CLI](https://docs.claude.com/en/docs/claude-code) logged in (`claude` on PATH) for generation.
 
 ```bash
 uv venv .venv --python 3.12
-uv pip install --python .venv "harbor==0.25.*" pyyaml        # Windows: .venv/Scripts/python.exe
+uv pip install --python .venv -r requirements.txt        # Windows: .venv/Scripts/python.exe
 export PYTHONPATH=factory PYTHONIOENCODING=utf-8
 
 python -m tf generate --jobs 4          # every taxonomy cell -> validated Harbor task
 python -m tf generate --cells multi-value,help-formatting   # selected cells
 python -m tf crosskill                  # behavioural-distinctness matrix across accepted tasks
 python -m tf selftest                   # corrupt good tasks on purpose; check gates catch it
+python -m tf blind                      # independent agent implements each task from instruction.md only
 python -m tf report                     # evidence/ -> REPORT.md
 ```
 
@@ -157,6 +175,10 @@ LLM cost per task is logged in `evidence/ledger.jsonl` and summarised in REPORT.
 * **The tasks are not hard for a frontier agent.** 8/8 blind solves show the specs are complete and achievable,
   but they also mean this batch would not separate strong agents. Difficulty needs its own taxonomy axis
   (multi-module features, larger changes, hint levels) calibrated against solve rates. That is the most important next step.
+* In this batch, every repair round was triggered by G0 (a generation that stopped early without writing its
+  files). No generation failed a test-level gate (G2–G6). The gates that would trigger such a repair are shown
+  to fire by the gate self-test, but this batch never needed a test-level repair, so we cannot yet report how
+  well the repair loop fixes one.
 * Mutant strength is limited by the generator's imagination. Each mutant targets one clause, and
   a classical mutation tool (e.g. mutmut on changed lines) would add a second, independent signal.
 * Difficulty labels come from the taxonomy and are not calibrated against agent solve rates yet.

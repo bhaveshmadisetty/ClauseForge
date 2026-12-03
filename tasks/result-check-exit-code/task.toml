@@ -5,9 +5,9 @@ schema_version = "1.4"
 artifacts = ["/app/src"]
 
 [task]
-name = "taskfactory/click-result-check-exit-code"
+name = "clauseforge/click-result-check-exit-code"
 description = "Add Result.check_exit_code(expected=0) that returns the result on a matching exit code and otherwise raises a descriptive, exception-chained AssertionError including the captured output."
-authors = [{ name = "taskfactory" }]
+authors = [{ name = "ClauseForge (Team Last of Us)" }]
 keywords = ["python", "click", "feature", "testing-runner"]
 
 [metadata]
@@ -24,7 +24,7 @@ clauses = 7
 fail_to_pass_tests = 20
 pass_to_pass_tests = 1436
 near_miss_mutants_killed = "7/7"
-generator = "taskfactory 0.1.0 / claude-code"
+generator = "clauseforge 0.1.0 / claude-code"
 
 [verifier]
 timeout_sec = 900.0
