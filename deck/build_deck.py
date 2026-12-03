@@ -245,8 +245,14 @@ cols = [
      "caught. The gates are tested too: deliberately corrupted tasks must be rejected."),
 ]
 for i, (t, b) in enumerate(cols):
-    card(s, 0.4 + i * 3.1, TOP, 2.95, 3.75, t, b, fill=WARM if i == 2 else TINT,
+    card(s, 0.4 + i * 3.1, TOP, 2.95, 2.85, t, b, fill=WARM if i == 2 else TINT,
          title_color=ORANGE if i == 2 else BLUE, size=14)
+box(s, 0.4, TOP + 3.0, 9.15, 0.78, TINT)
+text(s, 0.6, TOP + 3.07, 8.8, 0.66, [
+    [("Honest limits:  ", {"bold": True, "color": ORANGE}),
+     ("an independent agent solved all 8 tasks from the instruction alone, so the specs are complete but the "
+      "tasks are still easy for frontier agents. Next: a calibrated difficulty axis, and a second repo (zod) "
+      "through the same adapter interface.", {})]], size=12)
 
 # 4. Features -------------------------------------------------------------
 s = S[3]
@@ -254,7 +260,7 @@ set_heading(heading_box(s), "List of features offered by the solution", 20)
 feats = [
     ("Taxonomy-driven variety", "8 cells = click subsystem × behaviour dimension (parsing rules, constraints, rendering, dispatch, precedence…)"),
     ("Headless generator", "Claude Code in an edit-only sandbox at the pinned commit writes spec, patch, tests, mutants"),
-    ("9 execution gates", "apply · pass ×3 · no regressions · fail at base · clause coverage · mutants · no leakage · Harbor"),
+    ("9 execution gates", "collect · apply · pass ×3 · no regressions · fail at base · clause coverage · mutants · no leakage · Harbor"),
     ("Automatic repair loop", "Gate findings + logs go back to the same session (≤2 rounds); nothing is edited by hand"),
     ("Harbor-native packages", "task.toml with base_commit, fail_to_pass / pass_to_pass, separate tamper-proof verifier, partial reward"),
     ("Evidence & report", "Ledger of every step and cost, cross-kill matrix, gate self-test, blind solve → REPORT.md"),
@@ -313,11 +319,13 @@ text(s, 0.6, TOP + 0.2, 4.7, 3.5, [[(l, {"font": "Courier New", "color": ORANGE 
 box(s, 5.6, TOP, 4.0, 3.85, TINT)
 text(s, 5.8, TOP + 0.15, 3.6, 0.35, "REPORT.md (generated)", size=13.5, bold=True, color=BLUE)
 rows = [("Task", "F2P", "Mutants", "Harbor")]
-for r in accepted[:7]:
+for r in accepted:
     m = r.get("mutants", {})
-    rows.append((r["slug"][:28], str(r["stats"]["f2p"]), f"{sum(v == 'killed' for v in m.values())}/{len(m)}", "0 / 1"))
-tbl = s.shapes.add_table(len(rows), 4, Inches(5.8), Inches(TOP + 0.6), Inches(3.6), Inches(3.0)).table
-for ci, cw in enumerate((2.05, 0.4, 0.6, 0.55)):
+    h = r.get("harbor", {})
+    rows.append((r["slug"], str(r["stats"]["f2p"]), f"{sum(v == 'killed' for v in m.values())}/{len(m)}",
+                 f"{h.get('nop', {}).get('reward', '?'):g} / {h.get('oracle', {}).get('reward', '?'):g}"))
+tbl = s.shapes.add_table(len(rows), 4, Inches(5.8), Inches(TOP + 0.55), Inches(3.6), Inches(3.15)).table
+for ci, cw in enumerate((2.2, 0.35, 0.55, 0.5)):
     tbl.columns[ci].width = Inches(cw)
 for ri, row in enumerate(rows):
     for ci, val in enumerate(row):
@@ -325,7 +333,7 @@ for ri, row in enumerate(rows):
         cell.text = val
         cell.margin_left = cell.margin_right = Inches(0.04)
         f = cell.text_frame.paragraphs[0].runs[0].font
-        f.size, f.name, f.bold = Pt(9), FONT, ri == 0
+        f.size, f.name, f.bold = Pt(8.5), FONT, ri == 0
         f.color.rgb = WHITE if ri == 0 else INK
         cell.fill.solid()
         cell.fill.fore_color.rgb = BLUE if ri == 0 else WHITE
@@ -355,7 +363,7 @@ arrow(s, cols_x[2] + cw, 2.08, cols_x[3] - 0.02, 2.08)
 arrow(s, cols_x[3] + 1.07, 1.55 + ch, cols_x[3] + 1.07, 3.23)
 arrow(s, cols_x[3] - 0.02, 3.78, cols_x[2] + cw, 3.78)
 arrow(s, cols_x[2] - 0.02, 3.78, cols_x[1] + cw, 3.78)
-text(s, cols_x[1] + cw + 0.02, 2.36, 0.3, 0.25, "fix", size=9, color=ORANGE, bold=True)
+text(s, cols_x[1] + cw + 0.04, 2.48, 0.3, 0.25, "fix", size=9, color=ORANGE, bold=True)
 text(s, 0.4, 3.3, 2.1, 1.9, [
     [("Output", {"bold": True, "color": NAVY, "size": 13})],
     "tasks/<slug>/ — Harbor package",
@@ -446,5 +454,12 @@ s = S[10]
 text(s, 0.68, 4.95, 5.0, 0.35, "github.com/bhaveshmadisetty/ClauseForge  ·  Team Last of Us",
      size=11, color=WHITE)
 
+for sl in prs.slides:          # template headings use League Spartan, which most PCs lack
+    for sh in sl.shapes:
+        if sh.has_text_frame:
+            for para in sh.text_frame.paragraphs:
+                for r in para.runs:
+                    if r.font.name and "Spartan" in r.font.name:
+                        r.font.name = FONT
 prs.save(str(OUT))
 print("wrote", OUT)
