@@ -12,4 +12,4 @@ E        +  where True = <Option tag>.complete_unique
 tests/test_feature_shell_completion.py:52: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_feature_shell_completion.py::test_r1_default_is_false - ass...
-1 failed in 0.05s
+1 failed in 0.07s

@@ -1,8 +1,8 @@
 {
   "solver": "haiku",
   "tasks": 9,
-  "mean_reward": 0.889,
-  "fully_solved": 8,
+  "mean_reward": 0.878,
+  "fully_solved": 7,
   "results": [
     {
       "task": "byte-size-param-type",
@@ -23,34 +23,37 @@
     {
       "task": "completion-unique-values",
       "reward": 1.0,
-      "patch_lines": 82,
-      "f2p_passed": 24,
-      "f2p_total": 24,
+      "patch_lines": 93,
+      "f2p_passed": 27,
+      "f2p_total": 27,
       "p2p_failed_count": 0,
       "f2p_failed": [],
       "solver": "haiku",
       "models": [
         "claude-haiku-5-5"
       ],
-      "turns": 20,
+      "turns": 21,
       "llm_is_error": false,
-      "est_cost_usd": 0.026160080000000002
+      "est_cost_usd": 0.02647749
     },
     {
       "task": "group-subcommand-abbreviations",
-      "reward": 1.0,
-      "patch_lines": 80,
-      "f2p_passed": 18,
-      "f2p_total": 18,
+      "reward": 0.9048,
+      "patch_lines": 94,
+      "f2p_passed": 19,
+      "f2p_total": 21,
       "p2p_failed_count": 0,
-      "f2p_failed": [],
+      "f2p_failed": [
+        "tests/test_feature_group_dispatch.py::test_r2_non_prefix_still_no_such_command",
+        "tests/test_feature_group_dispatch.py::test_r5_only_hidden_match_is_no_such_command"
+      ],
       "solver": "haiku",
       "models": [
         "claude-haiku-5-5"
       ],
-      "turns": 14,
+      "turns": 12,
       "llm_is_error": false,
-      "est_cost_usd": 0.0139702
+      "est_cost_usd": 0.01499605
     },
     {
       "task": "inherit-parent-param-value",

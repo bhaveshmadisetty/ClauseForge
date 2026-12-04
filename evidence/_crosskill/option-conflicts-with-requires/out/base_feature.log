@@ -16,7 +16,7 @@ ___________________ test_r1_single_string_becomes_one_tuple ____________________
 tests/test_feature_option_interaction.py:23: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeb4ff50>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d97710f890>
 param_decls = ['--a'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -66,7 +66,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeb90d70>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d977159820>
 param_decls = ('--a',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -116,7 +116,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeb93c50>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d977158cb0>
 param_decls = ('--json', 'as_json'), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -167,7 +167,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeb9cda0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d977167470>
 param_decls = ('-o', '--output'), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -220,7 +220,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeb938c0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d977158ad0>
 param_decls = ('-o', '--output'), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -271,7 +271,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeb4e210>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d9771612e0>
 param_decls = ('-o', '--output'), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -322,7 +322,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeb4ed80>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d977167fe0>
 param_decls = ('-o', '--output'), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -373,7 +373,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeb9f740>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d977165a60>
 param_decls = ('--password',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -424,7 +424,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeb9c800>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d977167e90>
 param_decls = ('--password',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -477,7 +477,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeb93d10>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d977159910>
 param_decls = ('--password',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -528,7 +528,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeba3a10>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d97716a4e0>
 param_decls = ('--password',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -579,7 +579,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeba2a80>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d97716a3f0>
 param_decls = ('-o', '--output'), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -629,7 +629,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aedf7290>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d97715a780>
 param_decls = ('--password',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -679,7 +679,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeb9fd10>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d9779fc230>
 param_decls = ('--password',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -729,7 +729,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeba3ef0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d97716ac00>
 param_decls = ('--name',), show_default = None, prompt = True
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -779,7 +779,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeba0590>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d97716e630>
 param_decls = ('--color/--no-color',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -829,7 +829,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeb99010>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d977167200>
 param_decls = ('--password',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -881,7 +881,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeb9ad80>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d97710fce0>
 param_decls = ('--second',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -931,7 +931,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeb9c410>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d977168050>
 param_decls = ('--a',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -981,7 +981,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeba2420>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d977160d70>
 param_decls = ('--a',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -1031,7 +1031,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeb9fd40>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d97716bce0>
 param_decls = ('-v', '--verbose'), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -1081,7 +1081,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeb98b60>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d977164320>
 param_decls = ('--a',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -1132,7 +1132,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeba3440>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d977160a10>
 param_decls = ('-o', '--output'), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -1183,7 +1183,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7103aeb4d340>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79d977163a10>
 param_decls = ('--password',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -1247,4 +1247,4 @@ FAILED tests/test_feature_option_interaction.py::test_r6_unknown_name_in_require
 FAILED tests/test_feature_option_interaction.py::test_r6_argument_name_is_not_an_option
 FAILED tests/test_feature_option_interaction.py::test_r7_resilient_parsing_ignores_conflicts
 FAILED tests/test_feature_option_interaction.py::test_r7_resilient_parsing_ignores_requires
-25 failed in 1.27s
+25 failed in 1.49s

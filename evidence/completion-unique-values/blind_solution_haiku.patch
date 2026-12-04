@@ -1,18 +1,30 @@
 diff --git a/src/click/core.py b/src/click/core.py
-index d940dd8..b630703 100644
+index d940dd8..cc14c66 100644
 --- a/src/click/core.py
 +++ b/src/click/core.py
-@@ -2100,6 +2100,9 @@ class Parameter:
+@@ -451,6 +451,7 @@ class Context:
+         self._close_callbacks: list[t.Callable[[], t.Any]] = []
+         self._depth = 0
+         self._parameter_source: dict[str, ParameterSource] = {}
++        self._complete_unique_values: dict[Parameter, t.Any] = {}
+         self._exit_stack = ExitStack()
+ 
+     @property
+@@ -2100,6 +2101,13 @@ class Parameter:
                          its deprecation in --help. The message can be customized
                          by using a string as the value. A deprecated parameter
                          cannot be required, a ValueError will be raised otherwise.
-+    :param complete_unique: If ``True``, shell completion does not offer
-+        values that were already given on the command line for this
-+        parameter. Requires ``multiple=True`` or ``nargs=-1``.
++    :param complete_unique: If ``True``, shell completion omits values
++                            already given on the command line for this
++                            parameter. Requires ``multiple=True`` or
++                            ``nargs=-1``.
++
++    .. versionadded:: 8.4
++        Introduction of ``complete_unique``.
  
      .. versionchanged:: 8.2.0
          Introduction of ``deprecated``.
-@@ -2174,6 +2177,7 @@ class Parameter:
+@@ -2174,6 +2182,7 @@ class Parameter:
          ]
          | None = None,
          deprecated: bool | str = False,
@@ -20,17 +32,19 @@ index d940dd8..b630703 100644
      ) -> None:
          self.name: str | None
          self.opts: list[str]
-@@ -2191,6 +2195,9 @@ class Parameter:
+@@ -2191,6 +2200,11 @@ class Parameter:
              else:
                  nargs = 1
  
 +        if complete_unique and not (multiple or nargs == -1):
-+            raise TypeError("'complete_unique' requires 'multiple=True' or 'nargs=-1'.")
++            raise TypeError(
++                "'complete_unique' requires 'multiple=True' or 'nargs=-1'."
++            )
 +
          self.required = required
          self.callback = callback
          self.nargs = nargs
-@@ -2202,6 +2209,7 @@ class Parameter:
+@@ -2202,6 +2216,7 @@ class Parameter:
          self.envvar = envvar
          self._custom_shell_complete = shell_complete
          self.deprecated = deprecated
@@ -38,7 +52,23 @@ index d940dd8..b630703 100644
  
          if __debug__:
              if self.type.is_composite and nargs != self.type.arity:
-@@ -2663,9 +2671,39 @@ class Parameter:
+@@ -2629,6 +2644,15 @@ class Parameter:
+             )
+             ctx.params[self.name] = value
+ 
++        # Remember the values given on the command line so shell completion
++        # can leave them out, even if the value isn't exposed.
++        if (
++            self.complete_unique
++            and source is ParameterSource.COMMANDLINE
++            and value is not UNSET
++        ):
++            ctx._complete_unique_values[self] = value
++
+         return value, args
+ 
+     def get_help_record(self, ctx: Context) -> tuple[str, str] | None:
+@@ -2663,9 +2687,20 @@ class Parameter:
  
                  results = [CompletionItem(c) for c in results]
  
@@ -48,35 +78,16 @@ index d940dd8..b630703 100644
 +            results = self.type.shell_complete(ctx, self, incomplete)
 +
 +        if self.complete_unique:
-+            used = self._get_command_line_values(ctx)
-+            results = [item for item in results if item.value not in used]
-+
-+        return results
-+
-+    def _get_command_line_values(self, ctx: Context) -> set[str]:
-+        """Return the string form of the values given on the command line
-+        for this parameter. Values from the default or an environment
-+        variable are not included. Used by :attr:`complete_unique`.
-+
-+        :param ctx: Invocation context for this command.
-+        """
-+        source = ctx.get_parameter_source(self.name)  # type: ignore
-+
-+        if source is not ParameterSource.COMMANDLINE:
-+            return set()
-+
-+        used: set[str] = set()
-+        values = ctx.params.get(self.name) or ()  # type: ignore
-+
-+        for value in values:
-+            # With ``multiple`` and ``nargs != 1``, each item is a tuple.
-+            if self.multiple and self.nargs != 1:
-+                used.update(str(v) for v in value)
-+            else:
-+                used.add(str(value))
++            given = ctx._complete_unique_values.get(self, ())
  
 -        return self.type.shell_complete(ctx, self, incomplete)
-+        return used
++            if not isinstance(given, (tuple, list)):
++                given = (given,)
++
++            given_strs = {str(v) for v in given}
++            results = [item for item in results if item.value not in given_strs]
++
++        return results
  
  
  class Option(Parameter):

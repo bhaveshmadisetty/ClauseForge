@@ -2,22 +2,25 @@
   "nop": {
     "reward": 0.0,
     "exit": 0,
-    "seconds": 113,
+    "seconds": 55,
     "details": {
       "reward": 0.0,
-      "f2p_total": 24,
+      "f2p_total": 27,
       "f2p_passed": 0,
       "f2p_failed": [
         "tests/test_feature_shell_completion.py::test_r1_attribute_set_via_decorators",
         "tests/test_feature_shell_completion.py::test_r1_default_is_false",
         "tests/test_feature_shell_completion.py::test_r1_false_keeps_repeated_argument_values",
         "tests/test_feature_shell_completion.py::test_r1_false_keeps_repeated_values",
+        "tests/test_feature_shell_completion.py::test_r2_decorated_option_expose_value_false",
         "tests/test_feature_shell_completion.py::test_r2_option_excludes_given_value",
         "tests/test_feature_shell_completion.py::test_r2_option_excludes_several_values",
         "tests/test_feature_shell_completion.py::test_r2_option_excludes_with_prefix",
+        "tests/test_feature_shell_completion.py::test_r2_option_expose_value_false_excludes_given_value",
         "tests/test_feature_shell_completion.py::test_r2_option_nothing_given_offers_all",
         "tests/test_feature_shell_completion.py::test_r3_argument_excludes_given_value",
         "tests/test_feature_shell_completion.py::test_r3_argument_excludes_several_values",
+        "tests/test_feature_shell_completion.py::test_r3_argument_expose_value_false_excludes_given_value",
         "tests/test_feature_shell_completion.py::test_r3_argument_with_prefix",
         "tests/test_feature_shell_completion.py::test_r4_custom_items_keep_help_and_order",
         "tests/test_feature_shell_completion.py::test_r4_custom_string_completions",
@@ -36,21 +39,23 @@
       "p2p_total": 1436,
       "p2p_failed": [],
       "p2p_failed_count": 0
-    }
+    },
+    "infra_retries": []
   },
   "oracle": {
     "reward": 1.0,
     "exit": 0,
-    "seconds": 83,
+    "seconds": 53,
     "details": {
       "reward": 1.0,
-      "f2p_total": 24,
-      "f2p_passed": 24,
+      "f2p_total": 27,
+      "f2p_passed": 27,
       "f2p_failed": [],
       "p2p_total": 1436,
       "p2p_failed": [],
       "p2p_failed_count": 0
-    }
+    },
+    "infra_retries": []
   },
   "passed": true
 }

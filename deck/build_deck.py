@@ -258,9 +258,9 @@ for i, (t, b) in enumerate(cols):
 box(s, 0.4, TOP + 3.0, 9.15, 0.78, TINT)
 text(s, 0.6, TOP + 3.07, 8.8, 0.66, [
     [("Honest limits:  ", {"bold": True, "color": ORANGE}),
-     ("a reviewer found a precision bug that had passed every gate; the factory fixed it and gate G9 shows the "
-      f"tests now catch it. Blind solvers: Opus {blind_full}/{blind_n}, Haiku {haiku_full}/{haiku_n} (it broke a "
-      "hidden repo rule). Use this batch as a feature-plus-no-regression smoke test, not an agent ranking.", {})]],
+     (f"outside review found problems in {len(amends)} of {len(accepted)} tasks after every gate had passed; the "
+      f"factory fixed each, and G9 shows each old reference now fails. Blind solvers: Opus {blind_full}/{blind_n}, "
+      f"Haiku {haiku_full}/{haiku_n} (one regression, one crash). Use this batch as a feature-plus-no-regression smoke test, not an agent ranking.", {})]],
      size=11.5)
 
 # 4. Features -------------------------------------------------------------
@@ -456,7 +456,7 @@ res = [(f"{harbor_ok}/{len(accepted)}", "Harbor nop = 0.0 and oracle = 1.0"),
        (f"{blind_full}/{blind_n} · {haiku_full}/{haiku_n}", "blind-solved by Opus · Haiku (instruction only)"),
        (f"{ck.get('pairs_fully_solved_by_other', 0)}/{ck.get('pairs', 0)}", "task pairs where one solution passes another's tests"),
        (str(repairs), "retries after incomplete generations (missing files)"),
-       (f"{amend_ok}/{len(amends)}", "external finding fixed by the factory (G9 passed)")]
+       (f"{amend_ok}/{len(amends)}", "external findings fixed by the factory (G9 passed)")]
 for i, (v, l) in enumerate(res):
     y = TOP + 0.55 + i * 0.41
     text(s, 5.15, y, 1.15, 0.4, v, size=15, bold=True, color=ORANGE if i == 4 else NAVY)

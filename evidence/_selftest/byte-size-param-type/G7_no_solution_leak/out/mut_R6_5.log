@@ -31,4 +31,4 @@ E       click.exceptions.BadParameter: 1024 is not in the range x<=1024.
 src/click/types.py:144: BadParameter
 =========================== short test summary info ============================
 FAILED tests/test_feature_param_type_rules.py::test_r6_bounds_inclusive - cli...
-1 failed, 23 passed in 0.22s
+1 failed, 23 passed in 0.31s

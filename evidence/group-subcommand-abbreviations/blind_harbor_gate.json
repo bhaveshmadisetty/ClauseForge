@@ -2,20 +2,17 @@
   "oracle": {
     "reward": 1.0,
     "exit": 0,
-    "seconds": 52,
+    "seconds": 50,
     "details": {
       "reward": 1.0,
-      "f2p_total": 18,
-      "f2p_passed": 18,
+      "f2p_total": 21,
+      "f2p_passed": 21,
       "f2p_failed": [],
       "p2p_total": 1436,
       "p2p_failed": [],
       "p2p_failed_count": 0
     },
-    "infra_retries": [
-      "  0 \u2502          1 \u2502 0.000 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Exception    \u2502 Count \u2502\n\u251c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u253c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2524\n\u2502 RuntimeError \u2502     1 \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n\nJob Info\nTotal runtime: 1m 17s\nResults written to D:\\innodata x \nhack2skill\\jobs\\group-subcommand-abbreviations\\blind_oracle\\2026-12-03__18-21-4\n7\\result.json\nInspect results by running `harbor view D:\\innodata x \nhack2skill\\jobs\\group-subcommand-abbreviations\\blind_oracle`\nShare results by running `harbor upload D:\\innodata x \nhack2skill\\jobs\\group-subcommand-abbreviations\\blind_oracle\\2026-12-03__18-21-4\n7`\n\n",
-      "cp(f\"{source_dir}/.\", target_dir, service)\n  File \"D:\\innodata x hack2skill\\.venv\\Lib\\site-packages\\harbor\\environments\\docker\\docker_unix.py\", line 251, in _download_via_engine_cp\n    container = await self._resolve_service_container(service)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\innodata x hack2skill\\.venv\\Lib\\site-packages\\harbor\\environments\\docker\\docker_unix.py\", line 230, in _resolve_service_container\n    raise RuntimeError(\nRuntimeError: Could not resolve container for compose service 'main' in project 'group-subcommand-abbreviations__fqtygfr__env'.\n"
-    ]
+    "infra_retries": []
   },
   "passed": false
 }

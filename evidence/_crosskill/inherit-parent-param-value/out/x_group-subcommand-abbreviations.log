@@ -42,7 +42,7 @@ _______________ test_r2_option_inherits_parent_commandline_value _______________
 tests/test_feature_value_source.py:79: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x78bddc82bbc0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ae8c216120>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -79,7 +79,7 @@ attrs = {'default': 'warn', 'inherit': True}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 _________________________ test_r2_argument_can_inherit _________________________
 
     def test_r2_argument_can_inherit():
@@ -90,7 +90,7 @@ _________________________ test_r2_argument_can_inherit _________________________
 tests/test_feature_value_source.py:87: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x78bddc82b110>
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x74ae8c218800>
 param_decls = ['level'], required = False, attrs = {'inherit': True}
 
     def __init__(
@@ -115,7 +115,7 @@ param_decls = ['level'], required = False, attrs = {'inherit': True}
 >       super().__init__(param_decls, required=required, **attrs)
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit'
 
-src/click/core.py:3467: TypeError
+src/click/core.py:3472: TypeError
 _____________ test_r2_inherited_value_uses_child_type_and_callback _____________
 
     def test_r2_inherited_value_uses_child_type_and_callback():
@@ -135,13 +135,13 @@ _____________ test_r2_inherited_value_uses_child_type_and_callback _____________
 tests/test_feature_value_source.py:97: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x78bddca276b0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ae8c21dc70>
 param_decls = ['--count'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
 allow_from_autoenv = True, type = <class 'int'>, help = None, hidden = False
 show_choices = True, show_envvar = False, deprecated = False
-attrs = {'callback': <function test_r2_inherited_value_uses_child_type_and_callback.<locals>.<lambda> at 0x78bddc838d60>, 'default': 1, 'inherit': True}
+attrs = {'callback': <function test_r2_inherited_value_uses_child_type_and_callback.<locals>.<lambda> at 0x74ae8c204d60>, 'default': 1, 'inherit': True}
 
     def __init__(
         self,
@@ -172,7 +172,7 @@ attrs = {'callback': <function test_r2_inherited_value_uses_child_type_and_callb
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 __________________ test_r2_inherited_value_satisfies_required __________________
 
     def test_r2_inherited_value_satisfies_required():
@@ -184,7 +184,7 @@ __________________ test_r2_inherited_value_satisfies_required __________________
 tests/test_feature_value_source.py:114: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x78bddc829d60>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ae8c21a390>
 param_decls = ['--token'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -221,7 +221,7 @@ attrs = {'inherit': True, 'required': True}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 __________________ test_r3_child_commandline_beats_inherited ___________________
 
     def test_r3_child_commandline_beats_inherited():
@@ -230,7 +230,7 @@ __________________ test_r3_child_commandline_beats_inherited ___________________
 tests/test_feature_value_source.py:126: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x78bddc827140>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ae8c218c80>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -267,7 +267,7 @@ attrs = {'default': 'warn', 'inherit': True}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 _____________________ test_r3_child_envvar_beats_inherited _____________________
 
     def test_r3_child_envvar_beats_inherited():
@@ -278,7 +278,7 @@ _____________________ test_r3_child_envvar_beats_inherited _____________________
 tests/test_feature_value_source.py:134: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x78bddc825be0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ae8c2168d0>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -315,7 +315,7 @@ attrs = {'default': 'warn', 'envvar': 'SUB_LEVEL', 'inherit': True}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 __________________ test_r3_child_auto_envvar_beats_inherited ___________________
 
     def test_r3_child_auto_envvar_beats_inherited():
@@ -324,7 +324,7 @@ __________________ test_r3_child_auto_envvar_beats_inherited ___________________
 tests/test_feature_value_source.py:142: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x78bddc827dd0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ae8c217950>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -361,7 +361,7 @@ attrs = {'default': 'warn', 'inherit': True}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 _____________________ test_r3_inherited_beats_default_map ______________________
 
     def test_r3_inherited_beats_default_map():
@@ -370,7 +370,7 @@ _____________________ test_r3_inherited_beats_default_map ______________________
 tests/test_feature_value_source.py:154: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x78bddc82c290>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ae8c21c7a0>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -407,7 +407,7 @@ attrs = {'default': 'warn', 'inherit': True}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ___________________ test_r4_parent_default_is_not_inherited ____________________
 
     def test_r4_parent_default_is_not_inherited():
@@ -416,7 +416,7 @@ ___________________ test_r4_parent_default_is_not_inherited ____________________
 tests/test_feature_value_source.py:166: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x78bddc82e7e0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ae8c21d3d0>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -453,7 +453,7 @@ attrs = {'default': 'warn', 'inherit': True}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 _________________ test_r4_parent_default_map_is_not_inherited __________________
 
     def test_r4_parent_default_map_is_not_inherited():
@@ -462,7 +462,7 @@ _________________ test_r4_parent_default_map_is_not_inherited __________________
 tests/test_feature_value_source.py:173: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x78bddc825c10>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ae8c217680>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -499,7 +499,7 @@ attrs = {'default': 'warn', 'inherit': True}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ___________ test_r4_child_default_map_used_when_parent_not_explicit ____________
 
     def test_r4_child_default_map_used_when_parent_not_explicit():
@@ -508,7 +508,7 @@ ___________ test_r4_child_default_map_used_when_parent_not_explicit ____________
 tests/test_feature_value_source.py:180: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x78bddc826420>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ae8c216480>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -545,7 +545,7 @@ attrs = {'default': 'warn', 'inherit': True}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ___________________ test_r4_parent_envvar_value_is_inherited ___________________
 
     def test_r4_parent_envvar_value_is_inherited():
@@ -557,7 +557,7 @@ ___________________ test_r4_parent_envvar_value_is_inherited ___________________
 tests/test_feature_value_source.py:188: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x78bddc82f980>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ae8c21d9d0>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -594,7 +594,7 @@ attrs = {'default': 'warn', 'inherit': True}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ________ test_r5_grandparent_value_reached_through_parent_without_param ________
 
     def test_r5_grandparent_value_reached_through_parent_without_param():
@@ -605,7 +605,7 @@ ________ test_r5_grandparent_value_reached_through_parent_without_param ________
 tests/test_feature_value_source.py:201: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x78bddc82e0f0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ae8c21cd70>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -642,7 +642,7 @@ attrs = {'default': 'warn', 'inherit': True}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ________ test_r5_grandparent_value_reached_through_parent_with_default _________
 
     def test_r5_grandparent_value_reached_through_parent_with_default():
@@ -654,7 +654,7 @@ ________ test_r5_grandparent_value_reached_through_parent_with_default _________
 tests/test_feature_value_source.py:210: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x78bddc82fb30>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ae8c21f770>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -691,7 +691,7 @@ attrs = {'default': 'warn', 'inherit': True}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ________________________ test_r5_nearest_ancestor_wins _________________________
 
     def test_r5_nearest_ancestor_wins():
@@ -703,7 +703,7 @@ ________________________ test_r5_nearest_ancestor_wins _________________________
 tests/test_feature_value_source.py:220: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x78bddc82e6f0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ae8c21e4b0>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -740,7 +740,7 @@ attrs = {'default': 'warn', 'inherit': True}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 _____________ test_r6_string_inherits_differently_named_parameter ______________
 
     def test_r6_string_inherits_differently_named_parameter():
@@ -752,7 +752,7 @@ _____________ test_r6_string_inherits_differently_named_parameter ______________
 tests/test_feature_value_source.py:233: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x78bddc82eab0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ae8c21cef0>
 param_decls = ['--env-name'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -789,7 +789,7 @@ attrs = {'default': 'dev', 'inherit': 'profile'}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ______________ test_r6_string_ignores_parent_param_with_own_name _______________
 
     def test_r6_string_ignores_parent_param_with_own_name():
@@ -801,7 +801,7 @@ ______________ test_r6_string_ignores_parent_param_with_own_name _______________
 tests/test_feature_value_source.py:243: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x78bddc82e0f0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ae8c21c7d0>
 param_decls = ['--env-name'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -838,7 +838,7 @@ attrs = {'default': 'dev', 'inherit': 'profile'}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 __________________ test_r7_inherited_value_suppresses_prompt ___________________
 
     def test_r7_inherited_value_suppresses_prompt():
@@ -849,7 +849,7 @@ __________________ test_r7_inherited_value_suppresses_prompt ___________________
 tests/test_feature_value_source.py:260: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x78bddc82ad80>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ae8c2150d0>
 param_decls = ['--level'], show_default = None, prompt = True
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -886,7 +886,7 @@ attrs = {'default': 'warn', 'inherit': True}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ___________________ test_r7_prompts_when_nothing_to_inherit ____________________
 
     def test_r7_prompts_when_nothing_to_inherit():
@@ -897,7 +897,7 @@ ___________________ test_r7_prompts_when_nothing_to_inherit ____________________
 tests/test_feature_value_source.py:270: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x78bddc825f40>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ae8c216d50>
 param_decls = ['--level'], show_default = None, prompt = True
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -934,7 +934,7 @@ attrs = {'default': 'warn', 'inherit': True}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'inherit'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 =========================== short test summary info ============================
 FAILED tests/test_feature_value_source.py::test_r1_inherited_member_ordering
 FAILED tests/test_feature_value_source.py::test_r1_full_member_order - Assert...
@@ -958,4 +958,4 @@ FAILED tests/test_feature_value_source.py::test_r6_string_inherits_differently_n
 FAILED tests/test_feature_value_source.py::test_r6_string_ignores_parent_param_with_own_name
 FAILED tests/test_feature_value_source.py::test_r7_inherited_value_suppresses_prompt
 FAILED tests/test_feature_value_source.py::test_r7_prompts_when_nothing_to_inherit
-22 failed in 0.87s
+22 failed in 1.15s

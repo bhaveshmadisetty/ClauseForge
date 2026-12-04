@@ -1,12 +1,16 @@
 {
   "task": "group-subcommand-abbreviations",
   "reward": 1.0,
-  "patch_lines": 95,
-  "f2p_passed": 18,
-  "f2p_total": 18,
+  "patch_lines": 101,
+  "f2p_passed": 21,
+  "f2p_total": 21,
   "p2p_failed_count": 0,
   "f2p_failed": [],
-  "turns": 12,
+  "solver": "default",
+  "models": [
+    "claude-opus-5-5[1m]"
+  ],
+  "turns": 9,
   "llm_is_error": false,
-  "est_cost_usd": 0.3193442
+  "est_cost_usd": 0.3183118
 }

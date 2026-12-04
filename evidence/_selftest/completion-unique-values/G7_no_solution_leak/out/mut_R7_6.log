@@ -1,4 +1,4 @@
-....................F.F.                                                 [100%]
+.......................F.F.                                              [100%]
 =================================== FAILURES ===================================
 _____________________ test_r7_option_with_nargs_two_raises _____________________
 
@@ -6,15 +6,15 @@ _____________________ test_r7_option_with_nargs_two_raises _____________________
 >       with pytest.raises(TypeError, match=re.escape(MESSAGE)):
 E       Failed: DID NOT RAISE <class 'TypeError'>
 
-tests/test_feature_shell_completion.py:235: Failed
+tests/test_feature_shell_completion.py:260: Failed
 ______________________ test_r7_argument_nargs_two_raises _______________________
 
     def test_r7_argument_nargs_two_raises():
 >       with pytest.raises(TypeError, match=re.escape(MESSAGE)):
 E       Failed: DID NOT RAISE <class 'TypeError'>
 
-tests/test_feature_shell_completion.py:245: Failed
+tests/test_feature_shell_completion.py:270: Failed
 =========================== short test summary info ============================
 FAILED tests/test_feature_shell_completion.py::test_r7_option_with_nargs_two_raises
 FAILED tests/test_feature_shell_completion.py::test_r7_argument_nargs_two_raises
-2 failed, 22 passed in 0.40s
+2 failed, 25 passed in 0.17s

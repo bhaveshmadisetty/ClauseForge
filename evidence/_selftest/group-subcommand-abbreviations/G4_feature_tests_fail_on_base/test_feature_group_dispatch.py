@@ -1,3 +1,5 @@
+import pytest
+
 import click
 from click.testing import CliRunner
 
@@ -57,6 +59,13 @@ def test_r3_hidden_command_reachable_by_exact_name():
     assert True
 
 def test_r3_normalized_exact_match_beats_prefix_match():
+    assert True
+
+@pytest.mark.parametrize("typed", ["START", "start"])
+def test_r3_normalized_registered_name_is_exact_match(typed):
+    assert True
+
+def test_r3_normalized_exact_match_does_not_hide_ambiguous_prefix():
     assert True
 
 # R4

@@ -1,0 +1,112 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index d940dd8..3e1cd4a 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -311,6 +311,10 @@ class Context:
+         #: Map of parameter names to their parsed values. Parameters
+         #: with ``expose_value=False`` are not stored.
+         self.params: dict[str, t.Any] = {}
++        # Processed values of parameters with ``complete_unique`` set,
++        # including those with ``expose_value=False``. Used by shell
++        # completion to skip values that were already given.
++        self._complete_unique_values: dict[Parameter, t.Any] = {}
+         #: the leftover arguments.
+         self.args: list[str] = []
+         #: protected arguments.  These are arguments that are prepended
+@@ -2100,6 +2104,13 @@ class Parameter:
+                         its deprecation in --help. The message can be customized
+                         by using a string as the value. A deprecated parameter
+                         cannot be required, a ValueError will be raised otherwise.
++    :param complete_unique: If ``True``, shell completion will not offer
++        values that were already given for this parameter on the command
++        line. Only supported for ``multiple=True`` options and
++        ``nargs=-1`` arguments.
++
++    .. versionchanged:: 8.4
++        Added the ``complete_unique`` parameter.
+ 
+     .. versionchanged:: 8.2.0
+         Introduction of ``deprecated``.
+@@ -2174,6 +2185,7 @@ class Parameter:
+         ]
+         | None = None,
+         deprecated: bool | str = False,
++        complete_unique: bool = False,
+     ) -> None:
+         self.name: str | None
+         self.opts: list[str]
+@@ -2202,6 +2214,12 @@ class Parameter:
+         self.envvar = envvar
+         self._custom_shell_complete = shell_complete
+         self.deprecated = deprecated
++        self.complete_unique = complete_unique
++
++        if complete_unique and not (self.multiple or self.nargs == -1):
++            raise TypeError(
++                "'complete_unique' requires 'multiple=True' or 'nargs=-1'."
++            )
+ 
+         if __debug__:
+             if self.type.is_composite and nargs != self.type.arity:
+@@ -2614,6 +2632,9 @@ class Parameter:
+                 # to UNSET, which will be interpreted as a missing value.
+                 value = UNSET
+ 
++        if self.complete_unique:
++            ctx._complete_unique_values[self] = value
++
+         # Add parameter's value to the context.
+         if (
+             self.expose_value
+diff --git a/src/click/shell_completion.py b/src/click/shell_completion.py
+index 8f1564c..0cd297f 100644
+--- a/src/click/shell_completion.py
++++ b/src/click/shell_completion.py
+@@ -278,7 +278,12 @@ class ShellComplete:
+         """
+         ctx = _resolve_context(self.cli, self.ctx_args, self.prog_name, args)
+         obj, incomplete = _resolve_incomplete(ctx, args, incomplete)
+-        return obj.shell_complete(ctx, incomplete)
++        results = obj.shell_complete(ctx, incomplete)
++
++        if isinstance(obj, Option) and obj.complete_unique:
++            results = _exclude_used_values(ctx, obj, results)
++
++        return results
+ 
+     def format_completion(self, item: CompletionItem) -> str:
+         """Format a completion item into the form recognized by the
+@@ -525,6 +530,33 @@ def _is_incomplete_argument(ctx: Context, param: Parameter) -> bool:
+     )
+ 
+ 
++def _exclude_used_values(
++    ctx: Context, param: Parameter, results: list[CompletionItem]
++) -> list[CompletionItem]:
++    """Remove completions for values that were already given for the
++    parameter on the command line. Values from defaults, environment
++    variables, or the default map are not considered.
++
++    :param ctx: Invocation context for the command represented by the
++        parsed complete args.
++    :param param: Parameter whose value is being completed.
++    :param results: Completions returned by the parameter.
++    """
++    source = ctx.get_parameter_source(param.name)  # type: ignore[arg-type]
++
++    if source is not ParameterSource.COMMANDLINE:
++        return results
++
++    # Not read from ctx.params, which skips expose_value=False params.
++    value = ctx._complete_unique_values.get(param)
++
++    if not isinstance(value, (tuple, list)):
++        return results
++
++    used = {str(v) for v in value}
++    return [item for item in results if item.value not in used]
++
++
+ def _start_of_option(ctx: Context, value: str) -> bool:
+     """Check if the value looks like the start of an option."""
+     if not value:

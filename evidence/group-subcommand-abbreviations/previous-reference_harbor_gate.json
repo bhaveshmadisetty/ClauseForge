@@ -1,0 +1,21 @@
+{
+  "oracle": {
+    "reward": 0.9048,
+    "exit": 0,
+    "seconds": 53,
+    "details": {
+      "reward": 0.9048,
+      "f2p_total": 21,
+      "f2p_passed": 19,
+      "f2p_failed": [
+        "tests/test_feature_group_dispatch.py::test_r3_normalized_registered_name_is_exact_match[START]",
+        "tests/test_feature_group_dispatch.py::test_r3_normalized_registered_name_is_exact_match[start]"
+      ],
+      "p2p_total": 1436,
+      "p2p_failed": [],
+      "p2p_failed_count": 0
+    },
+    "infra_retries": []
+  },
+  "passed": false
+}

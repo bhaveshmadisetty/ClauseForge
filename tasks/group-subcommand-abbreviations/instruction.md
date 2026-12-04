@@ -28,7 +28,13 @@ still fails with `No such command '<typed>'.`
 R3. An exact match always takes precedence over prefix matching: if the typed name (or its
 normalized form via `token_normalize_func`) is the exact name of a command, that command is
 used even if the name is also a prefix of other commands (e.g. `log` with commands `log` and
-`login` invokes `log`). Hidden commands remain reachable by their exact name.
+`login` invokes `log`). Hidden commands remain reachable by their exact name. When
+abbreviations are enabled and the context has a `token_normalize_func`, a command whose
+*normalized registered name* equals the normalized typed name also counts as an exact match and
+takes precedence over prefix matching; it is invoked and reported under its registered name.
+For example, with `token_normalize_func=str.lower` and commands `Start` and `Starter`, typing
+`START` or `start` invokes `Start` (`ctx.invoked_subcommand == "Start"`), while `STA` is still
+ambiguous (see R4/R6).
 
 R4. If more than one candidate name starts with the typed name, resolution fails with a usage
 error (exit code 2) and the message

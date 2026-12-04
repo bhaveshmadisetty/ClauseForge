@@ -1,4 +1,4 @@
-....FFF....F..F.FFF.....                                                 [100%]
+....FFFFF.....F..F.FFF.....                                              [100%]
 =================================== FAILURES ===================================
 _____________________ test_r2_option_excludes_given_value ______________________
 
@@ -36,6 +36,40 @@ E         Left contains 2 more items, first extra item: 'ab'
 E         Use -v to get more diff
 
 tests/test_feature_shell_completion.py:93: AssertionError
+____________ test_r2_option_expose_value_false_excludes_given_value ____________
+
+    def test_r2_option_expose_value_false_excludes_given_value():
+        cli = _tag_cli(complete_unique=True, expose_value=False)
+>       assert _words(cli, ["--tag", "a", "--tag"], "") == ["ab", "b"]
+E       AssertionError: assert ['a', 'ab', 'b'] == ['ab', 'b']
+E         
+E         At index 0 diff: 'a' != 'ab'
+E         Left contains one more item: 'b'
+E         Use -v to get more diff
+
+tests/test_feature_shell_completion.py:98: AssertionError
+_________________ test_r2_decorated_option_expose_value_false __________________
+
+    def test_r2_decorated_option_expose_value_false():
+        @click.command()
+        @click.option(
+            "--tag",
+            type=click.Choice(["red", "green"]),
+            multiple=True,
+            complete_unique=True,
+            expose_value=False,
+        )
+        def cli():
+            pass
+    
+>       assert _words(cli, ["--tag", "red", "--tag"], "") == ["green"]
+E       AssertionError: assert ['red', 'green'] == ['green']
+E         
+E         At index 0 diff: 'red' != 'green'
+E         Left contains one more item: 'green'
+E         Use -v to get more diff
+
+tests/test_feature_shell_completion.py:113: AssertionError
 ______________________ test_r4_custom_string_completions _______________________
 
     def test_r4_custom_string_completions():
@@ -60,7 +94,7 @@ E         At index 1 diff: 'two' != 'three'
 E         Left contains one more item: 'three'
 E         Use -v to get more diff
 
-tests/test_feature_shell_completion.py:137: AssertionError
+tests/test_feature_shell_completion.py:162: AssertionError
 _____________ test_r5_default_not_excluded_when_other_value_given ______________
 
     def test_r5_default_not_excluded_when_other_value_given():
@@ -71,7 +105,7 @@ E
 E         Left contains one more item: 'b'
 E         Use -v to get more diff
 
-tests/test_feature_shell_completion.py:171: AssertionError
+tests/test_feature_shell_completion.py:196: AssertionError
 ____________________ test_r6_int_values_compared_as_strings ____________________
 
     def test_r6_int_values_compared_as_strings():
@@ -83,7 +117,7 @@ E         At index 0 diff: '1' != '2'
 E         Left contains 2 more items, first extra item: '2'
 E         Use -v to get more diff
 
-tests/test_feature_shell_completion.py:203: AssertionError
+tests/test_feature_shell_completion.py:228: AssertionError
 __________________ test_r6_converted_value_used_not_raw_text ___________________
 
     def test_r6_converted_value_used_not_raw_text():
@@ -95,7 +129,7 @@ E         At index 0 diff: '1' != '01'
 E         Left contains one more item: '2'
 E         Use -v to get more diff
 
-tests/test_feature_shell_completion.py:208: AssertionError
+tests/test_feature_shell_completion.py:233: AssertionError
 _______________________ test_r6_case_insensitive_choice ________________________
 
     def test_r6_case_insensitive_choice():
@@ -117,14 +151,16 @@ E         At index 0 diff: 'red' != 'green'
 E         Left contains one more item: 'blue'
 E         Use -v to get more diff
 
-tests/test_feature_shell_completion.py:223: AssertionError
+tests/test_feature_shell_completion.py:248: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_feature_shell_completion.py::test_r2_option_excludes_given_value
 FAILED tests/test_feature_shell_completion.py::test_r2_option_excludes_with_prefix
 FAILED tests/test_feature_shell_completion.py::test_r2_option_excludes_several_values
+FAILED tests/test_feature_shell_completion.py::test_r2_option_expose_value_false_excludes_given_value
+FAILED tests/test_feature_shell_completion.py::test_r2_decorated_option_expose_value_false
 FAILED tests/test_feature_shell_completion.py::test_r4_custom_string_completions
 FAILED tests/test_feature_shell_completion.py::test_r5_default_not_excluded_when_other_value_given
 FAILED tests/test_feature_shell_completion.py::test_r6_int_values_compared_as_strings
 FAILED tests/test_feature_shell_completion.py::test_r6_converted_value_used_not_raw_text
 FAILED tests/test_feature_shell_completion.py::test_r6_case_insensitive_choice
-8 failed, 16 passed in 0.19s
+10 failed, 17 passed in 0.22s

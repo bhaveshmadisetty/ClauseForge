@@ -1,5 +1,63 @@
-..............FF..                                                       [100%]
+..........FFF....FF..                                                    [100%]
 =================================== FAILURES ===================================
+___________ test_r3_normalized_registered_name_is_exact_match[START] ___________
+
+typed = 'START'
+
+    @pytest.mark.parametrize("typed", ["START", "start"])
+    def test_r3_normalized_registered_name_is_exact_match(typed):
+        cli = _make_cli(
+            ["Start", "Starter", "build"],
+            context_settings={"token_normalize_func": str.lower},
+        )
+        result = CliRunner().invoke(cli, [typed])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: cli [OPTIONS] COMMAND [ARGS]...
+E         Try 'cli --help' for help.
+E         
+E         Error: No such command 'START'.
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_feature_group_dispatch.py:127: AssertionError
+___________ test_r3_normalized_registered_name_is_exact_match[start] ___________
+
+typed = 'start'
+
+    @pytest.mark.parametrize("typed", ["START", "start"])
+    def test_r3_normalized_registered_name_is_exact_match(typed):
+        cli = _make_cli(
+            ["Start", "Starter", "build"],
+            context_settings={"token_normalize_func": str.lower},
+        )
+        result = CliRunner().invoke(cli, [typed])
+>       assert result.exit_code == 0, result.output
+E       AssertionError: Usage: cli [OPTIONS] COMMAND [ARGS]...
+E         Try 'cli --help' for help.
+E         
+E         Error: No such command 'start'.
+E         
+E       assert 2 == 0
+E        +  where 2 = <Result SystemExit(2)>.exit_code
+
+tests/test_feature_group_dispatch.py:127: AssertionError
+________ test_r3_normalized_exact_match_does_not_hide_ambiguous_prefix _________
+
+    def test_r3_normalized_exact_match_does_not_hide_ambiguous_prefix():
+        cli = _make_cli(
+            ["Start", "Starter", "build"],
+            context_settings={"token_normalize_func": str.lower},
+        )
+        result = CliRunner().invoke(cli, ["STA"])
+        assert result.exit_code == 2
+>       assert "Ambiguous command 'STA'. Possible matches: Start, Starter." in (
+            result.output
+        )
+E       assert "Ambiguous command 'STA'. Possible matches: Start, Starter." in "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: No such command 'STA'.\n"
+E        +  where "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: No such command 'STA'.\n" = <Result SystemExit(2)>.output
+
+tests/test_feature_group_dispatch.py:138: AssertionError
 _______________ test_r6_prefix_compared_against_normalized_names _______________
 
     def test_r6_prefix_compared_against_normalized_names():
@@ -14,7 +72,7 @@ E
 E       assert 2 == 0
 E        +  where 2 = <Result SystemExit(2)>.exit_code
 
-tests/test_feature_group_dispatch.py:165: AssertionError
+tests/test_feature_group_dispatch.py:190: AssertionError
 ___________ test_r6_ambiguity_with_normalization_reports_typed_name ____________
 
     def test_r6_ambiguity_with_normalization_reports_typed_name():
@@ -28,8 +86,11 @@ ___________ test_r6_ambiguity_with_normalization_reports_typed_name ____________
 E       assert "Ambiguous command 'ST'. Possible matches: Start, Status." in "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: No such command 'ST'.\n"
 E        +  where "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: No such command 'ST'.\n" = <Result SystemExit(2)>.output
 
-tests/test_feature_group_dispatch.py:176: AssertionError
+tests/test_feature_group_dispatch.py:201: AssertionError
 =========================== short test summary info ============================
+FAILED tests/test_feature_group_dispatch.py::test_r3_normalized_registered_name_is_exact_match[START]
+FAILED tests/test_feature_group_dispatch.py::test_r3_normalized_registered_name_is_exact_match[start]
+FAILED tests/test_feature_group_dispatch.py::test_r3_normalized_exact_match_does_not_hide_ambiguous_prefix
 FAILED tests/test_feature_group_dispatch.py::test_r6_prefix_compared_against_normalized_names
 FAILED tests/test_feature_group_dispatch.py::test_r6_ambiguity_with_normalization_reports_typed_name
-2 failed, 16 passed in 0.16s
+5 failed, 16 passed in 0.22s

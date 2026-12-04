@@ -17,6 +17,24 @@
         "G8_harbor_nop_0_oracle_1": true
       },
       "findings": []
+    },
+    {
+      "attempt": 1,
+      "gates": {
+        "G1_patch_applies": true,
+        "G0_tests_collected": true,
+        "G2_reference_passes_feature_tests_x3": true,
+        "G3_no_regressions": true,
+        "G4_feature_tests_fail_on_base": true,
+        "G5_every_clause_tested": true,
+        "G5b_clauses_stated_in_instruction": true,
+        "G6_near_miss_mutants_killed": true,
+        "G9_counterexamples_rejected": true,
+        "G7_no_solution_leak": true,
+        "G8_harbor_nop_0_oracle_1": true
+      },
+      "findings": [],
+      "amendment": 1
     }
   ],
   "llm_cost_usd": 0.7311,
@@ -26,11 +44,11 @@
   "slug": "group-subcommand-abbreviations",
   "task_dir": "tasks\\group-subcommand-abbreviations",
   "stats": {
-    "feature_tests": 18,
-    "f2p": 18,
+    "feature_tests": 21,
+    "f2p": 21,
     "p2p": 1436,
     "clauses": 7,
-    "patch_added_lines": 61
+    "patch_added_lines": 66
   },
   "mutants": {
     "R1_0": "killed",
@@ -53,6 +71,7 @@
     "G5_every_clause_tested": true,
     "G5b_clauses_stated_in_instruction": true,
     "G6_near_miss_mutants_killed": true,
+    "G9_counterexamples_rejected": true,
     "G7_no_solution_leak": true,
     "G8_harbor_nop_0_oracle_1": true
   },
@@ -67,7 +86,7 @@
     },
     {
       "id": "R3",
-      "text": "Exact (or normalized exact) matches take precedence; hidden commands reachable by exact name."
+      "text": "Exact matches, including normalized-name-equals-normalized-typed matches, take precedence over prefixes; hidden commands reachable by exact name."
     },
     {
       "id": "R4",
@@ -94,5 +113,20 @@
       "reward": 1.0
     }
   },
-  "cost_note": "cumulative session cost (resume reports cumulative totals)"
+  "cost_note": "cumulative session cost (resume reports cumulative totals)",
+  "amendments": [
+    {
+      "amendment": 1,
+      "finding_file": "evidence/_cells/group-dispatch/amend1_finding.md",
+      "attempts": [
+        1
+      ],
+      "accepted": true,
+      "cost_usd": 0.4838,
+      "previous_reference": "evidence/_cells/group-dispatch/amend1_previous_reference.patch"
+    }
+  ],
+  "counterexamples": {
+    "CX_previous_reference": "killed"
+  }
 }

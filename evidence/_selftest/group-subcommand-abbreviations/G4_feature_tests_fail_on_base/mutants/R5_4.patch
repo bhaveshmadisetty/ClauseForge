@@ -1,5 +1,5 @@
 diff --git a/src/click/core.py b/src/click/core.py
-index d940dd8..e463f08 100644
+index d940dd8..db5d85b 100644
 --- a/src/click/core.py
 +++ b/src/click/core.py
 @@ -1550,8 +1550,14 @@ class Group(Command):
@@ -47,17 +47,17 @@ index d940dd8..e463f08 100644
          # If we don't find the command we want to show an error message
          # to the user that it was not provided.  However, there is
          # something else we should do: if the first argument looks like
-@@ -1960,6 +1978,49 @@ class Group(Command):
+@@ -1960,6 +1978,54 @@ class Group(Command):
              ctx.fail(_("No such command {name!r}.").format(name=original_cmd_name))
          return cmd_name if cmd else None, cmd, args[1:]
  
 +    def _resolve_abbreviation(
 +        self, ctx: Context, prefix: str, original: str
 +    ) -> tuple[str, Command | None]:
-+        """Find the single visible command whose name starts with
-+        ``prefix``. If :attr:`Context.token_normalize_func` is set, command
-+        names are normalized before comparing. Fails if more than one
-+        command matches.
++        """Find the command whose name equals ``prefix``, or else the single
++        visible command whose name starts with ``prefix``. If
++        :attr:`Context.token_normalize_func` is set, command names are
++        normalized before comparing. Fails if more than one command matches.
 +
 +        :param ctx: The invocation context.
 +        :param prefix: The (normalized) name the user typed.
@@ -76,6 +76,11 @@ index d940dd8..e463f08 100644
 +                continue
 +
 +            cmd = self.get_command(ctx, name)
++
++            # A command whose normalized name equals the typed name is an
++            # exact match and takes precedence over prefix matches.
++            if cmd is not None and key == prefix:
++                return name, cmd
 +
 +            if cmd is None:
 +                continue

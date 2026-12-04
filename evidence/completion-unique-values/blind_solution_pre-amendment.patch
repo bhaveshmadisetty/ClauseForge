@@ -1,0 +1,88 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index d940dd8..54657c2 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2100,6 +2100,12 @@ class Parameter:
+                         its deprecation in --help. The message can be customized
+                         by using a string as the value. A deprecated parameter
+                         cannot be required, a ValueError will be raised otherwise.
++    :param complete_unique: If ``True``, shell completion does not offer
++        values that were already given for this parameter on the command
++        line. Requires ``multiple=True`` or ``nargs=-1``.
++
++    .. versionchanged:: 8.3.4
++        Added the ``complete_unique`` parameter.
+ 
+     .. versionchanged:: 8.2.0
+         Introduction of ``deprecated``.
+@@ -2174,6 +2180,7 @@ class Parameter:
+         ]
+         | None = None,
+         deprecated: bool | str = False,
++        complete_unique: bool = False,
+     ) -> None:
+         self.name: str | None
+         self.opts: list[str]
+@@ -2202,6 +2209,10 @@ class Parameter:
+         self.envvar = envvar
+         self._custom_shell_complete = shell_complete
+         self.deprecated = deprecated
++        self.complete_unique = complete_unique
++
++        if complete_unique and not (multiple or nargs == -1):
++            raise TypeError("'complete_unique' requires 'multiple=True' or 'nargs=-1'.")
+ 
+         if __debug__:
+             if self.type.is_composite and nargs != self.type.arity:
+@@ -2653,6 +2664,10 @@ class Parameter:
+         :param ctx: Invocation context for this command.
+         :param incomplete: Value being completed. May be empty.
+ 
++        .. versionchanged:: 8.3.4
++            If :attr:`complete_unique` is set, values already given on the
++            command line are not offered.
++
+         .. versionadded:: 8.0
+         """
+         if self._custom_shell_complete is not None:
+@@ -2663,9 +2678,38 @@ class Parameter:
+ 
+                 results = [CompletionItem(c) for c in results]
+ 
+-            return t.cast("list[CompletionItem]", results)
++            results = t.cast("list[CompletionItem]", results)
++        else:
++            results = self.type.shell_complete(ctx, self, incomplete)
++
++        if self.complete_unique:
++            given = self._get_command_line_values(ctx)
++
++            if given:
++                results = [c for c in results if c.value not in given]
++
++        return results
++
++    def _get_command_line_values(self, ctx: Context) -> set[str]:
++        """Return the string form of the values given for this parameter
++        on the command line, after type conversion. Values from other
++        sources, such as defaults or environment variables, are ignored.
++        """
++        if self.name is None:
++            return set()
++
++        if ctx.get_parameter_source(self.name) is not ParameterSource.COMMANDLINE:
++            return set()
+ 
+-        return self.type.shell_complete(ctx, self, incomplete)
++        value = ctx.params.get(self.name, UNSET)
++
++        if value is UNSET or value is None:
++            return set()
++
++        try:
++            return {str(v) for v in _check_iter(value)}
++        except TypeError:
++            return set()
+ 
+ 
+ class Option(Parameter):

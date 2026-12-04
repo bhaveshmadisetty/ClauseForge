@@ -1,0 +1,22 @@
+{
+  "oracle": {
+    "reward": 0.8889,
+    "exit": 0,
+    "seconds": 55,
+    "details": {
+      "reward": 0.8889,
+      "f2p_total": 27,
+      "f2p_passed": 24,
+      "f2p_failed": [
+        "tests/test_feature_shell_completion.py::test_r2_decorated_option_expose_value_false",
+        "tests/test_feature_shell_completion.py::test_r2_option_expose_value_false_excludes_given_value",
+        "tests/test_feature_shell_completion.py::test_r3_argument_expose_value_false_excludes_given_value"
+      ],
+      "p2p_total": 1436,
+      "p2p_failed": [],
+      "p2p_failed_count": 0
+    },
+    "infra_retries": []
+  },
+  "passed": false
+}

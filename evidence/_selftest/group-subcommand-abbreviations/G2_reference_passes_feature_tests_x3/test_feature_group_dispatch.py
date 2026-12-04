@@ -1,3 +1,5 @@
+import pytest
+
 import click
 from click.testing import CliRunner
 
@@ -113,6 +115,29 @@ def test_r3_normalized_exact_match_beats_prefix_match():
     result = CliRunner().invoke(cli, ["LOG"])
     assert result.exit_code == 0, result.output
     assert result.output == "group:log\nran:log\n"
+
+
+@pytest.mark.parametrize("typed", ["START", "start"])
+def test_r3_normalized_registered_name_is_exact_match(typed):
+    cli = _make_cli(
+        ["Start", "Starter", "build"],
+        context_settings={"token_normalize_func": str.lower},
+    )
+    result = CliRunner().invoke(cli, [typed])
+    assert result.exit_code == 0, result.output
+    assert result.output == "group:Start\nran:Start\n"
+
+
+def test_r3_normalized_exact_match_does_not_hide_ambiguous_prefix():
+    cli = _make_cli(
+        ["Start", "Starter", "build"],
+        context_settings={"token_normalize_func": str.lower},
+    )
+    result = CliRunner().invoke(cli, ["STA"])
+    assert result.exit_code == 2
+    assert "Ambiguous command 'STA'. Possible matches: Start, Starter." in (
+        result.output
+    )
 
 
 # R4

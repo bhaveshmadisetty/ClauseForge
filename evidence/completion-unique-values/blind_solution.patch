@@ -1,8 +1,18 @@
 diff --git a/src/click/core.py b/src/click/core.py
-index d940dd8..54657c2 100644
+index d940dd8..07afda9 100644
 --- a/src/click/core.py
 +++ b/src/click/core.py
-@@ -2100,6 +2100,12 @@ class Parameter:
+@@ -451,6 +451,9 @@ class Context:
+         self._close_callbacks: list[t.Callable[[], t.Any]] = []
+         self._depth = 0
+         self._parameter_source: dict[str, ParameterSource] = {}
++        # Processed command line values of parameters with ``complete_unique``
++        # set, keyed by parameter. Used to filter shell completions.
++        self._complete_unique_values: dict[Parameter, t.Any] = {}
+         self._exit_stack = ExitStack()
+ 
+     @property
+@@ -2100,6 +2103,12 @@ class Parameter:
                          its deprecation in --help. The message can be customized
                          by using a string as the value. A deprecated parameter
                          cannot be required, a ValueError will be raised otherwise.
@@ -15,7 +25,7 @@ index d940dd8..54657c2 100644
  
      .. versionchanged:: 8.2.0
          Introduction of ``deprecated``.
-@@ -2174,6 +2180,7 @@ class Parameter:
+@@ -2174,6 +2183,7 @@ class Parameter:
          ]
          | None = None,
          deprecated: bool | str = False,
@@ -23,7 +33,7 @@ index d940dd8..54657c2 100644
      ) -> None:
          self.name: str | None
          self.opts: list[str]
-@@ -2202,6 +2209,10 @@ class Parameter:
+@@ -2202,6 +2212,10 @@ class Parameter:
          self.envvar = envvar
          self._custom_shell_complete = shell_complete
          self.deprecated = deprecated
@@ -34,7 +44,19 @@ index d940dd8..54657c2 100644
  
          if __debug__:
              if self.type.is_composite and nargs != self.type.arity:
-@@ -2653,6 +2664,10 @@ class Parameter:
+@@ -2613,6 +2627,11 @@ class Parameter:
+                 # value is incompatible with the parameter type, so we reset the value
+                 # to UNSET, which will be interpreted as a missing value.
+                 value = UNSET
++            else:
++                # Remember values given on the command line, so shell completion
++                # can skip them. Stored regardless of ``expose_value``.
++                if self.complete_unique and source is ParameterSource.COMMANDLINE:
++                    ctx._complete_unique_values[self] = value
+ 
+         # Add parameter's value to the context.
+         if (
+@@ -2653,6 +2672,10 @@ class Parameter:
          :param ctx: Invocation context for this command.
          :param incomplete: Value being completed. May be empty.
  
@@ -45,7 +67,7 @@ index d940dd8..54657c2 100644
          .. versionadded:: 8.0
          """
          if self._custom_shell_complete is not None:
-@@ -2663,9 +2678,38 @@ class Parameter:
+@@ -2663,9 +2686,26 @@ class Parameter:
  
                  results = [CompletionItem(c) for c in results]
  
@@ -53,36 +75,24 @@ index d940dd8..54657c2 100644
 +            results = t.cast("list[CompletionItem]", results)
 +        else:
 +            results = self.type.shell_complete(ctx, self, incomplete)
-+
-+        if self.complete_unique:
-+            given = self._get_command_line_values(ctx)
-+
-+            if given:
-+                results = [c for c in results if c.value not in given]
-+
-+        return results
-+
-+    def _get_command_line_values(self, ctx: Context) -> set[str]:
-+        """Return the string form of the values given for this parameter
-+        on the command line, after type conversion. Values from other
-+        sources, such as defaults or environment variables, are ignored.
-+        """
-+        if self.name is None:
-+            return set()
-+
-+        if ctx.get_parameter_source(self.name) is not ParameterSource.COMMANDLINE:
-+            return set()
  
 -        return self.type.shell_complete(ctx, self, incomplete)
-+        value = ctx.params.get(self.name, UNSET)
++        if self.complete_unique:
++            value = ctx._complete_unique_values.get(self, UNSET)
 +
-+        if value is UNSET or value is None:
-+            return set()
++            if value is not UNSET and value is not None:
++                try:
++                    given = {str(v) for v in _check_iter(value)}
++                except TypeError:
++                    given = {str(value)}
 +
-+        try:
-+            return {str(v) for v in _check_iter(value)}
-+        except TypeError:
-+            return set()
++                results = [
++                    c
++                    for c in results
++                    if not (isinstance(c.value, str) and c.value in given)
++                ]
++
++        return results
  
  
  class Option(Parameter):

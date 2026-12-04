@@ -1,0 +1,22 @@
+{
+  "oracle": {
+    "reward": 0.0,
+    "exit": 0,
+    "seconds": 54,
+    "details": {
+      "reward": 0.0,
+      "f2p_total": 24,
+      "f2p_passed": 24,
+      "f2p_failed": [],
+      "p2p_total": 1436,
+      "p2p_failed": [
+        "tests/test_imports.py::test_light_imports"
+      ],
+      "p2p_failed_count": 1
+    },
+    "infra_retries": [
+      "ia_engine_cp(f\"{source_dir}/.\", target_dir, service)\n  File \"D:\\innodata x hack2skill\\.venv\\Lib\\site-packages\\harbor\\environments\\docker\\docker_unix.py\", line 251, in _download_via_engine_cp\n    container = await self._resolve_service_container(service)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"D:\\innodata x hack2skill\\.venv\\Lib\\site-packages\\harbor\\environments\\docker\\docker_unix.py\", line 230, in _resolve_service_container\n    raise RuntimeError(\nRuntimeError: Could not resolve container for compose service 'main' in project 'byte-size-param-type__h8kmd6f__env'.\n"
+    ]
+  },
+  "passed": false
+}

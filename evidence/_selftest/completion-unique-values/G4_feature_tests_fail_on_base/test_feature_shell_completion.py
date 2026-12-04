@@ -70,6 +70,12 @@ def test_r2_option_excludes_with_prefix():
 def test_r2_option_excludes_several_values():
     assert True
 
+def test_r2_option_expose_value_false_excludes_given_value():
+    assert True
+
+def test_r2_decorated_option_expose_value_false():
+    assert True
+
 def test_r2_option_nothing_given_offers_all():
     assert True
 
@@ -80,6 +86,9 @@ def test_r3_argument_excludes_given_value():
     assert True
 
 def test_r3_argument_excludes_several_values():
+    assert True
+
+def test_r3_argument_expose_value_false_excludes_given_value():
     assert True
 
 def test_r3_argument_with_prefix():

@@ -1,0 +1,18 @@
+{
+  "task": "group-subcommand-abbreviations",
+  "reward": 0.9048,
+  "patch_lines": 95,
+  "f2p_passed": 19,
+  "f2p_total": 21,
+  "p2p_failed_count": 0,
+  "f2p_failed": [
+    "tests/test_feature_group_dispatch.py::test_r3_normalized_registered_name_is_exact_match[START]",
+    "tests/test_feature_group_dispatch.py::test_r3_normalized_registered_name_is_exact_match[start]"
+  ],
+  "solver": "default",
+  "models": [],
+  "turns": 12,
+  "llm_is_error": false,
+  "est_cost_usd": 0.3193442,
+  "regraded_against_current_tests": true
+}

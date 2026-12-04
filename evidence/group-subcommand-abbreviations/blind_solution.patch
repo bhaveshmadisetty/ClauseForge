@@ -1,14 +1,14 @@
 diff --git a/src/click/core.py b/src/click/core.py
-index d940dd8..ed17f66 100644
+index d940dd8..a04776c 100644
 --- a/src/click/core.py
 +++ b/src/click/core.py
 @@ -1550,8 +1550,14 @@ class Group(Command):
          all the commands. If ``invoke_without_command`` is enabled, the value
          will be the value returned by the group's callback, or an empty list if
          ``chain`` is enabled.
-+    :param allow_abbreviations: Allow a subcommand to be invoked by a unique
-+        prefix of its name. Exact matches always take precedence, and hidden
-+        commands are never matched by prefix.
++    :param allow_abbreviations: Allow invoking a subcommand by typing a
++        unique prefix of its name. Hidden commands are only matched by
++        their exact name.
      :param kwargs: Other arguments passed to :class:`Command`.
  
 +    .. versionchanged:: 8.3
@@ -29,66 +29,72 @@ index d940dd8..ed17f66 100644
  
          self.subcommand_metavar = subcommand_metavar
          self.chain = chain
-+        #: Whether a subcommand can be invoked by a unique prefix of its name.
++        #: Resolve a subcommand from a unique prefix of its name.
 +        self.allow_abbreviations = allow_abbreviations
          # The result callback that is stored. This can be set or
          # overridden with the :func:`result_callback` decorator.
          self._result_callback = result_callback
-@@ -1948,6 +1957,21 @@ class Group(Command):
+@@ -1948,6 +1957,15 @@ class Group(Command):
              cmd_name = ctx.token_normalize_func(cmd_name)
              cmd = self.get_command(ctx, cmd_name)
  
-+        # If abbreviations are allowed, try to find a single visible
-+        # command whose name starts with the given name.
++        # If abbreviations are enabled, try to find a unique command that
++        # the given name is a prefix of.
 +        if cmd is None and self.allow_abbreviations and original_cmd_name:
-+            matches = self._match_abbreviation(ctx, original_cmd_name)
++            matched_name = self._match_abbreviation(ctx, original_cmd_name)
 +
-+            if len(matches) == 1:
-+                cmd_name, cmd = matches[0]
-+            elif len(matches) > 1 and not ctx.resilient_parsing:
-+                names = ", ".join(sorted(name for name, _cmd in matches))
-+                ctx.fail(
-+                    _(
-+                        "Ambiguous command {name!r}. Possible matches: {matches}."
-+                    ).format(name=original_cmd_name, matches=names)
-+                )
++            if matched_name is not None:
++                cmd_name = matched_name
++                cmd = self.get_command(ctx, cmd_name)
 +
          # If we don't find the command we want to show an error message
          # to the user that it was not provided.  However, there is
          # something else we should do: if the first argument looks like
-@@ -1960,6 +1984,36 @@ class Group(Command):
+@@ -1960,6 +1978,48 @@ class Group(Command):
              ctx.fail(_("No such command {name!r}.").format(name=original_cmd_name))
          return cmd_name if cmd else None, cmd, args[1:]
  
-+    def _match_abbreviation(
-+        self, ctx: Context, prefix: str
-+    ) -> list[tuple[str, Command]]:
-+        """Find the visible commands whose names start with the given
-+        prefix. If the context has a ``token_normalize_func``, it is
-+        applied to both the prefix and each command name.
++    def _match_abbreviation(self, ctx: Context, cmd_name: str) -> str | None:
++        """Find the registered name of the command that ``cmd_name``
++        abbreviates. Returns ``None`` if no command matches, and fails if
++        the abbreviation is ambiguous.
 +        """
 +        normalize = ctx.token_normalize_func
 +
-+        if normalize is not None:
-+            prefix = normalize(prefix)
++        def _norm(value: str) -> str:
++            return normalize(value) if normalize is not None else value
 +
-+        if not prefix:
-+            return []
-+
-+        matches = []
++        typed = _norm(cmd_name)
++        exact = []
++        prefixed = []
 +
 +        for name in self.list_commands(ctx):
 +            cmd = self.get_command(ctx, name)
 +
-+            if cmd is None or cmd.hidden:
++            if cmd is None:
 +                continue
 +
-+            check_name = normalize(name) if normalize is not None else name
++            normalized = _norm(name)
 +
-+            if check_name.startswith(prefix):
-+                matches.append((name, cmd))
++            if normalized == typed:
++                exact.append(name)
++            elif not cmd.hidden and normalized.startswith(typed):
++                prefixed.append(name)
 +
-+        return matches
++        # A normalized exact match takes precedence over prefix matches.
++        matches = exact or prefixed
++
++        if len(matches) == 1:
++            return matches[0]
++
++        if len(matches) > 1 and not ctx.resilient_parsing:
++            ctx.fail(
++                _("Ambiguous command {name!r}. Possible matches: {matches}.").format(
++                    name=cmd_name, matches=", ".join(sorted(matches))
++                )
++            )
++
++        return None
 +
      def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
          """Return a list of completions for the incomplete value. Looks

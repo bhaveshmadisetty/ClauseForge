@@ -2,10 +2,10 @@
   "nop": {
     "reward": 0.0,
     "exit": 0,
-    "seconds": 60,
+    "seconds": 56,
     "details": {
       "reward": 0.0,
-      "f2p_total": 18,
+      "f2p_total": 21,
       "f2p_passed": 0,
       "f2p_failed": [
         "tests/test_feature_group_dispatch.py::test_r1_default_is_disabled",
@@ -18,6 +18,9 @@
         "tests/test_feature_group_dispatch.py::test_r3_exact_match_beats_longer_prefix_match",
         "tests/test_feature_group_dispatch.py::test_r3_hidden_command_reachable_by_exact_name",
         "tests/test_feature_group_dispatch.py::test_r3_normalized_exact_match_beats_prefix_match",
+        "tests/test_feature_group_dispatch.py::test_r3_normalized_exact_match_does_not_hide_ambiguous_prefix",
+        "tests/test_feature_group_dispatch.py::test_r3_normalized_registered_name_is_exact_match[START]",
+        "tests/test_feature_group_dispatch.py::test_r3_normalized_registered_name_is_exact_match[start]",
         "tests/test_feature_group_dispatch.py::test_r4_candidates_listed_alphabetically",
         "tests/test_feature_group_dispatch.py::test_r4_two_candidates_is_ambiguous",
         "tests/test_feature_group_dispatch.py::test_r5_hidden_command_not_a_prefix_candidate",
@@ -30,21 +33,23 @@
       "p2p_total": 1436,
       "p2p_failed": [],
       "p2p_failed_count": 0
-    }
+    },
+    "infra_retries": []
   },
   "oracle": {
     "reward": 1.0,
     "exit": 0,
-    "seconds": 99,
+    "seconds": 60,
     "details": {
       "reward": 1.0,
-      "f2p_total": 18,
-      "f2p_passed": 18,
+      "f2p_total": 21,
+      "f2p_passed": 21,
       "f2p_failed": [],
       "p2p_total": 1436,
       "p2p_failed": [],
       "p2p_failed_count": 0
-    }
+    },
+    "infra_retries": []
   },
   "passed": true
 }

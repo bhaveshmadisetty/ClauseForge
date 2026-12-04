@@ -26,6 +26,24 @@
         "G8_harbor_nop_0_oracle_1": true
       },
       "findings": []
+    },
+    {
+      "attempt": 2,
+      "gates": {
+        "G1_patch_applies": true,
+        "G0_tests_collected": true,
+        "G2_reference_passes_feature_tests_x3": true,
+        "G3_no_regressions": true,
+        "G4_feature_tests_fail_on_base": true,
+        "G5_every_clause_tested": true,
+        "G5b_clauses_stated_in_instruction": true,
+        "G6_near_miss_mutants_killed": true,
+        "G9_counterexamples_rejected": true,
+        "G7_no_solution_leak": true,
+        "G8_harbor_nop_0_oracle_1": true
+      },
+      "findings": [],
+      "amendment": 1
     }
   ],
   "llm_cost_usd": 1.0009,
@@ -35,11 +53,11 @@
   "slug": "completion-unique-values",
   "task_dir": "tasks\\completion-unique-values",
   "stats": {
-    "feature_tests": 24,
-    "f2p": 24,
+    "feature_tests": 27,
+    "f2p": 27,
     "p2p": 1436,
     "clauses": 7,
-    "patch_added_lines": 47
+    "patch_added_lines": 54
   },
   "mutants": {
     "R1_0": "killed",
@@ -62,6 +80,7 @@
     "G5_every_clause_tested": true,
     "G5b_clauses_stated_in_instruction": true,
     "G6_near_miss_mutants_killed": true,
+    "G9_counterexamples_rejected": true,
     "G7_no_solution_leak": true,
     "G8_harbor_nop_0_oracle_1": true
   },
@@ -72,11 +91,11 @@
     },
     {
       "id": "R2",
-      "text": "multiple=True options omit candidates already given on the command line, keeping order and prefix filtering."
+      "text": "multiple=True options omit candidates already given on the command line, keeping order and prefix filtering, even with expose_value=False."
     },
     {
       "id": "R3",
-      "text": "nargs=-1 arguments omit candidates already given on the command line."
+      "text": "nargs=-1 arguments omit candidates already given on the command line, even with expose_value=False."
     },
     {
       "id": "R4",
@@ -88,7 +107,7 @@
     },
     {
       "id": "R6",
-      "text": "Candidates are compared with str() of the type-converted values."
+      "text": "Candidates are compared with str() of the processed (type-converted, post-callback) values."
     },
     {
       "id": "R7",
@@ -102,5 +121,21 @@
     "oracle": {
       "reward": 1.0
     }
+  },
+  "cost_note": "cumulative session cost (resume reports cumulative totals)",
+  "amendments": [
+    {
+      "amendment": 1,
+      "finding_file": "evidence/_cells/shell-completion/amend1_finding.md",
+      "attempts": [
+        2
+      ],
+      "accepted": true,
+      "cost_usd": 0.2784,
+      "previous_reference": "evidence/_cells/shell-completion/amend1_previous_reference.patch"
+    }
+  ],
+  "counterexamples": {
+    "CX_previous_reference": "killed"
   }
 }

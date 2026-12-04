@@ -1,4 +1,4 @@
-...F..............                                                       [100%]
+...F.................                                                    [100%]
 =================================== FAILURES ===================================
 __________________ test_r2_subcommand_context_uses_full_name ___________________
 
@@ -10,7 +10,7 @@ __________________ test_r2_subcommand_context_uses_full_name ___________________
 E       AssertionError: assert 'Usage: cli build [OPTIONS]' in 'group:build\nusage: cli build [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n'
 E        +  where 'group:build\nusage: cli build [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
 
-tests/test_feature_group_dispatch.py:62: AssertionError
+tests/test_feature_group_dispatch.py:64: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_feature_group_dispatch.py::test_r2_subcommand_context_uses_full_name
-1 failed, 17 passed in 0.16s
+1 failed, 20 passed in 0.13s

@@ -42,7 +42,7 @@ _______________ test_r2_option_inherits_parent_commandline_value _______________
 tests/test_feature_value_source.py:79: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ee421f4860>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71c6066b8e00>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -93,7 +93,7 @@ _________________________ test_r2_argument_can_inherit _________________________
 tests/test_feature_value_source.py:87: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x74ee41fedc40>
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x71c6064b2de0>
 param_decls = ['level'], required = False, attrs = {'inherit': True}
 
     def __init__(
@@ -138,14 +138,14 @@ _____________ test_r2_inherited_value_uses_child_type_and_callback _____________
 tests/test_feature_value_source.py:97: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ee41fef9b0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71c6064b36e0>
 param_decls = ['--count'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
 allow_from_autoenv = True, type = <class 'int'>, help = None, hidden = False
 show_choices = True, show_envvar = False, deprecated = False
 conflicts_with = None, requires = None
-attrs = {'callback': <function test_r2_inherited_value_uses_child_type_and_callback.<locals>.<lambda> at 0x74ee41ffd620>, 'default': 1, 'inherit': True}
+attrs = {'callback': <function test_r2_inherited_value_uses_child_type_and_callback.<locals>.<lambda> at 0x71c6064a1620>, 'default': 1, 'inherit': True}
 
     def __init__(
         self,
@@ -190,7 +190,7 @@ __________________ test_r2_inherited_value_satisfies_required __________________
 tests/test_feature_value_source.py:114: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ee421f4950>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71c6066b86e0>
 param_decls = ['--token'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -239,7 +239,7 @@ __________________ test_r3_child_commandline_beats_inherited ___________________
 tests/test_feature_value_source.py:126: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ee421f4ef0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71c6066b9790>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -290,7 +290,7 @@ _____________________ test_r3_child_envvar_beats_inherited _____________________
 tests/test_feature_value_source.py:134: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ee421ead80>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71c6066b9c10>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -339,7 +339,7 @@ __________________ test_r3_child_auto_envvar_beats_inherited ___________________
 tests/test_feature_value_source.py:142: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ee41fefc20>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71c6064b0380>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -388,7 +388,7 @@ _____________________ test_r3_inherited_beats_default_map ______________________
 tests/test_feature_value_source.py:154: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ee41fee780>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71c6064b39e0>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -437,7 +437,7 @@ ___________________ test_r4_parent_default_is_not_inherited ____________________
 tests/test_feature_value_source.py:166: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ee4217fcb0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71c6064b7f20>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -486,7 +486,7 @@ _________________ test_r4_parent_default_map_is_not_inherited __________________
 tests/test_feature_value_source.py:173: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ee41feeb70>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71c6064b2ff0>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -535,7 +535,7 @@ ___________ test_r4_child_default_map_used_when_parent_not_explicit ____________
 tests/test_feature_value_source.py:180: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ee41feebd0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71c6066b95e0>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -587,7 +587,7 @@ ___________________ test_r4_parent_envvar_value_is_inherited ___________________
 tests/test_feature_value_source.py:188: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ee421f7fb0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71c6066b9a30>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -638,7 +638,7 @@ ________ test_r5_grandparent_value_reached_through_parent_without_param ________
 tests/test_feature_value_source.py:201: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ee41ff35c0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71c6064b7c80>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -690,7 +690,7 @@ ________ test_r5_grandparent_value_reached_through_parent_with_default _________
 tests/test_feature_value_source.py:210: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ee41ff3b30>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71c6064b5d90>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -742,7 +742,7 @@ ________________________ test_r5_nearest_ancestor_wins _________________________
 tests/test_feature_value_source.py:220: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ee41ff1a00>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71c6064b49e0>
 param_decls = ['--level'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -794,7 +794,7 @@ _____________ test_r6_string_inherits_differently_named_parameter ______________
 tests/test_feature_value_source.py:233: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ee421f5640>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71c6066b8b30>
 param_decls = ['--env-name'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -846,7 +846,7 @@ ______________ test_r6_string_ignores_parent_param_with_own_name _______________
 tests/test_feature_value_source.py:243: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ee41fee7b0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71c6064b3dd0>
 param_decls = ['--env-name'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -897,7 +897,7 @@ __________________ test_r7_inherited_value_suppresses_prompt ___________________
 tests/test_feature_value_source.py:260: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ee41ff2c30>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71c6064b7c80>
 param_decls = ['--level'], show_default = None, prompt = True
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -948,7 +948,7 @@ ___________________ test_r7_prompts_when_nothing_to_inherit ____________________
 tests/test_feature_value_source.py:270: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x74ee41ff24e0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x71c6064b5dc0>
 param_decls = ['--level'], show_default = None, prompt = True
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -1012,4 +1012,4 @@ FAILED tests/test_feature_value_source.py::test_r6_string_inherits_differently_n
 FAILED tests/test_feature_value_source.py::test_r6_string_ignores_parent_param_with_own_name
 FAILED tests/test_feature_value_source.py::test_r7_inherited_value_suppresses_prompt
 FAILED tests/test_feature_value_source.py::test_r7_prompts_when_nothing_to_inherit
-22 failed in 1.07s
+22 failed in 1.10s

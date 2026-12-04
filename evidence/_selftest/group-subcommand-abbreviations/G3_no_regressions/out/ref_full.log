@@ -3,26 +3,26 @@
 .........................F........................x..................... [ 14%]
 ..................F..................................................... [ 19%]
 ............F........................................................F.. [ 24%]
-............FFFFFFFFFFFFF.FF............................................ [ 29%]
+...............FFFFFFFFFFFFF.FF......................................... [ 29%]
 ........................................................................ [ 34%]
 ........................................................................ [ 38%]
 ........................................................................ [ 43%]
 ........................................................................ [ 48%]
 ........................................................................ [ 53%]
 ........................................................................ [ 58%]
-..........................FFFFFFFF...................................... [ 63%]
+.............................FFFFFFFF................................... [ 63%]
 ........................................................................ [ 68%]
-........................................................................ [ 73%]
-.....................sssssssssssssssssssss................ss............ [ 77%]
+........................................................................ [ 72%]
+........................sssssssssssssssssssss................ss......... [ 77%]
 ........................................................................ [ 82%]
 ........................................................................ [ 87%]
 ........................................................................ [ 92%]
 ........................................................................ [ 97%]
-......................................                                   [100%]
+.........................................                                [100%]
 =================================== FAILURES ===================================
 _____________________________ test_subcommand_help _____________________________
 
-runner = <click.testing.CliRunner object at 0x78ed20a52750>
+runner = <click.testing.CliRunner object at 0x743d96372b70>
 
     def test_subcommand_help(runner):
         @click.group()
@@ -47,7 +47,7 @@ E        +  where 'usage: cli NAME VAL cmd [OPTIONS]\n\nOptions:\n  --help  Show
 tests/test_arguments.py:530: AssertionError
 _________________________ test_nested_subcommand_help __________________________
 
-runner = <click.testing.CliRunner object at 0x78ed1aef3b00>
+runner = <click.testing.CliRunner object at 0x743d909e80b0>
 
     def test_nested_subcommand_help(runner):
         @click.group()
@@ -75,7 +75,7 @@ E        +  where 'usage: cli ARG1 cmd ARG2 subcmd [OPTIONS]\n\nOptions:\n  --he
 tests/test_arguments.py:552: AssertionError
 __________________________ test_choice_argument_none ___________________________
 
-runner = <click.testing.CliRunner object at 0x78ed1afc83e0>
+runner = <click.testing.CliRunner object at 0x743d9086b9b0>
 
     def test_choice_argument_none(runner):
         @click.command()
@@ -104,14 +104,14 @@ runner = <click.testing.CliRunner object at 0x78ed1afc83e0>
         result = runner.invoke(cli, ["--help"])
 >       assert result.output.startswith("Usage: cli [OPTIONS] {not-none|none}\n")
 E       AssertionError: assert False
-E        +  where False = <built-in method startswith of str object at 0x78ed202c2fb0>('Usage: cli [OPTIONS] {not-none|none}\n')
-E        +    where <built-in method startswith of str object at 0x78ed202c2fb0> = 'usage: cli [OPTIONS] {not-none|none}\n\nOptions:\n  --help  Show this message and exit.\n'.startswith
+E        +  where False = <built-in method startswith of str object at 0x743d95ae5fb0>('Usage: cli [OPTIONS] {not-none|none}\n')
+E        +    where <built-in method startswith of str object at 0x743d95ae5fb0> = 'usage: cli [OPTIONS] {not-none|none}\n\nOptions:\n  --help  Show this message and exit.\n'.startswith
 E        +      where 'usage: cli [OPTIONS] {not-none|none}\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
 
 tests/test_basic.py:569: AssertionError
 _____________________ test_aliased_command_canonical_name ______________________
 
-runner = <click.testing.CliRunner object at 0x78ed1af41df0>
+runner = <click.testing.CliRunner object at 0x743d908a4260>
 
     def test_aliased_command_canonical_name(runner):
         class AliasedGroup(click.Group):
@@ -132,14 +132,14 @@ runner = <click.testing.CliRunner object at 0x78ed1af41df0>
         assert not result.exception
 >       assert result.output.startswith("Usage: root push [OPTIONS]")
 E       AssertionError: assert False
-E        +  where False = <built-in method startswith of str object at 0x78ed202ee730>('Usage: root push [OPTIONS]')
-E        +    where <built-in method startswith of str object at 0x78ed202ee730> = 'usage: root push [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n'.startswith
+E        +  where False = <built-in method startswith of str object at 0x743d95b173b0>('Usage: root push [OPTIONS]')
+E        +    where <built-in method startswith of str object at 0x743d95b173b0> = 'usage: root push [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n'.startswith
 E        +      where 'usage: root push [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
 
 tests/test_commands.py:319: AssertionError
 _____________________________ test_no_state_leaks ______________________________
 
-runner = <click.testing.CliRunner object at 0x78ed20128d40>
+runner = <click.testing.CliRunner object at 0x743d908bfb90>
 
     def test_no_state_leaks(runner):
         """Demonstrate state leaks with a specific case of the generic test above.
@@ -226,8 +226,8 @@ runner = <click.testing.CliRunner object at 0x78ed20128d40>
         assert not result.exception
 >       assert result.output.startswith("Usage: messing-with-logger [OPTIONS]")
 E       AssertionError: assert False
-E        +  where False = <built-in method startswith of str object at 0x78ed1b035f20>('Usage: messing-with-logger [OPTIONS]')
-E        +    where <built-in method startswith of str object at 0x78ed1b035f20> = 'usage: messing-with-logger [OPTIONS]\n\nOptions:\n  --debug-logger-name TEXT\n  --help                    Show this message and exit.\n'.startswith
+E        +  where False = <built-in method startswith of str object at 0x743d90b2a810>('Usage: messing-with-logger [OPTIONS]')
+E        +    where <built-in method startswith of str object at 0x743d90b2a810> = 'usage: messing-with-logger [OPTIONS]\n\nOptions:\n  --debug-logger-name TEXT\n  --help                    Show this message and exit.\n'.startswith
 E        +      where 'usage: messing-with-logger [OPTIONS]\n\nOptions:\n  --debug-logger-name TEXT\n  --help                    Show this message and exit.\n' = <Result okay>.output
 
 tests/test_context.py:519: AssertionError
@@ -241,10 +241,10 @@ __________________ test_r2_subcommand_context_uses_full_name ___________________
 E       AssertionError: assert 'Usage: cli build [OPTIONS]' in 'group:build\nusage: cli build [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n'
 E        +  where 'group:build\nusage: cli build [OPTIONS]\n\nOptions:\n  --help  Show this message and exit.\n' = <Result okay>.output
 
-tests/test_feature_group_dispatch.py:62: AssertionError
+tests/test_feature_group_dispatch.py:64: AssertionError
 ___________________________ test_basic_functionality ___________________________
 
-runner = <click.testing.CliRunner object at 0x78ed1ae6ec30>
+runner = <click.testing.CliRunner object at 0x743d90791580>
 
     def test_basic_functionality(runner):
         @click.command()
@@ -300,7 +300,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:29: AssertionError
 ______________________ test_wrapping_long_options_strings ______________________
 
-runner = <click.testing.CliRunner object at 0x78ed1ae6e5a0>
+runner = <click.testing.CliRunner object at 0x743d907900e0>
 
     def test_wrapping_long_options_strings(runner):
         @click.group()
@@ -343,7 +343,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:75: AssertionError
 _______________________ test_wrapping_long_command_name ________________________
 
-runner = <click.testing.CliRunner object at 0x78ed1aed5f40>
+runner = <click.testing.CliRunner object at 0x743d90792c90>
 
     def test_wrapping_long_command_name(runner):
         @click.group()
@@ -386,7 +386,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:110: AssertionError
 _______________________ test_formatting_empty_help_lines _______________________
 
-runner = <click.testing.CliRunner object at 0x78ed1aed75f0>
+runner = <click.testing.CliRunner object at 0x743d9080c050>
 
     def test_formatting_empty_help_lines(runner):
         @click.command()
@@ -417,7 +417,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:133: AssertionError
 _________________________ test_formatting_usage_error __________________________
 
-runner = <click.testing.CliRunner object at 0x78ed1aed5be0>
+runner = <click.testing.CliRunner object at 0x743d9080df10>
 
     def test_formatting_usage_error(runner):
         @click.command()
@@ -441,7 +441,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:153: AssertionError
 _______________ test_formatting_usage_error_metavar_missing_arg ________________
 
-runner = <click.testing.CliRunner object at 0x78ed1aed7350>
+runner = <click.testing.CliRunner object at 0x743d9080eb70>
 
     def test_formatting_usage_error_metavar_missing_arg(runner):
         """
@@ -470,7 +470,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:174: AssertionError
 _________________ test_formatting_usage_error_metavar_bad_arg __________________
 
-runner = <click.testing.CliRunner object at 0x78ed1abad850>
+runner = <click.testing.CliRunner object at 0x743d9080f8f0>
 
     def test_formatting_usage_error_metavar_bad_arg(runner):
         @click.command()
@@ -494,7 +494,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:190: AssertionError
 ______________________ test_formatting_usage_error_nested ______________________
 
-runner = <click.testing.CliRunner object at 0x78ed1abae5d0>
+runner = <click.testing.CliRunner object at 0x743d9080e7b0>
 
     def test_formatting_usage_error_nested(runner):
         @click.group()
@@ -522,7 +522,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:210: AssertionError
 _____________________ test_formatting_usage_error_no_help ______________________
 
-runner = <click.testing.CliRunner object at 0x78ed1abaf4a0>
+runner = <click.testing.CliRunner object at 0x743d90793020>
 
     def test_formatting_usage_error_no_help(runner):
         @click.command(add_help_option=False)
@@ -545,7 +545,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:226: AssertionError
 ______________________ test_formatting_usage_custom_help _______________________
 
-runner = <click.testing.CliRunner object at 0x78ed1abadb80>
+runner = <click.testing.CliRunner object at 0x743d90790dd0>
 
     def test_formatting_usage_custom_help(runner):
         @click.command(context_settings=dict(help_option_names=["--man"]))
@@ -569,7 +569,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:241: AssertionError
 _____________________ test_formatting_custom_type_metavar ______________________
 
-runner = <click.testing.CliRunner object at 0x78ed1aed7590>
+runner = <click.testing.CliRunner object at 0x743d90791670>
 
     def test_formatting_custom_type_metavar(runner):
         class MyType(click.ParamType):
@@ -598,7 +598,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:262: AssertionError
 __________________________ test_truncating_docstring ___________________________
 
-runner = <click.testing.CliRunner object at 0x78ed1aed4ad0>
+runner = <click.testing.CliRunner object at 0x743d907f4710>
 
     def test_truncating_docstring(runner):
         @click.command()
@@ -635,7 +635,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:286: AssertionError
 ______________________ test_truncating_docstring_no_help _______________________
 
-runner = <click.testing.CliRunner object at 0x78ed1aed55e0>
+runner = <click.testing.CliRunner object at 0x743d959ca9f0>
 
     def test_truncating_docstring_no_help(runner):
         @click.command()
@@ -663,7 +663,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:311: AssertionError
 ___________________________ test_global_show_default ___________________________
 
-runner = <click.testing.CliRunner object at 0x78ed1aed5220>
+runner = <click.testing.CliRunner object at 0x743d9080fb60>
 
     def test_global_show_default(runner):
         @click.command(context_settings=dict(show_default=True))
@@ -688,7 +688,7 @@ E         Use -v to get more diff
 tests/test_formatting.py:346: AssertionError
 __________________ test_formatting_with_options_metavar_empty __________________
 
-runner = <click.testing.CliRunner object at 0x78ed201a6720>
+runner = <click.testing.CliRunner object at 0x743d9080f710>
 
     def test_formatting_with_options_metavar_empty(runner):
         cli = click.Command("cli", options_metavar="", params=[click.Argument(["var"])])
@@ -700,9 +700,9 @@ E        +  where 'usage: cli VAR\n\nOptions:\n  --help  Show this message and e
 tests/test_formatting.py:358: AssertionError
 _ test_dual_options_custom_type_sentinel_flag_value[args5-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got unexpected extra argument (.+)\\n-sentinel0] _
 
-runner = <click.testing.CliRunner object at 0x78ed1aa6f680>
-sentinel = <object object at 0x78ed218cf670>
-args = ['--no-config', '/tmp/tmp6cq9okbt']
+runner = <click.testing.CliRunner object at 0x743d9579dbb0>
+sentinel = <object object at 0x743d95930070>
+args = ['--no-config', '/tmp/tmpthnq9v5r']
 expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got unexpected extra argument (.+)\\n")
 
     @pytest.mark.parametrize("sentinel", (OBJECT_SENTINEL, EnumSentinel.FALSY_SENTINEL))
@@ -807,16 +807,16 @@ expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\
             if isinstance(expected, re.Pattern):
 >               assert re.match(expected, result.output)
 E               assert None
-E                +  where None = <function match at 0x78ed2172b920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got unexpected extra argument (.+)\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Got unexpected extra argument (/tmp/tmp6cq9okbt)\n")
-E                +    where <function match at 0x78ed2172b920> = re.match
-E                +    and   "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Got unexpected extra argument (/tmp/tmp6cq9okbt)\n" = <Result SystemExit(2)>.output
+E                +  where None = <function match at 0x743d96f73920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got unexpected extra argument (.+)\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Got unexpected extra argument (/tmp/tmpthnq9v5r)\n")
+E                +    where <function match at 0x743d96f73920> = re.match
+E                +    and   "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Got unexpected extra argument (/tmp/tmpthnq9v5r)\n" = <Result SystemExit(2)>.output
 
 tests/test_options.py:2053: AssertionError
 _ test_dual_options_custom_type_sentinel_flag_value[args5-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got unexpected extra argument (.+)\\n-EnumSentinel.FALSY_SENTINEL] _
 
-runner = <click.testing.CliRunner object at 0x78ed1aaab7a0>
-sentinel = <EnumSentinel.FALSY_SENTINEL: <object object at 0x78ed200ec030>>
-args = ['--no-config', '/tmp/tmpspqm_y94']
+runner = <click.testing.CliRunner object at 0x743d905916d0>
+sentinel = <EnumSentinel.FALSY_SENTINEL: <object object at 0x743d95930080>>
+args = ['--no-config', '/tmp/tmptrie4_9d']
 expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got unexpected extra argument (.+)\\n")
 
     @pytest.mark.parametrize("sentinel", (OBJECT_SENTINEL, EnumSentinel.FALSY_SENTINEL))
@@ -921,15 +921,15 @@ expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\
             if isinstance(expected, re.Pattern):
 >               assert re.match(expected, result.output)
 E               assert None
-E                +  where None = <function match at 0x78ed2172b920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got unexpected extra argument (.+)\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Got unexpected extra argument (/tmp/tmpspqm_y94)\n")
-E                +    where <function match at 0x78ed2172b920> = re.match
-E                +    and   "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Got unexpected extra argument (/tmp/tmpspqm_y94)\n" = <Result SystemExit(2)>.output
+E                +  where None = <function match at 0x743d96f73920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Got unexpected extra argument (.+)\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Got unexpected extra argument (/tmp/tmptrie4_9d)\n")
+E                +    where <function match at 0x743d96f73920> = re.match
+E                +    and   "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Got unexpected extra argument (/tmp/tmptrie4_9d)\n" = <Result SystemExit(2)>.output
 
 tests/test_options.py:2053: AssertionError
 _ test_dual_options_custom_type_sentinel_flag_value[args6-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\\n-sentinel0] _
 
-runner = <click.testing.CliRunner object at 0x78ed1aaab830>
-sentinel = <object object at 0x78ed218cf670>
+runner = <click.testing.CliRunner object at 0x743d905cbce0>
+sentinel = <object object at 0x743d95930070>
 args = ['--config', 'random-file.conf']
 expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\\n")
 
@@ -1035,15 +1035,15 @@ expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\
             if isinstance(expected, re.Pattern):
 >               assert re.match(expected, result.output)
 E               assert None
-E                +  where None = <function match at 0x78ed2172b920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\n")
-E                +    where <function match at 0x78ed2172b920> = re.match
+E                +  where None = <function match at 0x743d96f73920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\n")
+E                +    where <function match at 0x743d96f73920> = re.match
 E                +    and   "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\n" = <Result SystemExit(2)>.output
 
 tests/test_options.py:2053: AssertionError
 _ test_dual_options_custom_type_sentinel_flag_value[args6-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\\n-EnumSentinel.FALSY_SENTINEL] _
 
-runner = <click.testing.CliRunner object at 0x78ed1acc7200>
-sentinel = <EnumSentinel.FALSY_SENTINEL: <object object at 0x78ed200ec030>>
+runner = <click.testing.CliRunner object at 0x743d905c81d0>
+sentinel = <EnumSentinel.FALSY_SENTINEL: <object object at 0x743d95930080>>
 args = ['--config', 'random-file.conf']
 expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\\n")
 
@@ -1149,15 +1149,15 @@ expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\
             if isinstance(expected, re.Pattern):
 >               assert re.match(expected, result.output)
 E               assert None
-E                +  where None = <function match at 0x78ed2172b920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\n")
-E                +    where <function match at 0x78ed2172b920> = re.match
+E                +  where None = <function match at 0x743d96f73920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\n")
+E                +    where <function match at 0x743d96f73920> = re.match
 E                +    and   "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File 'random-file.conf' does not exist.\n" = <Result SystemExit(2)>.output
 
 tests/test_options.py:2053: AssertionError
 _ test_dual_options_custom_type_sentinel_flag_value[args7-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-sentinel0] _
 
-runner = <click.testing.CliRunner object at 0x78ed1acc49b0>
-sentinel = <object object at 0x78ed218cf670>, args = ['--config', '--no-config']
+runner = <click.testing.CliRunner object at 0x743d905caa20>
+sentinel = <object object at 0x743d95930070>, args = ['--config', '--no-config']
 expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n")
 
     @pytest.mark.parametrize("sentinel", (OBJECT_SENTINEL, EnumSentinel.FALSY_SENTINEL))
@@ -1262,15 +1262,15 @@ expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\
             if isinstance(expected, re.Pattern):
 >               assert re.match(expected, result.output)
 E               assert None
-E                +  where None = <function match at 0x78ed2172b920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n")
-E                +    where <function match at 0x78ed2172b920> = re.match
+E                +  where None = <function match at 0x743d96f73920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n")
+E                +    where <function match at 0x743d96f73920> = re.match
 E                +    and   "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n" = <Result SystemExit(2)>.output
 
 tests/test_options.py:2053: AssertionError
 _ test_dual_options_custom_type_sentinel_flag_value[args7-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-EnumSentinel.FALSY_SENTINEL] _
 
-runner = <click.testing.CliRunner object at 0x78ed1acc5d30>
-sentinel = <EnumSentinel.FALSY_SENTINEL: <object object at 0x78ed200ec030>>
+runner = <click.testing.CliRunner object at 0x743d905cbd70>
+sentinel = <EnumSentinel.FALSY_SENTINEL: <object object at 0x743d95930080>>
 args = ['--config', '--no-config']
 expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n")
 
@@ -1376,16 +1376,16 @@ expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\
             if isinstance(expected, re.Pattern):
 >               assert re.match(expected, result.output)
 E               assert None
-E                +  where None = <function match at 0x78ed2172b920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n")
-E                +    where <function match at 0x78ed2172b920> = re.match
+E                +  where None = <function match at 0x743d96f73920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n")
+E                +    where <function match at 0x743d96f73920> = re.match
 E                +    and   "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n" = <Result SystemExit(2)>.output
 
 tests/test_options.py:2053: AssertionError
 _ test_dual_options_custom_type_sentinel_flag_value[args8-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-sentinel0] _
 
-runner = <click.testing.CliRunner object at 0x78ed1acc71a0>
-sentinel = <object object at 0x78ed218cf670>
-args = ['--config', '--no-config', '/tmp/tmpw0e89bvn']
+runner = <click.testing.CliRunner object at 0x743d905c8710>
+sentinel = <object object at 0x743d95930070>
+args = ['--config', '--no-config', '/tmp/tmpcfmr079l']
 expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n")
 
     @pytest.mark.parametrize("sentinel", (OBJECT_SENTINEL, EnumSentinel.FALSY_SENTINEL))
@@ -1490,16 +1490,16 @@ expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\
             if isinstance(expected, re.Pattern):
 >               assert re.match(expected, result.output)
 E               assert None
-E                +  where None = <function match at 0x78ed2172b920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n")
-E                +    where <function match at 0x78ed2172b920> = re.match
+E                +  where None = <function match at 0x743d96f73920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n")
+E                +    where <function match at 0x743d96f73920> = re.match
 E                +    and   "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n" = <Result SystemExit(2)>.output
 
 tests/test_options.py:2053: AssertionError
 _ test_dual_options_custom_type_sentinel_flag_value[args8-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-EnumSentinel.FALSY_SENTINEL] _
 
-runner = <click.testing.CliRunner object at 0x78ed1acc5070>
-sentinel = <EnumSentinel.FALSY_SENTINEL: <object object at 0x78ed200ec030>>
-args = ['--config', '--no-config', '/tmp/tmp5g9s37z1']
+runner = <click.testing.CliRunner object at 0x743d905929f0>
+sentinel = <EnumSentinel.FALSY_SENTINEL: <object object at 0x743d95930080>>
+args = ['--config', '--no-config', '/tmp/tmpghvfl8bf']
 expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n")
 
     @pytest.mark.parametrize("sentinel", (OBJECT_SENTINEL, EnumSentinel.FALSY_SENTINEL))
@@ -1604,8 +1604,8 @@ expected = re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\
             if isinstance(expected, re.Pattern):
 >               assert re.match(expected, result.output)
 E               assert None
-E                +  where None = <function match at 0x78ed2172b920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n")
-E                +    where <function match at 0x78ed2172b920> = re.match
+E                +  where None = <function match at 0x743d96f73920>(re.compile("Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n"), "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n")
+E                +    where <function match at 0x743d96f73920> = re.match
 E                +    and   "usage: main [OPTIONS]\nTry 'main --help' for help.\n\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\n" = <Result SystemExit(2)>.output
 
 tests/test_options.py:2053: AssertionError
@@ -1639,4 +1639,4 @@ FAILED tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[
 FAILED tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args7-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-EnumSentinel.FALSY_SENTINEL]
 FAILED tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args8-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-sentinel0]
 FAILED tests/test_options.py::test_dual_options_custom_type_sentinel_flag_value[args8-Usage: main \\[OPTIONS\\]\\nTry 'main --help' for help.\\n\\nError: Invalid value for '-c' / '--config': File '--no-config' does not exist.\\n-EnumSentinel.FALSY_SENTINEL]
-29 failed, 1425 passed, 23 skipped, 30000 deselected, 1 xfailed in 9.77s
+29 failed, 1428 passed, 23 skipped, 30000 deselected, 1 xfailed in 8.34s

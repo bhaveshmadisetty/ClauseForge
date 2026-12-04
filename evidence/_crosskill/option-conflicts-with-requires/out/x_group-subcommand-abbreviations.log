@@ -16,7 +16,7 @@ ___________________ test_r1_single_string_becomes_one_tuple ____________________
 tests/test_feature_option_interaction.py:23: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e0961d0080>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c596dc70>
 param_decls = ['--a'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -53,7 +53,7 @@ attrs = {'conflicts_with': 'table', 'requires': 'user_name'}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ____________ test_r1_sequence_becomes_tuple_in_order_via_decorator _____________
 
     def test_r1_sequence_becomes_tuple_in_order_via_decorator():
@@ -66,7 +66,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e09602f3e0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c596e420>
 param_decls = ('--a',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -103,7 +103,7 @@ attrs = {'conflicts_with': ['zeta', 'alpha'], 'requires': ['mid', 'beta']}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ______________________ test_r1_single_string_is_enforced _______________________
 
     def test_r1_single_string_is_enforced():
@@ -116,7 +116,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e09602c680>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c5971190>
 param_decls = ('--json', 'as_json'), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -153,7 +153,7 @@ attrs = {'conflicts_with': 'table'}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ____________________ test_r2_conflict_message_and_exit_code ____________________
 
     def test_r2_conflict_message_and_exit_code():
@@ -167,7 +167,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e09602cfb0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c596e0f0>
 param_decls = ('-o', '--output'), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -204,7 +204,7 @@ attrs = {'conflicts_with': ['as_json', 'table']}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 __________________ test_r2_first_listed_conflict_is_reported ___________________
 
     def test_r2_first_listed_conflict_is_reported():
@@ -220,7 +220,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e0961b52e0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c596e510>
 param_decls = ('-o', '--output'), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -257,7 +257,7 @@ attrs = {'conflicts_with': ['as_json', 'table']}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ___________________ test_r2_no_conflict_when_only_one_given ____________________
 
     def test_r2_no_conflict_when_only_one_given():
@@ -271,7 +271,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e096033ef0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c5974f50>
 param_decls = ('-o', '--output'), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -308,7 +308,7 @@ attrs = {'conflicts_with': ['as_json', 'table']}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ___________________ test_r2_make_context_raises_usage_error ____________________
 
     def test_r2_make_context_raises_usage_error():
@@ -322,7 +322,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e0960321e0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c5975370>
 param_decls = ('-o', '--output'), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -359,7 +359,7 @@ attrs = {'conflicts_with': ['as_json', 'table']}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ________________ test_r3_requires_message_reports_first_missing ________________
 
     def test_r3_requires_message_reports_first_missing():
@@ -373,7 +373,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e09622f5f0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c596fe00>
 param_decls = ('--password',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -410,7 +410,7 @@ attrs = {'requires': ['user', 'host']}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ____________ test_r3_partial_requirement_reports_remaining_missing _____________
 
     def test_r3_partial_requirement_reports_remaining_missing():
@@ -424,7 +424,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e096033590>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c59758b0>
 param_decls = ('--password',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -461,7 +461,7 @@ attrs = {'requires': ['user', 'host']}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ____________________ test_r3_all_required_present_succeeds _____________________
 
     def test_r3_all_required_present_succeeds():
@@ -477,7 +477,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e096031d60>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c59772c0>
 param_decls = ('--password',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -514,7 +514,7 @@ attrs = {'requires': ['user', 'host']}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ____________________ test_r3_not_checked_when_option_absent ____________________
 
     def test_r3_not_checked_when_option_absent():
@@ -528,7 +528,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e0960356a0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c5975970>
 param_decls = ('--password',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -565,7 +565,7 @@ attrs = {'requires': ['user', 'host']}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ________________ test_r4_default_map_does_not_trigger_conflict _________________
 
     def test_r4_default_map_does_not_trigger_conflict():
@@ -579,7 +579,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e096033440>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c5975b20>
 param_decls = ('-o', '--output'), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -616,7 +616,7 @@ attrs = {'conflicts_with': ['as_json', 'table']}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ___________________ test_r4_defaults_do_not_satisfy_requires ___________________
 
     def test_r4_defaults_do_not_satisfy_requires():
@@ -629,7 +629,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e09622d520>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c596e090>
 param_decls = ('--password',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -666,7 +666,7 @@ attrs = {'requires': ['user']}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ____________________ test_r4_environment_counts_as_provided ____________________
 
     def test_r4_environment_counts_as_provided():
@@ -679,7 +679,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e0960352b0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c5978740>
 param_decls = ('--password',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -716,7 +716,7 @@ attrs = {'conflicts_with': ['token'], 'requires': ['user']}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ______________________ test_r4_prompt_counts_as_provided _______________________
 
     def test_r4_prompt_counts_as_provided():
@@ -729,7 +729,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e096035580>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c597aa80>
 param_decls = ('--name',), show_default = None, prompt = True
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -766,7 +766,7 @@ attrs = {'conflicts_with': ['quiet']}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 __________________ test_r4_secondary_flag_counts_as_provided ___________________
 
     def test_r4_secondary_flag_counts_as_provided():
@@ -779,7 +779,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e0961b69c0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c596f4d0>
 param_decls = ('--color/--no-color',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -816,7 +816,7 @@ attrs = {'conflicts_with': ['plain']}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 __________________ test_r5_other_usage_errors_take_precedence __________________
 
     def test_r5_other_usage_errors_take_precedence():
@@ -829,7 +829,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e09602fc20>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c5972ab0>
 param_decls = ('--password',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -866,7 +866,7 @@ attrs = {'requires': ['user']}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 _________________ test_r5_options_checked_in_declaration_order _________________
 
     def test_r5_options_checked_in_declaration_order():
@@ -881,7 +881,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e09602df40>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c5973920>
 param_decls = ('--second',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -918,7 +918,7 @@ attrs = {'requires': ['needed']}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 __________________ test_r5_conflicts_checked_before_requires ___________________
 
     def test_r5_conflicts_checked_before_requires():
@@ -931,7 +931,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e09622fce0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c5970d40>
 param_decls = ('--a',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -968,7 +968,7 @@ attrs = {'conflicts_with': ['c'], 'requires': ['b']}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ____________________ test_r6_unknown_name_in_conflicts_with ____________________
 
     def test_r6_unknown_name_in_conflicts_with():
@@ -981,7 +981,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e096031430>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c596ce90>
 param_decls = ('--a',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -1018,7 +1018,7 @@ attrs = {'conflicts_with': ['nope']}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ___________ test_r6_unknown_name_in_requires_even_when_not_provided ____________
 
     def test_r6_unknown_name_in_requires_even_when_not_provided():
@@ -1031,7 +1031,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e09602c3e0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c5970c80>
 param_decls = ('-v', '--verbose'), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -1068,7 +1068,7 @@ attrs = {'requires': ['log_file']}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 ____________________ test_r6_argument_name_is_not_an_option ____________________
 
     def test_r6_argument_name_is_not_an_option():
@@ -1081,7 +1081,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e09602f860>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c5972870>
 param_decls = ('--a',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -1118,7 +1118,7 @@ attrs = {'requires': ['src']}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 _________________ test_r7_resilient_parsing_ignores_conflicts __________________
 
     def test_r7_resilient_parsing_ignores_conflicts():
@@ -1132,7 +1132,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e096033c20>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c5974c50>
 param_decls = ('-o', '--output'), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -1169,7 +1169,7 @@ attrs = {'conflicts_with': ['as_json', 'table']}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 __________________ test_r7_resilient_parsing_ignores_requires __________________
 
     def test_r7_resilient_parsing_ignores_requires():
@@ -1183,7 +1183,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x76e0960317f0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7597c5974ce0>
 param_decls = ('--password',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -1220,7 +1220,7 @@ attrs = {'requires': ['user', 'host']}
         )
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
 
-src/click/core.py:2824: TypeError
+src/click/core.py:2829: TypeError
 =========================== short test summary info ============================
 FAILED tests/test_feature_option_interaction.py::test_r1_defaults_are_empty_tuples
 FAILED tests/test_feature_option_interaction.py::test_r1_single_string_becomes_one_tuple
@@ -1247,4 +1247,4 @@ FAILED tests/test_feature_option_interaction.py::test_r6_unknown_name_in_require
 FAILED tests/test_feature_option_interaction.py::test_r6_argument_name_is_not_an_option
 FAILED tests/test_feature_option_interaction.py::test_r7_resilient_parsing_ignores_conflicts
 FAILED tests/test_feature_option_interaction.py::test_r7_resilient_parsing_ignores_requires
-25 failed in 1.51s
+25 failed in 1.68s

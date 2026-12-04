@@ -16,12 +16,15 @@ value of that option (through `click.shell_completion.ShellComplete.get_completi
 incomplete)` or the shell completion entry point), every candidate whose value equals a
 value already given for that option on the command line (in `args`) is omitted. The
 remaining candidates keep their original order, and the usual filtering by the
-`incomplete` prefix still applies. Example: with choices `a`, `ab`, `b` and
+`incomplete` prefix still applies. This holds regardless of `expose_value`: a parameter
+declared with `expose_value=False` excludes its already-given values exactly like one
+with `expose_value=True`. Example: with choices `a`, `ab`, `b` and
 args `["--tag", "a", "--tag"]`, completing `""` yields `ab`, `b` and completing `"a"`
 yields `ab`.
 
 R3. The same applies to an argument with `nargs=-1` and `complete_unique=True`: values
-already given for that argument on the command line are not offered again (e.g. choices
+already given for that argument on the command line are not offered again, also when the
+argument has `expose_value=False` (e.g. choices
 `x`, `y`, `z`, args `["x"]`, incomplete `""` → `y`, `z`).
 
 R4. The exclusion also applies when the parameter has a custom `shell_complete`
@@ -35,7 +38,8 @@ When the parameter is given on the command line, only the command-line values ar
 excluded (a default value that was not typed is still offered).
 
 R6. A candidate is excluded when its value is equal to `str(v)` for some value `v` of the
-parameter's value after type conversion. For example, for an `int` option given
+parameter's processed value (after type conversion and the parameter's `callback`, if any;
+this is the value Click would pass to the command callback). For example, for an `int` option given
 `--n 01`, the candidate `"1"` is excluded but `"01"` is not; for a
 `click.Choice(["red", "green", "blue"], case_sensitive=False)` option given `--color RED`,
 the candidate `"red"` is excluded.

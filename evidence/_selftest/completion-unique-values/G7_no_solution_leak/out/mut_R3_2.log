@@ -1,4 +1,4 @@
-........FFF.F...........                                                 [100%]
+..........FFFF.F...........                                              [100%]
 =================================== FAILURES ===================================
 ____________________ test_r3_argument_excludes_given_value _____________________
 
@@ -11,7 +11,7 @@ E         At index 0 diff: 'x' != 'y'
 E         Left contains one more item: 'z'
 E         Use -v to get more diff
 
-tests/test_feature_shell_completion.py:106: AssertionError
+tests/test_feature_shell_completion.py:126: AssertionError
 ___________________ test_r3_argument_excludes_several_values ___________________
 
     def test_r3_argument_excludes_several_values():
@@ -23,7 +23,19 @@ E         At index 0 diff: 'x' != 'y'
 E         Left contains 2 more items, first extra item: 'y'
 E         Use -v to get more diff
 
-tests/test_feature_shell_completion.py:111: AssertionError
+tests/test_feature_shell_completion.py:131: AssertionError
+___________ test_r3_argument_expose_value_false_excludes_given_value ___________
+
+    def test_r3_argument_expose_value_false_excludes_given_value():
+        cli = _files_cli(complete_unique=True, expose_value=False)
+>       assert _words(cli, ["z", "x"], "") == ["y"]
+E       AssertionError: assert ['x', 'y', 'z'] == ['y']
+E         
+E         At index 0 diff: 'x' != 'y'
+E         Left contains 2 more items, first extra item: 'y'
+E         Use -v to get more diff
+
+tests/test_feature_shell_completion.py:136: AssertionError
 _________________________ test_r3_argument_with_prefix _________________________
 
     def test_r3_argument_with_prefix():
@@ -34,7 +46,7 @@ E
 E         Left contains one more item: 'y'
 E         Use -v to get more diff
 
-tests/test_feature_shell_completion.py:116: AssertionError
+tests/test_feature_shell_completion.py:141: AssertionError
 ___________________ test_r4_custom_items_keep_help_and_order ___________________
 
     def test_r4_custom_items_keep_help_and_order():
@@ -61,10 +73,11 @@ E         At index 1 diff: 'alpha' != 'mu'
 E         Left contains one more item: 'mu'
 E         Use -v to get more diff
 
-tests/test_feature_shell_completion.py:157: AssertionError
+tests/test_feature_shell_completion.py:182: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_feature_shell_completion.py::test_r3_argument_excludes_given_value
 FAILED tests/test_feature_shell_completion.py::test_r3_argument_excludes_several_values
+FAILED tests/test_feature_shell_completion.py::test_r3_argument_expose_value_false_excludes_given_value
 FAILED tests/test_feature_shell_completion.py::test_r3_argument_with_prefix
 FAILED tests/test_feature_shell_completion.py::test_r4_custom_items_keep_help_and_order
-4 failed, 20 passed in 0.20s
+5 failed, 22 passed in 0.12s

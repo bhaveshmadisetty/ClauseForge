@@ -14,17 +14,20 @@ Record your screen with OBS or the Xbox Game Bar (Win+Alt+R) and upload it to Yo
 * Pre-run step 1's two `grade` commands once, so the Docker images are cached and the video doesn't stall.
 * Have three things open: the terminal, the GitHub repo in a browser tab, and the deck.
 
-1. **(40 s) Predict the result: the moment to remember.** Show R3 in
+1. **(45 s) Which patch would a maintainer investigate?** Show R3 in
    `tasks/byte-size-param-type/instruction.md`: "the size must be exactly a whole number of bytes … however many
-   digits". Ask: *"Is `1.00000000000000000000000000001B` a whole number of bytes?"* (No.)
-   Then say: "Our first reference said yes, and it passed all our gates and Harbor's oracle check."
+   digits". Then grade two failing patches on the same task:
    ```bash
    python -m tf grade tasks/byte-size-param-type evidence/_cells/param-type-rules/amend1_previous_reference.patch --label previous-reference
-   python -m tf grade tasks/byte-size-param-type evidence/byte-size-param-type/blind_solution.patch --label blind
+   python -m tf grade tasks/byte-size-param-type evidence/byte-size-param-type/blind_solution_haiku.patch --label haiku
    ```
-   The old reference now scores 0.92 and fails the two precision tests. The blind solver's exact-integer patch
-   scores 1.0. Say: "All our checks passed and a reviewer still found this. The factory fixed it, and gate G9 now
-   requires the old reference to fail."
+   - The old reference scores **0.92**. It passes 22/24 feature tests, but it treats
+     `1.00000000000000000000000000001B` as exactly 1 byte.
+   - Haiku's patch scores **0.0**. It passes 24/24 feature tests but breaks click's existing `test_light_imports`.
+
+   Ask: "Which would you investigate first?" Answer: both, for different reasons. One gets an edge case of the
+   feature wrong; the other breaks an existing guarantee. Then say: "The first was our own reference, and it passed
+   every gate. A reviewer found it, the factory fixed it, and gate G9 now requires the old reference to fail."
 2. **(20 s) Problem.** Show the README's top diagram. Say: "AI coding benchmarks need fresh, valid feature
    tasks. ClauseForge generates them for pallets/click and ships one only after executed checks pass:
    all 9 references passed, and the tests rejected 62 near-misses the generator wrote. Those checks are strong,
@@ -58,7 +61,7 @@ Record your screen with OBS or the Xbox Game Bar (Win+Alt+R) and upload it to Yo
    - the amendment section and G9
    - the blind solve table with both solvers
    - the gate self-test, 18/18
-8. **(20 s) Limitations and close.** Say: "Across 18 blind attempts, every one passed all feature tests, and
-   17 earned full reward. The one zero broke an existing click guarantee. So use this batch as a test of 'add a
-   feature without breaking anything', not as a ranking of strong agents. A calibrated difficulty axis is next."
-   End on the repo URL.
+8. **(20 s) Limitations and close.** Say: "On the current instructions, Opus solved 9 of 9 and Haiku 7 of 9: one
+   regression and one crash. Outside review also found problems in 3 of our 9 tasks after every gate had passed. We
+   fixed them through the factory and kept the old references as permanent counterexamples. Use this batch as a
+   test of 'add a feature without breaking anything', not as an agent ranking." End on the repo URL.

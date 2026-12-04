@@ -47,4 +47,4 @@ src/click/types.py:144: BadParameter
 =========================== short test summary info ============================
 FAILED tests/test_feature_param_type_rules.py::test_r1_surrounding_whitespace_ignored
 FAILED tests/test_feature_param_type_rules.py::test_r1_whitespace_between_number_and_unit
-2 failed, 22 passed in 0.17s
+2 failed, 22 passed in 0.26s

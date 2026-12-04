@@ -1,5 +1,21 @@
-..........F....F..                                                       [100%]
+............FF....F..                                                    [100%]
 =================================== FAILURES ===================================
+________ test_r3_normalized_exact_match_does_not_hide_ambiguous_prefix _________
+
+    def test_r3_normalized_exact_match_does_not_hide_ambiguous_prefix():
+        cli = _make_cli(
+            ["Start", "Starter", "build"],
+            context_settings={"token_normalize_func": str.lower},
+        )
+        result = CliRunner().invoke(cli, ["STA"])
+        assert result.exit_code == 2
+>       assert "Ambiguous command 'STA'. Possible matches: Start, Starter." in (
+            result.output
+        )
+E       assert "Ambiguous command 'STA'. Possible matches: Start, Starter." in "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: No such command 'STA'.\n"
+E        +  where "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: No such command 'STA'.\n" = <Result SystemExit(2)>.output
+
+tests/test_feature_group_dispatch.py:138: AssertionError
 _____________________ test_r4_two_candidates_is_ambiguous ______________________
 
     def test_r4_two_candidates_is_ambiguous():
@@ -12,7 +28,7 @@ _____________________ test_r4_two_candidates_is_ambiguous ______________________
 E       assert "Error: Ambiguous command 'st'. Possible matches: start, status." in "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: No such command 'st'.\n"
 E        +  where "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: No such command 'st'.\n" = <Result SystemExit(2)>.output
 
-tests/test_feature_group_dispatch.py:125: AssertionError
+tests/test_feature_group_dispatch.py:150: AssertionError
 ___________ test_r6_ambiguity_with_normalization_reports_typed_name ____________
 
     def test_r6_ambiguity_with_normalization_reports_typed_name():
@@ -26,8 +42,9 @@ ___________ test_r6_ambiguity_with_normalization_reports_typed_name ____________
 E       assert "Ambiguous command 'ST'. Possible matches: Start, Status." in "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: No such command 'ST'.\n"
 E        +  where "Usage: cli [OPTIONS] COMMAND [ARGS]...\nTry 'cli --help' for help.\n\nError: No such command 'ST'.\n" = <Result SystemExit(2)>.output
 
-tests/test_feature_group_dispatch.py:176: AssertionError
+tests/test_feature_group_dispatch.py:201: AssertionError
 =========================== short test summary info ============================
+FAILED tests/test_feature_group_dispatch.py::test_r3_normalized_exact_match_does_not_hide_ambiguous_prefix
 FAILED tests/test_feature_group_dispatch.py::test_r4_two_candidates_is_ambiguous
 FAILED tests/test_feature_group_dispatch.py::test_r6_ambiguity_with_normalization_reports_typed_name
-2 failed, 16 passed in 0.13s
+3 failed, 18 passed in 0.19s

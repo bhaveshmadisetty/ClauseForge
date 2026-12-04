@@ -1,16 +1,16 @@
 {
   "task": "completion-unique-values",
   "reward": 1.0,
-  "patch_lines": 82,
-  "f2p_passed": 24,
-  "f2p_total": 24,
+  "patch_lines": 93,
+  "f2p_passed": 27,
+  "f2p_total": 27,
   "p2p_failed_count": 0,
   "f2p_failed": [],
   "solver": "haiku",
   "models": [
     "claude-haiku-5-5"
   ],
-  "turns": 20,
+  "turns": 21,
   "llm_is_error": false,
-  "est_cost_usd": 0.026160080000000002
+  "est_cost_usd": 0.02647749
 }

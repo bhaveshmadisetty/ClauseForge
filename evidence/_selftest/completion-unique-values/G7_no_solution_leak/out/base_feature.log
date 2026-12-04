@@ -1,4 +1,4 @@
-FFFFFFFFFFFFFFFFFFFFFFFF                                                 [100%]
+FFFFFFFFFFFFFFFFFFFFFFFFFFF                                              [100%]
 =================================== FAILURES ===================================
 ___________________________ test_r1_default_is_false ___________________________
 
@@ -22,7 +22,7 @@ src/click/decorators.py:346: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x72a3887a9460>
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x73c9a92e5520>
 param_decls = ('files',), required = False
 attrs = {'complete_unique': True, 'nargs': -1}
 
@@ -60,7 +60,7 @@ tests/test_feature_shell_completion.py:25: in _tag_cli
     click.Option(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x72a3887a9670>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x73c9a92e50d0>
 param_decls = ['--tag'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
@@ -109,7 +109,7 @@ tests/test_feature_shell_completion.py:39: in _files_cli
     click.Argument(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x72a3887a58b0>
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x73c9a92e5e20>
 param_decls = ['files'], required = False
 attrs = {'complete_unique': False, 'nargs': -1, 'type': Choice(['x', 'y', 'z'])}
 
@@ -147,7 +147,7 @@ tests/test_feature_shell_completion.py:25: in _tag_cli
     click.Option(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x72a3887aa870>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x73c9a92e6240>
 param_decls = ['--tag'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
@@ -196,7 +196,7 @@ tests/test_feature_shell_completion.py:25: in _tag_cli
     click.Option(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x72a3887f3020>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x73c9a9330410>
 param_decls = ['--tag'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
@@ -245,7 +245,7 @@ tests/test_feature_shell_completion.py:25: in _tag_cli
     click.Option(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x72a3887f9550>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x73c9a9330260>
 param_decls = ['--tag'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
@@ -283,10 +283,10 @@ attrs = {'complete_unique': True}
 E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
 
 src/click/core.py:2763: TypeError
-___________________ test_r2_option_nothing_given_offers_all ____________________
+____________ test_r2_option_expose_value_false_excludes_given_value ____________
 
-    def test_r2_option_nothing_given_offers_all():
->       cli = _tag_cli(complete_unique=True)
+    def test_r2_option_expose_value_false_excludes_given_value():
+>       cli = _tag_cli(complete_unique=True, expose_value=False)
 
 tests/test_feature_shell_completion.py:97: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
@@ -294,7 +294,112 @@ tests/test_feature_shell_completion.py:25: in _tag_cli
     click.Option(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x72a3887fb3e0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x73c9a9333320>
+param_decls = ['--tag'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = Choice(['a', 'ab', 'b']), help = None
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+attrs = {'complete_unique': True, 'expose_value': False}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:2763: TypeError
+_________________ test_r2_decorated_option_expose_value_false __________________
+
+    def test_r2_decorated_option_expose_value_false():
+        @click.command()
+>       @click.option(
+            "--tag",
+            type=click.Choice(["red", "green"]),
+            multiple=True,
+            complete_unique=True,
+            expose_value=False,
+        )
+
+tests/test_feature_shell_completion.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x73c9a9331370>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = Choice(['red', 'green']), help = None
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+attrs = {'complete_unique': True, 'expose_value': False}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:2763: TypeError
+___________________ test_r2_option_nothing_given_offers_all ____________________
+
+    def test_r2_option_nothing_given_offers_all():
+>       cli = _tag_cli(complete_unique=True)
+
+tests/test_feature_shell_completion.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_shell_completion.py:25: in _tag_cli
+    click.Option(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x73c9a9330e00>
 param_decls = ['--tag'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
@@ -337,13 +442,13 @@ ____________________ test_r3_argument_excludes_given_value _____________________
     def test_r3_argument_excludes_given_value():
 >       cli = _files_cli(complete_unique=True)
 
-tests/test_feature_shell_completion.py:105: 
+tests/test_feature_shell_completion.py:125: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 tests/test_feature_shell_completion.py:39: in _files_cli
     click.Argument(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x72a3887fb5c0>
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x73c9a9330bc0>
 param_decls = ['files'], required = False
 attrs = {'complete_unique': True, 'nargs': -1, 'type': Choice(['x', 'y', 'z'])}
 
@@ -375,15 +480,53 @@ ___________________ test_r3_argument_excludes_several_values ___________________
     def test_r3_argument_excludes_several_values():
 >       cli = _files_cli(complete_unique=True)
 
-tests/test_feature_shell_completion.py:110: 
+tests/test_feature_shell_completion.py:130: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 tests/test_feature_shell_completion.py:39: in _files_cli
     click.Argument(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x72a3887f3b30>
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x73c9a92e5d60>
 param_decls = ['files'], required = False
 attrs = {'complete_unique': True, 'nargs': -1, 'type': Choice(['x', 'y', 'z'])}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:3406: TypeError
+___________ test_r3_argument_expose_value_false_excludes_given_value ___________
+
+    def test_r3_argument_expose_value_false_excludes_given_value():
+>       cli = _files_cli(complete_unique=True, expose_value=False)
+
+tests/test_feature_shell_completion.py:135: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/test_feature_shell_completion.py:39: in _files_cli
+    click.Argument(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x73c9a9337f50>
+param_decls = ['files'], required = False
+attrs = {'complete_unique': True, 'expose_value': False, 'nargs': -1, 'type': Choice(['x', 'y', 'z'])}
 
     def __init__(
         self,
@@ -413,13 +556,13 @@ _________________________ test_r3_argument_with_prefix _________________________
     def test_r3_argument_with_prefix():
 >       cli = _files_cli(complete_unique=True)
 
-tests/test_feature_shell_completion.py:115: 
+tests/test_feature_shell_completion.py:140: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 tests/test_feature_shell_completion.py:39: in _files_cli
     click.Argument(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x72a3887aa540>
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x73c9a9334950>
 param_decls = ['files'], required = False
 attrs = {'complete_unique': True, 'nargs': -1, 'type': Choice(['x', 'y', 'z'])}
 
@@ -464,16 +607,16 @@ ______________________ test_r4_custom_string_completions _______________________
             ],
         )
 
-tests/test_feature_shell_completion.py:129: 
+tests/test_feature_shell_completion.py:154: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x72a3887f87d0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x73c9a92e5ee0>
 param_decls = ['--name'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
 allow_from_autoenv = True, type = None, help = None, hidden = False
 show_choices = True, show_envvar = False, deprecated = False
-attrs = {'complete_unique': True, 'shell_complete': <function test_r4_custom_string_completions.<locals>.complete at 0x72a3886d7a60>}
+attrs = {'complete_unique': True, 'shell_complete': <function test_r4_custom_string_completions.<locals>.complete at 0x73c9a9213ec0>}
 
     def __init__(
         self,
@@ -524,12 +667,12 @@ ___________________ test_r4_custom_items_keep_help_and_order ___________________
             ],
         )
 
-tests/test_feature_shell_completion.py:151: 
+tests/test_feature_shell_completion.py:176: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x72a3887faf60>
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x73c9a93324b0>
 param_decls = ['names'], required = False
-attrs = {'complete_unique': True, 'nargs': -1, 'shell_complete': <function test_r4_custom_items_keep_help_and_order.<locals>.complete at 0x72a3884d11c0>}
+attrs = {'complete_unique': True, 'nargs': -1, 'shell_complete': <function test_r4_custom_items_keep_help_and_order.<locals>.complete at 0x73c9a90a5da0>}
 
     def __init__(
         self,
@@ -559,13 +702,13 @@ _____________________ test_r5_default_values_not_excluded ______________________
     def test_r5_default_values_not_excluded():
 >       cli = _tag_cli(complete_unique=True, default=("a",))
 
-tests/test_feature_shell_completion.py:165: 
+tests/test_feature_shell_completion.py:190: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 tests/test_feature_shell_completion.py:25: in _tag_cli
     click.Option(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x72a3887fab70>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x73c9a9331d90>
 param_decls = ['--tag'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
@@ -608,13 +751,13 @@ _____________ test_r5_default_not_excluded_when_other_value_given ______________
     def test_r5_default_not_excluded_when_other_value_given():
 >       cli = _tag_cli(complete_unique=True, default=("a",))
 
-tests/test_feature_shell_completion.py:170: 
+tests/test_feature_shell_completion.py:195: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 tests/test_feature_shell_completion.py:25: in _tag_cli
     click.Option(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x72a3887fe1e0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x73c9a9337410>
 param_decls = ['--tag'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
@@ -654,19 +797,19 @@ E       TypeError: Parameter.__init__() got an unexpected keyword argument 'comp
 src/click/core.py:2763: TypeError
 ______________________ test_r5_envvar_values_not_excluded ______________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72a3887fac90>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x73c9a9777680>
 
     def test_r5_envvar_values_not_excluded(monkeypatch):
         monkeypatch.setenv("CU_TEST_TAGS", "a b")
 >       cli = _tag_cli(complete_unique=True, envvar="CU_TEST_TAGS")
 
-tests/test_feature_shell_completion.py:176: 
+tests/test_feature_shell_completion.py:201: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 tests/test_feature_shell_completion.py:25: in _tag_cli
     click.Option(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x72a3887fa900>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x73c9a9339d30>
 param_decls = ['--tag'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
@@ -709,19 +852,19 @@ ____________________ test_r6_int_values_compared_as_strings ____________________
     def test_r6_int_values_compared_as_strings():
 >       cli = _int_cli(["1", "2", "3"])
 
-tests/test_feature_shell_completion.py:202: 
+tests/test_feature_shell_completion.py:227: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-tests/test_feature_shell_completion.py:190: in _int_cli
+tests/test_feature_shell_completion.py:215: in _int_cli
     click.Option(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x72a3887f87d0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x73c9a933a000>
 param_decls = ['--n'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
 allow_from_autoenv = True, type = <class 'int'>, help = None, hidden = False
 show_choices = True, show_envvar = False, deprecated = False
-attrs = {'complete_unique': True, 'shell_complete': <function _int_cli.<locals>.complete at 0x72a3884d0d60>}
+attrs = {'complete_unique': True, 'shell_complete': <function _int_cli.<locals>.complete at 0x73c9a90a6200>}
 
     def __init__(
         self,
@@ -758,19 +901,19 @@ __________________ test_r6_converted_value_used_not_raw_text ___________________
     def test_r6_converted_value_used_not_raw_text():
 >       cli = _int_cli(["1", "01", "2"])
 
-tests/test_feature_shell_completion.py:207: 
+tests/test_feature_shell_completion.py:232: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
-tests/test_feature_shell_completion.py:190: in _int_cli
+tests/test_feature_shell_completion.py:215: in _int_cli
     click.Option(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x72a3887f3530>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x73c9a9334620>
 param_decls = ['--n'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
 allow_from_autoenv = True, type = <class 'int'>, help = None, hidden = False
 show_choices = True, show_envvar = False, deprecated = False
-attrs = {'complete_unique': True, 'shell_complete': <function _int_cli.<locals>.complete at 0x72a3884d1a80>}
+attrs = {'complete_unique': True, 'shell_complete': <function _int_cli.<locals>.complete at 0x73c9a90a6660>}
 
     def __init__(
         self,
@@ -817,10 +960,10 @@ _______________________ test_r6_case_insensitive_choice ________________________
             ],
         )
 
-tests/test_feature_shell_completion.py:215: 
+tests/test_feature_shell_completion.py:240: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x72a3887fcda0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x73c9a93311f0>
 param_decls = ['--color'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
@@ -864,10 +1007,10 @@ ____________________ test_r7_option_without_multiple_raises ____________________
         with pytest.raises(TypeError, match=re.escape(MESSAGE)):
 >           click.Option(["--x"], complete_unique=True)
 
-tests/test_feature_shell_completion.py:231: 
+tests/test_feature_shell_completion.py:256: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x72a3887fe540>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x73c9a92e6c90>
 param_decls = ['--x'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -914,17 +1057,17 @@ E       AssertionError: Regex pattern did not match.
 E        Regex: "'complete_unique'\\ requires\\ 'multiple=True'\\ or\\ 'nargs=\\-1'\\."
 E        Input: "Parameter.__init__() got an unexpected keyword argument 'complete_unique'"
 
-tests/test_feature_shell_completion.py:230: AssertionError
+tests/test_feature_shell_completion.py:255: AssertionError
 _____________________ test_r7_option_with_nargs_two_raises _____________________
 
     def test_r7_option_with_nargs_two_raises():
         with pytest.raises(TypeError, match=re.escape(MESSAGE)):
 >           click.Option(["--x"], nargs=2, complete_unique=True)
 
-tests/test_feature_shell_completion.py:236: 
+tests/test_feature_shell_completion.py:261: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x72a388800aa0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x73c9a93380e0>
 param_decls = ['--x'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -971,17 +1114,17 @@ E       AssertionError: Regex pattern did not match.
 E        Regex: "'complete_unique'\\ requires\\ 'multiple=True'\\ or\\ 'nargs=\\-1'\\."
 E        Input: "Parameter.__init__() got an unexpected keyword argument 'complete_unique'"
 
-tests/test_feature_shell_completion.py:235: AssertionError
+tests/test_feature_shell_completion.py:260: AssertionError
 ______________________ test_r7_argument_nargs_one_raises _______________________
 
     def test_r7_argument_nargs_one_raises():
         with pytest.raises(TypeError, match=re.escape(MESSAGE)):
 >           click.Argument(["x"], complete_unique=True)
 
-tests/test_feature_shell_completion.py:241: 
+tests/test_feature_shell_completion.py:266: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x72a3887fc9b0>
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x73c9a933a240>
 param_decls = ['x'], required = True, attrs = {'complete_unique': True}
 
     def __init__(
@@ -1016,17 +1159,17 @@ E       AssertionError: Regex pattern did not match.
 E        Regex: "'complete_unique'\\ requires\\ 'multiple=True'\\ or\\ 'nargs=\\-1'\\."
 E        Input: "Parameter.__init__() got an unexpected keyword argument 'complete_unique'"
 
-tests/test_feature_shell_completion.py:240: AssertionError
+tests/test_feature_shell_completion.py:265: AssertionError
 ______________________ test_r7_argument_nargs_two_raises _______________________
 
     def test_r7_argument_nargs_two_raises():
         with pytest.raises(TypeError, match=re.escape(MESSAGE)):
 >           click.Argument(["x"], nargs=2, complete_unique=True)
 
-tests/test_feature_shell_completion.py:246: 
+tests/test_feature_shell_completion.py:271: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x72a3887aad50>
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x73c9a933c650>
 param_decls = ['x'], required = True
 attrs = {'complete_unique': True, 'nargs': 2}
 
@@ -1062,7 +1205,7 @@ E       AssertionError: Regex pattern did not match.
 E        Regex: "'complete_unique'\\ requires\\ 'multiple=True'\\ or\\ 'nargs=\\-1'\\."
 E        Input: "Parameter.__init__() got an unexpected keyword argument 'complete_unique'"
 
-tests/test_feature_shell_completion.py:245: AssertionError
+tests/test_feature_shell_completion.py:270: AssertionError
 ___________________________ test_r7_decorator_raises ___________________________
 
     def test_r7_decorator_raises():
@@ -1071,13 +1214,13 @@ ___________________________ test_r7_decorator_raises ___________________________
             @click.command()
 >           @click.option("--x", complete_unique=True)
 
-tests/test_feature_shell_completion.py:253: 
+tests/test_feature_shell_completion.py:278: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x72a3887f99d0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x73c9a933a9c0>
 param_decls = ('--x',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -1124,7 +1267,7 @@ E       AssertionError: Regex pattern did not match.
 E        Regex: "'complete_unique'\\ requires\\ 'multiple=True'\\ or\\ 'nargs=\\-1'\\."
 E        Input: "Parameter.__init__() got an unexpected keyword argument 'complete_unique'"
 
-tests/test_feature_shell_completion.py:250: AssertionError
+tests/test_feature_shell_completion.py:275: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_feature_shell_completion.py::test_r1_default_is_false - Att...
 FAILED tests/test_feature_shell_completion.py::test_r1_attribute_set_via_decorators
@@ -1133,9 +1276,12 @@ FAILED tests/test_feature_shell_completion.py::test_r1_false_keeps_repeated_argu
 FAILED tests/test_feature_shell_completion.py::test_r2_option_excludes_given_value
 FAILED tests/test_feature_shell_completion.py::test_r2_option_excludes_with_prefix
 FAILED tests/test_feature_shell_completion.py::test_r2_option_excludes_several_values
+FAILED tests/test_feature_shell_completion.py::test_r2_option_expose_value_false_excludes_given_value
+FAILED tests/test_feature_shell_completion.py::test_r2_decorated_option_expose_value_false
 FAILED tests/test_feature_shell_completion.py::test_r2_option_nothing_given_offers_all
 FAILED tests/test_feature_shell_completion.py::test_r3_argument_excludes_given_value
 FAILED tests/test_feature_shell_completion.py::test_r3_argument_excludes_several_values
+FAILED tests/test_feature_shell_completion.py::test_r3_argument_expose_value_false_excludes_given_value
 FAILED tests/test_feature_shell_completion.py::test_r3_argument_with_prefix
 FAILED tests/test_feature_shell_completion.py::test_r4_custom_string_completions
 FAILED tests/test_feature_shell_completion.py::test_r4_custom_items_keep_help_and_order
@@ -1150,4 +1296,4 @@ FAILED tests/test_feature_shell_completion.py::test_r7_option_with_nargs_two_rai
 FAILED tests/test_feature_shell_completion.py::test_r7_argument_nargs_one_raises
 FAILED tests/test_feature_shell_completion.py::test_r7_argument_nargs_two_raises
 FAILED tests/test_feature_shell_completion.py::test_r7_decorator_raises - Ass...
-24 failed in 1.10s
+27 failed in 1.24s

@@ -93,6 +93,26 @@ def test_r2_option_excludes_several_values():
     assert _words(cli, ["--tag", "b", "--tag", "a", "--tag"], "") == ["ab"]
 
 
+def test_r2_option_expose_value_false_excludes_given_value():
+    cli = _tag_cli(complete_unique=True, expose_value=False)
+    assert _words(cli, ["--tag", "a", "--tag"], "") == ["ab", "b"]
+
+
+def test_r2_decorated_option_expose_value_false():
+    @click.command()
+    @click.option(
+        "--tag",
+        type=click.Choice(["red", "green"]),
+        multiple=True,
+        complete_unique=True,
+        expose_value=False,
+    )
+    def cli():
+        pass
+
+    assert _words(cli, ["--tag", "red", "--tag"], "") == ["green"]
+
+
 def test_r2_option_nothing_given_offers_all():
     cli = _tag_cli(complete_unique=True)
     assert _words(cli, ["--tag"], "") == ["a", "ab", "b"]
@@ -108,6 +128,11 @@ def test_r3_argument_excludes_given_value():
 
 def test_r3_argument_excludes_several_values():
     cli = _files_cli(complete_unique=True)
+    assert _words(cli, ["z", "x"], "") == ["y"]
+
+
+def test_r3_argument_expose_value_false_excludes_given_value():
+    cli = _files_cli(complete_unique=True, expose_value=False)
     assert _words(cli, ["z", "x"], "") == ["y"]
 
 

@@ -1,4 +1,4 @@
-F.................                                                       [100%]
+F....................                                                    [100%]
 =================================== FAILURES ===================================
 _________________________ test_r1_default_is_disabled __________________________
 
@@ -8,7 +8,7 @@ _________________________ test_r1_default_is_disabled __________________________
 E       assert True is False
 E        +  where True = <Group cli>.allow_abbreviations
 
-tests/test_feature_group_dispatch.py:28: AssertionError
+tests/test_feature_group_dispatch.py:30: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_feature_group_dispatch.py::test_r1_default_is_disabled - as...
-1 failed, 17 passed in 0.20s
+1 failed, 20 passed in 0.14s

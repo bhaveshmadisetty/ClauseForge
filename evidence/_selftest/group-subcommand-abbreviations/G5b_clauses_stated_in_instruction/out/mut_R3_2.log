@@ -1,52 +1,48 @@
-.......FFF........                                                       [100%]
+..........FF.........                                                    [100%]
 =================================== FAILURES ===================================
-________________ test_r3_exact_match_beats_longer_prefix_match _________________
+___________ test_r3_normalized_registered_name_is_exact_match[START] ___________
 
-    def test_r3_exact_match_beats_longer_prefix_match():
-        cli = _make_cli(["log", "login"])
-        result = CliRunner().invoke(cli, ["log"])
+typed = 'START'
+
+    @pytest.mark.parametrize("typed", ["START", "start"])
+    def test_r3_normalized_registered_name_is_exact_match(typed):
+        cli = _make_cli(
+            ["Start", "Starter", "build"],
+            context_settings={"token_normalize_func": str.lower},
+        )
+        result = CliRunner().invoke(cli, [typed])
 >       assert result.exit_code == 0, result.output
 E       AssertionError: Usage: cli [OPTIONS] COMMAND [ARGS]...
 E         Try 'cli --help' for help.
 E         
-E         Error: Ambiguous command 'log'. Possible matches: log, login.
+E         Error: Ambiguous command 'START'. Possible matches: Start, Starter.
 E         
 E       assert 2 == 0
 E        +  where 2 = <Result SystemExit(2)>.exit_code
 
-tests/test_feature_group_dispatch.py:100: AssertionError
-________________ test_r3_hidden_command_reachable_by_exact_name ________________
+tests/test_feature_group_dispatch.py:127: AssertionError
+___________ test_r3_normalized_registered_name_is_exact_match[start] ___________
 
-    def test_r3_hidden_command_reachable_by_exact_name():
-        cli = _make_cli(["debug", "deploy"], hidden=("debug",))
-        result = CliRunner().invoke(cli, ["debug"])
+typed = 'start'
+
+    @pytest.mark.parametrize("typed", ["START", "start"])
+    def test_r3_normalized_registered_name_is_exact_match(typed):
+        cli = _make_cli(
+            ["Start", "Starter", "build"],
+            context_settings={"token_normalize_func": str.lower},
+        )
+        result = CliRunner().invoke(cli, [typed])
 >       assert result.exit_code == 0, result.output
 E       AssertionError: Usage: cli [OPTIONS] COMMAND [ARGS]...
 E         Try 'cli --help' for help.
 E         
-E         Error: No such command 'debug'.
+E         Error: Ambiguous command 'start'. Possible matches: Start, Starter.
 E         
 E       assert 2 == 0
 E        +  where 2 = <Result SystemExit(2)>.exit_code
 
-tests/test_feature_group_dispatch.py:107: AssertionError
-______________ test_r3_normalized_exact_match_beats_prefix_match _______________
-
-    def test_r3_normalized_exact_match_beats_prefix_match():
-        cli = _make_cli(["log", "login"], context_settings={"token_normalize_func": str.lower})
-        result = CliRunner().invoke(cli, ["LOG"])
->       assert result.exit_code == 0, result.output
-E       AssertionError: Usage: cli [OPTIONS] COMMAND [ARGS]...
-E         Try 'cli --help' for help.
-E         
-E         Error: Ambiguous command 'LOG'. Possible matches: log, login.
-E         
-E       assert 2 == 0
-E        +  where 2 = <Result SystemExit(2)>.exit_code
-
-tests/test_feature_group_dispatch.py:114: AssertionError
+tests/test_feature_group_dispatch.py:127: AssertionError
 =========================== short test summary info ============================
-FAILED tests/test_feature_group_dispatch.py::test_r3_exact_match_beats_longer_prefix_match
-FAILED tests/test_feature_group_dispatch.py::test_r3_hidden_command_reachable_by_exact_name
-FAILED tests/test_feature_group_dispatch.py::test_r3_normalized_exact_match_beats_prefix_match
-3 failed, 15 passed in 0.29s
+FAILED tests/test_feature_group_dispatch.py::test_r3_normalized_registered_name_is_exact_match[START]
+FAILED tests/test_feature_group_dispatch.py::test_r3_normalized_registered_name_is_exact_match[start]
+2 failed, 19 passed in 0.21s
