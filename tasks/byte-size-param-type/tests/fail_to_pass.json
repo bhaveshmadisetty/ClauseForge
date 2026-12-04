@@ -8,6 +8,8 @@
   "tests/test_feature_param_type_rules.py::test_r3_fraction_of_byte_fails",
   "tests/test_feature_param_type_rules.py::test_r3_fractional_whole_results",
   "tests/test_feature_param_type_rules.py::test_r3_fractional_with_unit_not_whole_fails",
+  "tests/test_feature_param_type_rules.py::test_r3_many_digit_fraction_not_rounded",
+  "tests/test_feature_param_type_rules.py::test_r3_many_digit_numbers_exact",
   "tests/test_feature_param_type_rules.py::test_r4_malformed_numbers",
   "tests/test_feature_param_type_rules.py::test_r4_signs_rejected",
   "tests/test_feature_param_type_rules.py::test_r4_unknown_unit",

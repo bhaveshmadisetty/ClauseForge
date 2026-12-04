@@ -1,0 +1,73 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index d940dd8..5e7d678 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1188,17 +1188,33 @@ class Command:
+                 formatter.write_text(text)
+ 
+     def format_options(self, ctx: Context, formatter: HelpFormatter) -> None:
+-        """Writes all the options into the formatter if they exist."""
++        """Writes all the options into the formatter if they exist.
++
++        Options with a ``help_group`` are written in their own section after
++        the ``Options:`` section, in the order their group first appears.
++        """
+         opts = []
++        groups: dict[str, list[tuple[str, str]]] = {}
+         for param in self.get_params(ctx):
+             rv = param.get_help_record(ctx)
+-            if rv is not None:
++            if rv is None:
++                continue
++
++            help_group = getattr(param, "help_group", None)
++
++            if help_group is None:
+                 opts.append(rv)
++            else:
++                groups.setdefault(help_group, []).append(rv)
+ 
+         if opts:
+             with formatter.section(_("Options")):
+                 formatter.write_dl(opts)
+ 
++        for help_group, group_opts in groups.items():
++            with formatter.section(help_group):
++                formatter.write_dl(group_opts)
++
+     def format_epilog(self, ctx: Context, formatter: HelpFormatter) -> None:
+         """Writes the epilog into the formatter if it exists."""
+         if self.epilog:
+@@ -2712,6 +2728,8 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param help_group: list this option under a separate section with this
++        heading in the help output, instead of under ``Options:``.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
+     .. versionchanged:: 8.2
+@@ -2755,11 +2773,15 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        help_group: str | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         if help:
+             help = inspect.cleandoc(help)
+ 
++        if help_group is not None and not help_group.strip():
++            raise ValueError("'help_group' must be a non-empty string.")
++
+         super().__init__(
+             param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+         )
+@@ -2787,6 +2809,7 @@ class Option(Parameter):
+         self.prompt_required = prompt_required
+         self.hide_input = hide_input
+         self.hidden = hidden
++        self.help_group = help_group
+ 
+         # The _flag_needs_value property tells the parser that this option is a flag
+         # that cannot be used standalone and needs a value. With this information, the

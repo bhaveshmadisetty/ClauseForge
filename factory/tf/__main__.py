@@ -4,7 +4,9 @@
   python -m tf harbor   <task_dir>...         # re-run Harbor nop/oracle gate
   python -m tf crosskill [--repo click]       # behavioural-distinctness matrix across accepted tasks
   python -m tf selftest [--limit 3]           # corrupt accepted tasks on purpose; gates must reject them
-  python -m tf blind [--tasks a,b]            # independent agent solves from instruction.md; Harbor grades
+  python -m tf blind [--tasks a,b] [--regrade] # independent agent solves from instruction.md; Harbor grades
+  python -m tf amend --cell C --finding-file F # external counterexample -> generator fixes -> all gates + G9
+  python -m tf grade <task_dir> <patch> --label L   # grade any patch on a task with Harbor's verifier
   python -m tf report                        # aggregate evidence -> REPORT.md
 """
 from __future__ import annotations
@@ -28,6 +30,12 @@ def main(argv=None):
     x = sub.add_parser("crosskill"); x.add_argument("--repo", default="click")
     sub.add_parser("report")
     b = sub.add_parser("blind"); b.add_argument("--repo", default="click"); b.add_argument("--jobs", type=int, default=2); b.add_argument("--tasks", default="")
+    b.add_argument("--regrade", action="store_true", help="re-grade saved blind patches, no LLM call")
+    b.add_argument("--solver", default="", help="name for a second blind solver; results stored separately")
+    b.add_argument("--model", default=None, help="model for this solver, e.g. claude-haiku-5-5")
+    am = sub.add_parser("amend"); am.add_argument("--repo", default="click"); am.add_argument("--cell", required=True)
+    am.add_argument("--finding-file", required=True); am.add_argument("--no-harbor", action="store_true")
+    gr = sub.add_parser("grade"); gr.add_argument("task"); gr.add_argument("patch"); gr.add_argument("--label", required=True)
     st = sub.add_parser("selftest"); st.add_argument("--repo", default="click"); st.add_argument("--limit", type=int, default=3)
     a = ap.parse_args(argv)
 
@@ -66,8 +74,23 @@ def main(argv=None):
         print(f"caught {r['caught']}/{r['total']}")
     elif a.cmd == "blind":
         from .blind import blind
-        r = blind(load_adapter(a.repo), a.jobs, a.tasks.split(",") if a.tasks else None)
-        print(f"blind solve: mean reward {r['mean_reward']}, fully solved {r['fully_solved']}/{r['tasks']}")
+        r = blind(load_adapter(a.repo), a.jobs, a.tasks.split(",") if a.tasks else None, a.regrade,
+                  a.solver, a.model)
+        print(f"blind solve [{r['solver']}]:mean reward {r['mean_reward']}, fully solved {r['fully_solved']}/{r['tasks']}")
+    elif a.cmd == "amend":
+        from .pipeline import amend_cell
+        cell = next(c for c in load_taxonomy() if c["id"] == a.cell)
+        r = amend_cell(load_adapter(a.repo), cell, Path(a.finding_file).read_text(encoding="utf-8"),
+                       run_harbor=not a.no_harbor)
+        last = r["amendments"][-1]
+        print(f"amendment {last['amendment']}: accepted={last['accepted']} gates={r.get('gates')}")
+    elif a.cmd == "grade":
+        from .blind import grade_patch
+        from .core import EVIDENCE, write_json
+        r = grade_patch(Path(a.task), Path(a.patch).read_text(encoding="utf-8"), a.label)
+        write_json(EVIDENCE / Path(a.task).name / f"grade_{a.label}.json", {**r, "patch": a.patch})
+        print(f"{r['task']} [{a.label}] reward={r['reward']} feature tests {r['f2p_passed']}/{r['f2p_total']} "
+              f"regressions={r['p2p_failed_count']} failing={[t.split('::')[-1] for t in r['f2p_failed']]}")
     elif a.cmd == "report":
         from .report import report
         report()

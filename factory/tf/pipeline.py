@@ -1,7 +1,7 @@
 """One taxonomy cell -> one validated Harbor task (or a logged rejection)."""
 from __future__ import annotations
 
-from .core import EVIDENCE, PROMPTS, WORK, log_event, read_json, write_json
+from .core import EVIDENCE, PROMPTS, TASKS, WORK, log_event, read_json, write, write_json
 from .llm import claude
 from .package import harbor_gate, package
 from .validate import evaluate, log_excerpts, run_container
@@ -50,8 +50,113 @@ def run_cell(adapter: dict, cell: dict, run_harbor: bool = True, reuse: bool = F
         session_cost = gen["cost_usd"]
         write_json(ev / "session.json", {"session_id": session, "models": gen["models"], "cost_usd": cost})
 
+    state = {"session": session, "session_cost": session_cost, "cost": cost, "models": models}
+    verdict = validate_and_repair(adapter, cell, wt, ev, state, attempts, first_attempt=0)
+    cost, models = state["cost"], state["models"]
+
+    record = {"cell": cid, "accepted": verdict["accepted"], "attempts": attempts,
+              "llm_cost_usd": round(cost, 4), "models": sorted(models)}
+    if verdict["accepted"]:
+        _ship(adapter, cell, wt, verdict, record, run_harbor)
+    write_json(ev / "record.json", record)
+    log_event("cell_done", cell=cid, accepted=record["accepted"], slug=record.get("slug"),
+              cost_usd=record["llm_cost_usd"])
+    return record
+
+
+def _ship(adapter: dict, cell: dict, wt, verdict: dict, record: dict, run_harbor: bool) -> None:
+    """Package an accepted generation as a Harbor task and run the Harbor nop/oracle gate (G8)."""
+    meta = read_json(wt / "_task" / "meta.json", {})
+    task_dir = package(adapter, cell, wt, verdict["patch"], test_file_for(cell), verdict, meta,
+                       record["models"], amendments=len(record.get("amendments", [])))
+    record.update(slug=meta["slug"], task_dir=str(task_dir.relative_to(task_dir.parents[1])),
+                  **{k: verdict[k] for k in ("stats", "mutants", "mutant_kill_rate", "leak_ratio",
+                                              "pruned_base_passing", "counterexamples")},
+                  gates=verdict["gates"], clauses=meta.get("clauses", []))
+    if run_harbor:
+        hg = harbor_gate(task_dir)
+        record["harbor"] = {a: {"reward": hg[a]["reward"]} for a in ("nop", "oracle")}
+        record["accepted"] = hg["passed"]
+        record["gates"]["G8_harbor_nop_0_oracle_1"] = hg["passed"]
+    write_json(EVIDENCE / meta["slug"] / "validation.json", record)
+
+
+def amend_cell(adapter: dict, cell: dict, finding: str, run_harbor: bool = True) -> dict:
+    """Feed an EXTERNAL finding (a reviewer's counterexample) about an accepted task back into the factory.
+
+    The generator's own session fixes the task; the whole gate suite reruns; and the previously shipped
+    reference is added as a counterexample patch that the new tests must reject (G9). Nothing is hand-edited:
+    a person supplies only the finding text, which is stored with the evidence."""
+    cid = cell["id"]
+    ev = EVIDENCE / "_cells" / cid
+    wt = WORK / "gen" / cid
+    record = read_json(ev / "record.json", {})
+    if not record.get("accepted") or not (wt / "_task" / "meta.json").exists():
+        raise SystemExit(f"amend needs an accepted cell with its generation worktree: {cid}")
+    shipped = (TASKS / record["slug"] / "solution" / "solution.patch").read_text(encoding="utf-8")
+    if source_diff(wt, adapter) != shipped:
+        raise SystemExit(f"worktree for {cid} no longer matches the shipped reference; refusing to amend")
+
+    n = len(record.get("amendments", [])) + 1
+    write(ev / f"amend{n}_finding.md", finding.strip() + "\n")
+    prev = read_json(ev / "session.json", {})
+    state = {"session": prev["session_id"], "session_cost": prev.get("session_cost", prev.get("cost_usd", 0.0)),
+             "cost": 0.0, "models": set(prev.get("models", []))}
+    r = _resume((PROMPTS / "amend.md").read_text().format(
+        source_dirs=", ".join(adapter["source_dirs"]), test_file=test_file_for(cell), finding=finding.strip()),
+        wt, state)
+    log_event("amend", cell=cid, amendment=n, session_cost_usd=r["cost_usd"], turns=r["turns"], is_error=r["is_error"])
+
+    attempts = record["attempts"]
+    first = max(a["attempt"] for a in attempts) + 1
+    tag = {"amendment": n}
+    verdict = validate_and_repair(adapter, cell, wt, ev, state, attempts, first_attempt=first,
+                                  extra_mutants={"CX_previous_reference": shipped}, tag=tag)
+    gen_cost = record["llm_cost_usd"]
+    record.setdefault("amendments", []).append({
+        "amendment": n, "finding_file": f"evidence/_cells/{cid}/amend{n}_finding.md",
+        "attempts": [a["attempt"] for a in attempts if a.get("amendment") == n],
+        "accepted": verdict["accepted"], "cost_usd": round(state["cost"], 4),
+        "previous_reference": f"evidence/_cells/{cid}/amend{n}_previous_reference.patch"})
+    write(ev / f"amend{n}_previous_reference.patch", shipped)
+    prev.update(session_id=state["session"], session_cost=state["session_cost"])
+    write_json(ev / "session.json", prev)          # keep generation cost; amendment cost is reported separately
+    if verdict["accepted"]:
+        record["models"] = sorted(set(record["models"]) | state["models"])
+        _ship(adapter, cell, wt, verdict, record, run_harbor)
+    else:  # rejected amendment: the shipped task is left untouched, and the outcome is still recorded
+        log_event("amend_rejected", cell=cid, amendment=n)
+    record["llm_cost_usd"] = gen_cost
+    write_json(ev / "record.json", record)
+    if record.get("slug"):
+        write_json(EVIDENCE / record["slug"] / "validation.json", record)
+    log_event("amend_done", cell=cid, amendment=n, accepted=verdict["accepted"], cost_usd=round(state["cost"], 4))
+    return record
+
+
+def _resume(prompt: str, wt, state: dict) -> dict:
+    """Continue the generator's own session; a resumed session reports CUMULATIVE cost, so count the increase."""
+    r = claude(prompt, cwd=wt, resume=state["session"])
+    state["session_cost"] = max(state["session_cost"], 0.0)
+    state["cost"] += max(0.0, r["cost_usd"] - state["session_cost"])
+    state["session_cost"] = max(state["session_cost"], r["cost_usd"])
+    state["models"].update(r["models"])
+    state["session"] = r["session_id"] or state["session"]
+    return r
+
+
+def _save_session(ev, state: dict) -> None:
+    write_json(ev / "session.json", {"session_id": state["session"], "models": sorted(state["models"]),
+                                     "cost_usd": state["cost"], "session_cost": state["session_cost"]})
+
+
+def validate_and_repair(adapter: dict, cell: dict, wt, ev, state: dict, attempts: list,
+                        first_attempt: int, extra_mutants: dict | None = None, tag: dict | None = None) -> dict:
+    """Run the Docker gates; on failure feed findings back to the generator session (<= MAX_REPAIRS rounds).
+    `extra_mutants` are counterexample patches (ids start with CX_) that the tests must reject (gate G9)."""
+    cid, test_file = cell["id"], test_file_for(cell)
     verdict = None
-    for attempt in range(MAX_REPAIRS + 1):
+    for attempt in range(first_attempt, first_attempt + MAX_REPAIRS + 1):
         meta = read_json(wt / "_task" / "meta.json", {}) or {}
         instr_path = wt / "_task" / "instruction.md"
         instruction = instr_path.read_text(encoding="utf-8") if instr_path.exists() else ""
@@ -65,47 +170,23 @@ def run_cell(adapter: dict, cell: dict, run_harbor: bool = True, reuse: bool = F
         else:
             mutants, problems = build_mutants(wt, adapter)
             vdir = ev / f"attempt{attempt}"
-            run_container(adapter, vdir, test_file,
-                          (wt / "_task" / test_file).read_text(encoding="utf-8"), patch, mutants)
+            run_container(adapter, vdir, test_file, (wt / "_task" / test_file).read_text(encoding="utf-8"),
+                          patch, {**mutants, **(extra_mutants or {})})
             verdict = evaluate(vdir, test_file, meta, instruction, patch, problems)
             if stray:
                 verdict["findings"].append(f"Files modified outside allowed source dirs were ignored: {stray}")
-        attempts.append({"attempt": attempt, "gates": verdict["gates"], "findings": verdict["findings"]})
+        verdict["patch"] = patch
+        attempts.append({"attempt": attempt, "gates": verdict["gates"], "findings": verdict["findings"], **(tag or {})})
         log_event("validate", cell=cid, attempt=attempt, accepted=verdict["accepted"],
-                  failed=[g for g, ok in verdict["gates"].items() if not ok])
-        if verdict["accepted"] or attempt == MAX_REPAIRS:
+                  failed=[g for g, ok in verdict["gates"].items() if not ok], **(tag or {}))
+        if verdict["accepted"] or attempt == first_attempt + MAX_REPAIRS:
             break
-        fix = claude((PROMPTS / "repair.md").read_text().format(
+        fix = _resume((PROMPTS / "repair.md").read_text().format(
             source_dirs=", ".join(adapter["source_dirs"]),
             findings="\n".join(f"- {f}" for f in verdict["findings"]),
             logs=log_excerpts(ev / f"attempt{attempt}", verdict) if "mutants" in verdict else "(none)"),
-            cwd=wt, resume=session)
-        # a resumed session reports its CUMULATIVE cost; count only the increase
-        session_cost = max(session_cost, 0.0)
-        cost += max(0.0, fix["cost_usd"] - session_cost); session_cost = max(session_cost, fix["cost_usd"])
-        models.update(fix["models"])
-        session = fix["session_id"] or session
-        write_json(ev / "session.json", {"session_id": session, "models": sorted(models), "cost_usd": cost,
-                                         "session_cost": session_cost})
+            wt, state)
+        _save_session(ev, state)
         log_event("repair", cell=cid, attempt=attempt + 1, session_cost_usd=fix["cost_usd"],
-                  is_error=fix["is_error"], turns=fix["turns"])
-
-    record = {"cell": cid, "accepted": verdict["accepted"], "attempts": attempts,
-              "llm_cost_usd": round(cost, 4), "models": sorted(models)}
-    if verdict["accepted"]:
-        meta = read_json(wt / "_task" / "meta.json", {})
-        task_dir = package(adapter, cell, wt, patch, test_file, verdict, meta, sorted(models))
-        record.update(slug=meta["slug"], task_dir=str(task_dir.relative_to(task_dir.parents[1])),
-                      **{k: verdict[k] for k in ("stats", "mutants", "mutant_kill_rate", "leak_ratio",
-                                                  "pruned_base_passing")},
-                      gates=verdict["gates"], clauses=meta.get("clauses", []))
-        if run_harbor:
-            hg = harbor_gate(task_dir)
-            record["harbor"] = {a: {"reward": hg[a]["reward"]} for a in ("nop", "oracle")}
-            record["accepted"] = hg["passed"]
-            record["gates"]["G8_harbor_nop_0_oracle_1"] = hg["passed"]
-        write_json(EVIDENCE / meta["slug"] / "validation.json", record)
-    write_json(ev / "record.json", record)
-    log_event("cell_done", cell=cid, accepted=record["accepted"], slug=record.get("slug"),
-              cost_usd=record["llm_cost_usd"])
-    return record
+                  is_error=fix["is_error"], turns=fix["turns"], **(tag or {}))
+    return verdict

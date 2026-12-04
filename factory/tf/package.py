@@ -35,7 +35,7 @@ fail_to_pass_tests = {n_f2p}
 pass_to_pass_tests = {n_p2p}
 near_miss_mutants_killed = "{mutants_killed}"
 generator = "clauseforge {version} / {models}"
-
+{amend_line}
 [verifier]
 timeout_sec = 900.0
 environment_mode = "separate"
@@ -54,7 +54,7 @@ VERSION = "0.1.0"
 
 
 def package(adapter: dict, cell: dict, wt: Path, patch: str, test_file: str,
-            verdict: dict, meta: dict, models: list[str]) -> Path:
+            verdict: dict, meta: dict, models: list[str], amendments: int = 0) -> Path:
     slug = meta["slug"]
     d = TASKS / slug
     if d.exists():
@@ -81,7 +81,8 @@ def package(adapter: dict, cell: dict, wt: Path, patch: str, test_file: str,
         dimension=json.dumps(cell["dimension"]), n_clauses=len(meta.get("clauses", [])),
         n_f2p=len(verdict["fail_to_pass"]), n_p2p=len(verdict["pass_to_pass"]),
         mutants_killed=f"{sum(v == 'killed' for v in k.values())}/{len(k)}",
-        version=VERSION, models=",".join(models) or "claude-code"))
+        version=VERSION, models=",".join(models) or "claude-code",
+        amend_line=f"post_batch_amendments = {amendments}\n" if amendments else ""))
     return d
 
 

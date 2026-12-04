@@ -24,7 +24,7 @@ index 0b64f83..39e20ea 100644
          usage_prefix = f"{prefix:>{self.current_indent}}{prog} "
          text_width = self.width - self.current_indent
 diff --git a/src/click/types.py b/src/click/types.py
-index e71c1c2..9a43a77 100644
+index e71c1c2..d33ea6a 100644
 --- a/src/click/types.py
 +++ b/src/click/types.py
 @@ -3,6 +3,7 @@ from __future__ import annotations
@@ -35,7 +35,7 @@ index e71c1c2..9a43a77 100644
  import stat
  import sys
  import typing as t
-@@ -751,6 +752,125 @@ class UUIDParameterType(ParamType):
+@@ -751,6 +752,130 @@ class UUIDParameterType(ParamType):
          return "UUID"
  
  
@@ -101,6 +101,7 @@ index e71c1c2..9a43a77 100644
 +        self, value: t.Any, param: Parameter | None, ctx: Context | None
 +    ) -> t.Any:
 +        from decimal import Decimal
++        from decimal import localcontext
 +
 +        invalid = _("{value!r} is not a valid byte size.").format(value=value)
 +
@@ -116,7 +117,11 @@ index e71c1c2..9a43a77 100644
 +        if match is None or multiplier is None:
 +            self.fail(invalid, param, ctx)
 +
-+        amount = Decimal(match[1]) * multiplier
++        # Use enough precision that the product is exact, so a fractional
++        # amount is never rounded to a whole number of bytes.
++        with localcontext() as dctx:
++            dctx.prec = len(match[1]) + len(str(multiplier))
++            amount = Decimal(match[1]) * multiplier
 +
 +        if amount != amount.to_integral_value():
 +            self.fail(

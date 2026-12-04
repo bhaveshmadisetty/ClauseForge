@@ -19,19 +19,20 @@ taxonomy cell ──► generator (Claude Code, headless, edit-only sandbox at t
                tasks/<slug>/ + evidence/<slug>/  ──►  cross-kill matrix · gate self-test · REPORT.md
 ```
 
-## Results (click 8.3.3, one batch, no manual edits; details in [REPORT.md](REPORT.md))
+## Results (click 8.3.3, one batch, no manual edits, one disclosed amendment; details in [REPORT.md](REPORT.md))
 
 | Metric | Value |
 |---|---|
-| Taxonomy cells run → tasks accepted | **8 → 8** (3 cells needed repair, 4 rounds in total) |
+| Taxonomy cells run → tasks accepted | **8 → 8** (3 cells retried after incomplete generations with missing files, 4 rounds in total) |
 | Harbor `nop` / `oracle` reward | **0.0 / 1.0 on all 8** |
-| Requirement clauses / fail-to-pass tests | 55 clauses / 173 tests (all clauses covered) |
+| Requirement clauses / fail-to-pass tests | 55 clauses / 175 tests (all clauses covered) |
 | Regression tests protected per task | 1,436 (full click suite) |
-| Near-miss mutants caught | **55 / 55** |
+| Generator-written near-miss implementations caught | **55 / 55** (one per clause; *not* a completeness proof, see amendment) |
+| External finding after the batch | **1** (ByteSize precision): fixed by the factory; G9 shows the old reference now fails (reward 0.92) |
 | Cross-kill: pairs where another task's solution passes ≥1 of a task's feature tests | 0 / 56 (shows no duplicates; see note) |
 | Gate self-test: deliberate corruptions caught by the intended gate | **18 / 18** |
-| Blind solve: independent agent, instruction.md only, graded by Harbor | **8 / 8 solved (mean reward 1.0)** |
-| LLM cost (API-equivalent estimate; run on a Claude subscription, $0 out of pocket) | $7.14 generation (≈ $0.89 per accepted task) |
+| Blind solve, instruction.md only, graded by Harbor | **Opus 8 / 8**; **Haiku 7 / 8** (failed one hidden repo rule; see below) |
+| LLM cost (API-equivalent estimate; run on a Claude subscription, $0 out of pocket) | $7.14 generation (≈ $0.89 per accepted task) + $0.64 amendment |
 
 * **Sample outputs:** [`tasks/`](tasks) — every accepted package, ready for `harbor run`.
 * **Validation evidence:** [`REPORT.md`](REPORT.md) (generated) and raw logs/results in [`evidence/`](evidence).
@@ -48,10 +49,22 @@ harbor run -p tasks/byte-size-param-type -a oracle -k 1 -o jobs/oracle --no-dele
 
 Swap in any directory under [`tasks/`](tasks). Every package pins click `base_commit`
 `c06d2d0a6aee6bcc50bd8257be2a4a592f4e75d0` in `task.toml`. We re-ran all 16 nop/oracle runs from a fresh
-`git clone` of this repo before submitting.
+`git clone` of this repo before submitting. After the ByteSize amendment, we re-ran that task's runs from a fresh
+clone as well.
 
 **Manual fixes: none.** No task, test, reference patch or evidence file was edited by hand. All 4 repair rounds
 were automatic (see the gate log in REPORT.md).
+
+**One post-batch amendment, disclosed.** After the batch, an external review found an input that the accepted
+`byte-size-param-type` reference got wrong, although every gate had passed. R3 requires exact whole-byte
+arithmetic, but `"1.00000000000000000000000000001B"` was accepted, because Python's `Decimal` rounds to
+28 significant digits. We fed that finding into the factory (`tf amend`, finding text in
+[`findings/`](findings)). The generator's own session then fixed the reference and added tests; while doing so it
+also found that 33-digit whole numbers were rounded. Every gate reran, plus the new **G9**: the previously shipped
+reference must now fail the amended tests, and it does (2 tests). A person wrote only the finding text.
+
+Try it yourself: `python -m tf grade tasks/byte-size-param-type evidence/_cells/param-type-rules/amend1_previous_reference.patch --label previous-reference`
+grades the old reference against the current task with Harbor.
 
 ## Quick start (run the factory)
 
@@ -68,6 +81,9 @@ python -m tf generate --cells multi-value,help-formatting   # selected cells
 python -m tf crosskill                  # behavioural-distinctness matrix across accepted tasks
 python -m tf selftest                   # corrupt good tasks on purpose; check gates catch it
 python -m tf blind                      # independent agent implements each task from instruction.md only
+python -m tf blind --solver haiku --model claude-haiku-5-5    # a second, smaller blind solver
+python -m tf amend --cell param-type-rules --finding-file findings/byte-size-r3-precision.md   # external finding -> fix
+python -m tf grade <task_dir> <patch> --label <name>          # grade any patch on a task with Harbor
 python -m tf report                     # evidence/ -> REPORT.md
 ```
 
@@ -118,6 +134,7 @@ All verdicts come from executing code in Docker or Harbor. No gate uses an LLM t
 | G6 | **near-miss mutants**: one subtly wrong implementation per clause; each must fail ≥1 test | tests detect *incorrect* behaviour, not just absence |
 | G7 | instruction.md quotes ≤25% of the solution's code lines | no solution leakage |
 | G8 | Harbor itself: `nop` → 0.0 and `oracle` → 1.0 | conforms to the task interface end to end |
+| G9 | (amendments only) each externally reported wrong implementation, e.g. the previous reference, fails ≥1 test | a reported blind spot is closed, not just patched in the reference |
 
 Batch-level evidence:
 * **Cross-kill matrix** (`tf crosskill`): task B's reference is run against task A's tests. If B's
@@ -125,9 +142,14 @@ Batch-level evidence:
   differently named APIs will almost always score 0 here, so this check rules out duplicates. It is not by
   itself proof of deep variation. The variation argument rests on the taxonomy: every task targets a different
   click subsystem *and* behaviour dimension (see the table in REPORT.md).
-* **Blind solve** (`tf blind`): a fresh Claude session gets only `instruction.md` and a clean checkout,
-  never the tests or reference, and implements the feature. Harbor's verifier grades the patch. This checks
-  that the instruction alone is enough, and it gives a first difficulty signal.
+* **Blind solve** (`tf blind`, `--solver haiku --model claude-haiku-5-5` for a second solver): a fresh Claude
+  session gets only `instruction.md` and a clean checkout, never the tests or reference, and cannot run code.
+  It implements the feature, and Harbor's verifier grades the patch. This checks that the instruction alone is
+  enough, and it gives a first difficulty signal. Opus solved 8/8 and Haiku 7/8. On ByteSize, Haiku passed all
+  24 feature tests but scored 0.0, because a module-level `from fractions import Fraction` broke click's
+  existing `test_light_imports`. The regression suite enforced an unwritten repo rule that the reference
+  respected (it imports `Decimal` inside the function). An agent that can run the test suite would see the
+  failure, so this is a weak signal, but it is the first case where the batch separates two agents.
 * **Gate self-test** (`tf selftest`): accepted tasks are deliberately corrupted (hollow tests, a weak
   suite, a wrong reference, a regression-breaking reference, a leaked solution, a deleted clause), and
   the report shows whether the intended gate rejects each one.
@@ -158,6 +180,7 @@ Batch-level evidence:
 | Component | Tool / model |
 |---|---|
 | Task generation and repair | Claude Code CLI (headless `claude -p`), default model of the logged-in account; the model ids actually used are recorded per task in `task.toml` → `generator` and in `evidence/*/validation.json` |
+| Blind solvers | Claude Code CLI: (1) the account default model, the same Opus 5.5 the generator sessions recorded (this first blind run predates per-result model logging); (2) `claude-haiku-5-5`, recorded in `evidence/*/blind_solve_haiku.json` |
 | Sandbox / execution | Docker, `python:3.12-slim-bookworm`, pytest 8.3.3 |
 | Task interface and runner | Harbor 0.25.0 (`nop`, `oracle` agents) |
 | Building this pipeline | Claude Code was used as a coding assistant |
@@ -170,17 +193,23 @@ LLM cost per task is logged in `evidence/ledger.jsonl` and summarised in REPORT.
   misunderstanding in all three. The blind solve (`tf blind`) partly addresses this: a fresh session saw only
   instruction.md and solved 8/8. We audited its transcripts (it read only files in its own worktree), and its
   patches are independent implementations (17–80% line overlap with the reference, mostly signatures and the
-  error strings the spec fixes). But the blind solver is the same model family as the generator, so it may share
-  the generator's reading of an ambiguous clause. A solver from another vendor would be a stronger check.
-* **The tasks are not hard for a frontier agent.** 8/8 blind solves show the specs are complete and achievable,
-  but they also mean this batch would not separate strong agents. Difficulty needs its own taxonomy axis
+  error strings the spec fixes). But both blind solvers (Opus and Haiku) are the same model family as the
+  generator, so they may share the generator's reading of an ambiguous clause. A solver from another vendor would
+  be a stronger check. We had no budget for one.
+* **The tasks are not hard for a frontier agent.** Opus 8/8 and Haiku 7/8 show the specs are complete and
+  achievable. They also mean this batch is a feature-development smoke test, not a way to rank strong agents. The
+  one difference came from a regression rule, not from the feature itself. Difficulty needs its own taxonomy axis
   (multi-module features, larger changes, hint levels) calibrated against solve rates. That is the most important next step.
 * In this batch, every repair round was triggered by G0 (a generation that stopped early without writing its
   files). No generation failed a test-level gate (G2–G6). The gates that would trigger such a repair are shown
   to fire by the gate self-test, but this batch never needed a test-level repair, so we cannot yet report how
   well the repair loop fixes one.
-* Mutant strength is limited by the generator's imagination. Each mutant targets one clause, and
-  a classical mutation tool (e.g. mutmut on changed lines) would add a second, independent signal.
+* **Passing every gate does not prove a task is correct.** "55/55" means the tests reject the 55 wrong
+  implementations *the generator itself wrote*. The ByteSize precision bug (see the amendment above) passed all
+  gates, because no mutant and no test tried more than 28 significant digits. Mutant strength is limited by the
+  generator's imagination. Independent signals would help: a classical mutation tool such as mutmut on changed lines, or
+  property-based tests for arithmetic clauses. Today `tf amend` closes holes once someone finds them; it does not
+  find them.
 * Difficulty labels come from the taxonomy and are not calibrated against agent solve rates yet.
 * Only click is implemented end to end. zod and jsoncpp need their own adapter (build + test-result plugin).
 * Observed incidents (both handled automatically, both logged in `evidence/ledger.jsonl`): (a) with 4 Claude

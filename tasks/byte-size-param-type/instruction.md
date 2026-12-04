@@ -22,8 +22,10 @@ unit's multiplier (e.g. `"2MiB"` -> `2097152`, `"3gb"` -> `3000000000`).
 
 R3. The number may have a fractional part written as digits, a `.`, and digits
 (e.g. `"1.5KB"` -> `1500`, `"0.5KiB"` -> `512`, `"3.0B"` -> `3`). The computed
-size must be exactly a whole number of bytes (computed without floating point
-rounding); otherwise conversion fails with the message
+size must be exactly a whole number of bytes. The size is computed exactly,
+with no floating point or limited-precision rounding, however many digits the
+number has (so `"1.00000000000000000000000000001B"` is not whole, and
+`"123456789012345678901234567890123"` converts to exactly that integer); otherwise conversion fails with the message
 `"{value!r} is not a whole number of bytes."`, where `value` is the value as
 originally given (e.g. `'1.5B' is not a whole number of bytes.`, and also for
 `"1.0001KB"` or `"0.3KiB"`).

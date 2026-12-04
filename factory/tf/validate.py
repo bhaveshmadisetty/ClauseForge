@@ -10,6 +10,7 @@ from .core import TEMPLATES, WORK, read_json, run, write
 REPEATS = 3                      # reference must pass feature tests 3/3 times (flakiness)
 MIN_MUTANT_KILL = 1.0            # every near-miss implementation must be caught
 MAX_LEAK = 0.25                  # max share of substantive patch lines quoted verbatim in instruction
+COUNTEREXAMPLE = "CX_"           # mutant-id prefix for externally reported wrong implementations (G9)
 
 
 def ensure_image(adapter: dict) -> None:
@@ -100,14 +101,15 @@ def evaluate(vdir: Path, test_file: str, meta: dict, instruction: str, patch: st
         findings.append("meta.json clauses do not all appear as numbered R<k>. clauses in instruction.md")
 
     # G6 near-miss mutants: each must make >=1 F2P test fail
-    mutants = {}
+    mutants, counter = {}, {}
     for p in sorted((vdir / "mutants").glob("*.patch")):
         mid = p.stem
         res = read_json(out / f"mut_{mid}.json")
         if res is None:
-            mutants[mid] = "did_not_apply"
+            v = "did_not_apply"
         else:
-            mutants[mid] = "killed" if any(res.get(t) != "passed" for t in f2p) else "survived"
+            v = "killed" if any(res.get(t) != "passed" for t in f2p) else "survived"
+        (counter if mid.startswith(COUNTEREXAMPLE) else mutants)[mid] = v
     killed = sum(v == "killed" for v in mutants.values())
     kill_rate = killed / len(mutants) if mutants else 0.0
     covered_clauses = {m.split("_")[0] for m in mutants}
@@ -119,6 +121,15 @@ def evaluate(vdir: Path, test_file: str, meta: dict, instruction: str, patch: st
     findings += mutant_problems
     if not set(clause_ids) <= covered_clauses:
         findings.append(f"Clauses without a mutant: {sorted(set(clause_ids) - covered_clauses)}")
+
+    # G9 counterexamples: an implementation someone outside the factory showed to be wrong (e.g. the
+    # previous reference, after a reviewer found an input it mishandles) must now fail >=1 F2P test
+    if counter:
+        escaped = [m for m, v in counter.items() if v != "killed"]
+        gates["G9_counterexamples_rejected"] = not escaped
+        if escaped:
+            findings.append(f"Reported counterexample implementations still pass every feature test: {escaped}. "
+                            "Add a test (under the clause it violates) that fails for that implementation.")
 
     # G7 leakage: instruction must not quote the solution
     added = [l[1:].strip() for l in patch.splitlines() if l.startswith("+") and not l.startswith("+++")]
@@ -133,7 +144,7 @@ def evaluate(vdir: Path, test_file: str, meta: dict, instruction: str, patch: st
     return {
         "gates": gates, "findings": findings, "accepted": accepted,
         "fail_to_pass": f2p, "pass_to_pass": p2p, "pruned_base_passing": base_pass,
-        "mutants": mutants, "mutant_kill_rate": round(kill_rate, 3),
+        "mutants": mutants, "mutant_kill_rate": round(kill_rate, 3), "counterexamples": counter,
         "leak_ratio": round(leak, 3),
         "stats": {"feature_tests": len(feature_ids), "f2p": len(f2p), "p2p": len(p2p),
                   "clauses": len(clause_ids), "patch_added_lines": len(added)},
@@ -145,6 +156,7 @@ def log_excerpts(vdir: Path, verdict: dict, limit: int = 6000) -> str:
     names = ["ref_full"] if not verdict["gates"].get("G2_reference_passes_feature_tests_x%d" % REPEATS, True) \
         or not verdict["gates"].get("G3_no_regressions", True) else []
     names += [f"mut_{m}" for m, v in verdict.get("mutants", {}).items() if v == "survived"][:3]
+    names += [f"mut_{m}" for m, v in verdict.get("counterexamples", {}).items() if v != "killed"][:2]
     for n in names:
         f = out / f"{n}.log"
         if f.exists():

@@ -19,11 +19,11 @@ src/click/decorators.py:248: in decorator
     cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7633f4792e40>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7e7c71fe2ae0>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = False
 result_callback = None
-kwargs = {'allow_abbreviations': True, 'callback': <function test_r1_enabled_via_decorator_and_constructor.<locals>.cli at 0x7633f4701260>, 'help': None, 'params': []}
+kwargs = {'allow_abbreviations': True, 'callback': <function test_r1_enabled_via_decorator_and_constructor.<locals>.cli at 0x7e7c71d79260>, 'help': None, 'params': []}
 
     def __init__(
         self,
@@ -55,11 +55,11 @@ src/click/decorators.py:248: in decorator
     cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7633f50af290>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7e7c71fe2600>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = False
 result_callback = None
-kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7633f4701d00>, 'context_settings': None, 'help': None, ...}
+kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7e7c71d79d00>, 'context_settings': None, 'help': None, ...}
 
     def __init__(
         self,
@@ -91,11 +91,11 @@ src/click/decorators.py:248: in decorator
     cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7633f47e0290>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7e7c71fd83e0>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = False
 result_callback = None
-kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7633f4702160>, 'context_settings': None, 'help': None, ...}
+kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7e7c71d7a160>, 'context_settings': None, 'help': None, ...}
 
     def __init__(
         self,
@@ -127,11 +127,11 @@ src/click/decorators.py:248: in decorator
     cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7633f47e3140>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7e7c72027a10>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = True
 result_callback = None
-kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7633f4702b60>, 'context_settings': None, 'help': None, ...}
+kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7e7c71d7ab60>, 'context_settings': None, 'help': None, ...}
 
     def __init__(
         self,
@@ -169,7 +169,7 @@ src/click/core.py:2012: in __init__
     super().__init__(name, **kwargs)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'CommandCollection' object has no attribute 'name'") raised in repr()] CommandCollection object at 0x7633f47e0a70>
+self = <[AttributeError("'CommandCollection' object has no attribute 'name'") raised in repr()] CommandCollection object at 0x7e7c71fd4920>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = False
 result_callback = None, kwargs = {'allow_abbreviations': True}
@@ -204,11 +204,11 @@ src/click/decorators.py:248: in decorator
     cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7633f47db9b0>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7e7c720249b0>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = False
 result_callback = None
-kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7633f4702340>, 'context_settings': None, 'help': None, ...}
+kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7e7c71d7a340>, 'context_settings': None, 'help': None, ...}
 
     def __init__(
         self,
@@ -240,11 +240,11 @@ src/click/decorators.py:248: in decorator
     cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7633f47e1790>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7e7c71fe0fe0>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = False
 result_callback = None
-kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7633f4702700>, 'context_settings': None, 'help': None, ...}
+kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7e7c71d7a700>, 'context_settings': None, 'help': None, ...}
 
     def __init__(
         self,
@@ -276,11 +276,11 @@ src/click/decorators.py:248: in decorator
     cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7633f47e2540>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7e7c7202c230>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = False
 result_callback = None
-kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7633f47032e0>, 'context_settings': None, 'help': None, ...}
+kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7e7c71d7b2e0>, 'context_settings': None, 'help': None, ...}
 
     def __init__(
         self,
@@ -312,11 +312,11 @@ src/click/decorators.py:248: in decorator
     cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7633f47e75c0>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7e7c7202dfd0>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = False
 result_callback = None
-kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7633f4703740>, 'context_settings': {'token_normalize_func': <method 'lower' of 'str' objects>}, 'help': None, ...}
+kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7e7c71d7b740>, 'context_settings': {'token_normalize_func': <method 'lower' of 'str' objects>}, 'help': None, ...}
 
     def __init__(
         self,
@@ -348,11 +348,11 @@ src/click/decorators.py:248: in decorator
     cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7633f47e2870>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7e7c7202d670>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = False
 result_callback = None
-kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7633f4702980>, 'context_settings': None, 'help': None, ...}
+kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7e7c71d7a980>, 'context_settings': None, 'help': None, ...}
 
     def __init__(
         self,
@@ -384,11 +384,11 @@ src/click/decorators.py:248: in decorator
     cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7633f47e05c0>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7e7c72027a10>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = False
 result_callback = None
-kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7633f4702840>, 'context_settings': None, 'help': None, ...}
+kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7e7c71d7a840>, 'context_settings': None, 'help': None, ...}
 
     def __init__(
         self,
@@ -420,11 +420,11 @@ src/click/decorators.py:248: in decorator
     cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7633f47e6750>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7e7c72032f30>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = False
 result_callback = None
-kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7633f4702de0>, 'context_settings': None, 'help': None, ...}
+kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7e7c71d7ade0>, 'context_settings': None, 'help': None, ...}
 
     def __init__(
         self,
@@ -456,11 +456,11 @@ src/click/decorators.py:248: in decorator
     cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7633f47ebfb0>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7e7c72033e60>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = False
 result_callback = None
-kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7633f4703c40>, 'context_settings': None, 'help': None, ...}
+kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7e7c71d7bc40>, 'context_settings': None, 'help': None, ...}
 
     def __init__(
         self,
@@ -492,11 +492,11 @@ src/click/decorators.py:248: in decorator
     cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7633f47e7500>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7e7c720249b0>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = False
 result_callback = None
-kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7633f4702660>, 'context_settings': {'token_normalize_func': <method 'lower' of 'str' objects>}, 'help': None, ...}
+kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7e7c71d7a660>, 'context_settings': {'token_normalize_func': <method 'lower' of 'str' objects>}, 'help': None, ...}
 
     def __init__(
         self,
@@ -531,11 +531,11 @@ src/click/decorators.py:248: in decorator
     cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7633f47e2ed0>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7e7c72030b30>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = False
 result_callback = None
-kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7633f4702980>, 'context_settings': {'token_normalize_func': <method 'lower' of 'str' objects>}, 'help': None, ...}
+kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7e7c71d7a980>, 'context_settings': {'token_normalize_func': <method 'lower' of 'str' objects>}, 'help': None, ...}
 
     def __init__(
         self,
@@ -567,11 +567,11 @@ src/click/decorators.py:248: in decorator
     cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7633f47eb410>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7e7c72032000>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = False
 result_callback = None
-kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7633f45ac720>, 'context_settings': None, 'help': None, ...}
+kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7e7c71d60720>, 'context_settings': None, 'help': None, ...}
 
     def __init__(
         self,
@@ -603,11 +603,11 @@ src/click/decorators.py:248: in decorator
     cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7633f47e8380>
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x7e7c72034110>
 name = 'cli', commands = None, invoke_without_command = False
 no_args_is_help = None, subcommand_metavar = None, chain = False
 result_callback = None
-kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7633f45acc20>, 'context_settings': None, 'help': None, ...}
+kwargs = {'allow_abbreviations': True, 'callback': <function _make_cli.<locals>.cli at 0x7e7c71d60c20>, 'context_settings': None, 'help': None, ...}
 
     def __init__(
         self,
@@ -645,4 +645,4 @@ FAILED tests/test_feature_group_dispatch.py::test_r6_prefix_compared_against_nor
 FAILED tests/test_feature_group_dispatch.py::test_r6_ambiguity_with_normalization_reports_typed_name
 FAILED tests/test_feature_group_dispatch.py::test_r7_empty_name_with_single_command
 FAILED tests/test_feature_group_dispatch.py::test_r7_empty_name_with_several_commands_is_not_ambiguous
-18 failed in 0.95s
+18 failed in 1.72s

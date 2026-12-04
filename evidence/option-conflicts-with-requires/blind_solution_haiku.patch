@@ -1,0 +1,117 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index d940dd8..b289d99 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1255,6 +1255,8 @@ class Command:
+         for param in iter_params_for_processing(param_order, self.get_params(ctx)):
+             _, args = param.handle_parse_result(ctx, opts, args)
+ 
++        self._check_option_constraints(ctx)
++
+         # We now have all parameters' values into `ctx.params`, but the data may contain
+         # the `UNSET` sentinel.
+         # Convert `UNSET` to `None` to ensure that the user doesn't see `UNSET`.
+@@ -1281,6 +1283,58 @@ class Command:
+         ctx._opt_prefixes.update(parser._opt_prefixes)
+         return args
+ 
++    def _check_option_constraints(self, ctx: Context) -> None:
++        """Check the ``conflicts_with`` and ``requires`` of the options of this
++        command. Only options provided on the command line, from an environment
++        variable, or from a prompt count as provided.
++        """
++        options: dict[str, Option] = {
++            param.name: param
++            for param in self.get_params(ctx)
++            if isinstance(param, Option) and param.name is not None
++        }
++
++        def hint(option: Option) -> str:
++            return " / ".join(
++                f"'{x}'" for x in option.opts or [option.human_readable_name]
++            )
++
++        for option in options.values():
++            for name in (*option.conflicts_with, *option.requires):
++                if name not in options:
++                    raise TypeError(
++                        f"{hint(option)} references unknown option '{name}'."
++                    )
++
++        if ctx.resilient_parsing:
++            return
++
++        provided = {
++            name
++            for name in options
++            if ctx.get_parameter_source(name)
++            in (
++                ParameterSource.COMMANDLINE,
++                ParameterSource.ENVIRONMENT,
++                ParameterSource.PROMPT,
++            )
++        }
++
++        for name, option in options.items():
++            if name not in provided:
++                continue
++
++            for other in option.conflicts_with:
++                if other in provided:
++                    ctx.fail(
++                        f"{hint(option)} cannot be used together with"
++                        f" {hint(options[other])}."
++                    )
++
++            for other in option.requires:
++                if other not in provided:
++                    ctx.fail(f"{hint(option)} requires {hint(options[other])}.")
++
+     def invoke(self, ctx: Context) -> t.Any:
+         """Given a context, this invokes the attached callback (if it exists)
+         in the right way.
+@@ -2712,8 +2766,19 @@ class Option(Parameter):
+                                context.
+     :param help: the help string.
+     :param hidden: hide this option from help outputs.
++    :param conflicts_with: Names of other options of the same command that
++        cannot be provided together with this option. A usage error is raised
++        if this option and one of them are both provided on the command line,
++        from the environment, or from a prompt. Defaults and default maps do
++        not count as provided.
++    :param requires: Names of other options of the same command that must be
++        provided when this option is provided. Checked the same way as
++        ``conflicts_with``.
+     :param attrs: Other command arguments described in :class:`Parameter`.
+ 
++    .. versionadded:: 8.4
++        Added the ``conflicts_with`` and ``requires`` parameters.
++
+     .. versionchanged:: 8.2
+         ``envvar`` used with ``flag_value`` will always use the ``flag_value``,
+         previously it would use the value of the environment variable.
+@@ -2755,6 +2820,8 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        conflicts_with: str | cabc.Sequence[str] | None = None,
++        requires: str | cabc.Sequence[str] | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         if help:
+@@ -2764,6 +2831,15 @@ class Option(Parameter):
+             param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+         )
+ 
++        self.conflicts_with: tuple[str, ...] = (
++            (conflicts_with,)
++            if isinstance(conflicts_with, str)
++            else tuple(conflicts_with or ())
++        )
++        self.requires: tuple[str, ...] = (
++            (requires,) if isinstance(requires, str) else tuple(requires or ())
++        )
++
+         if prompt is True:
+             if self.name is None:
+                 raise TypeError("'name' is required with 'prompt=True'.")

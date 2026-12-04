@@ -32,4 +32,4 @@ tests/test_feature_group_dispatch.py:176: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_feature_group_dispatch.py::test_r6_prefix_compared_against_normalized_names
 FAILED tests/test_feature_group_dispatch.py::test_r6_ambiguity_with_normalization_reports_typed_name
-2 failed, 16 passed in 0.15s
+2 failed, 16 passed in 0.16s

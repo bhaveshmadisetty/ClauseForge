@@ -45,9 +45,11 @@ def selftest(adapter: dict, limit: int = 3) -> dict:
         instruction = (t / "instruction.md").read_text(encoding="utf-8")
         rec = read_json(EVIDENCE / t.name / "validation.json", {})
         meta = {"clauses": rec.get("clauses", [])}
-        attempts = sorted((EVIDENCE / "_cells" / rec.get("cell", "?")).glob("attempt*"))
+        attempts = sorted((EVIDENCE / "_cells" / rec.get("cell", "?")).glob("attempt*"),
+                          key=lambda d: int(d.name.removeprefix("attempt")))
         mutants = {p.stem: p.read_text(encoding="utf-8")
-                   for p in (attempts[-1] / "mutants").glob("*.patch")} if attempts else {}
+                   for p in (attempts[-1] / "mutants").glob("*.patch")
+                   if not p.stem.startswith("CX_")} if attempts else {}
         first_mutant = next(iter(mutants.values()), None)
 
         corruptions = [

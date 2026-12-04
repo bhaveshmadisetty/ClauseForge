@@ -1,4 +1,4 @@
-.FF...................                                                   [100%]
+.FF.....................                                                 [100%]
 =================================== FAILURES ===================================
 ____________________ test_r1_surrounding_whitespace_ignored ____________________
 
@@ -26,7 +26,7 @@ tests/test_feature_param_type_rules.py:47:
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 tests/test_feature_param_type_rules.py:17: in _convert
     return click.ByteSize(**type_kwargs).convert(value, None, None)
-src/click/types.py:830: in convert
+src/click/types.py:831: in convert
     self.fail(invalid, param, ctx)
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
@@ -47,4 +47,4 @@ src/click/types.py:144: BadParameter
 =========================== short test summary info ============================
 FAILED tests/test_feature_param_type_rules.py::test_r1_surrounding_whitespace_ignored
 FAILED tests/test_feature_param_type_rules.py::test_r1_whitespace_between_number_and_unit
-2 failed, 20 passed in 0.21s
+2 failed, 22 passed in 0.32s

@@ -67,4 +67,4 @@ FAILED tests/test_feature_shell_completion.py::test_r3_argument_excludes_given_v
 FAILED tests/test_feature_shell_completion.py::test_r3_argument_excludes_several_values
 FAILED tests/test_feature_shell_completion.py::test_r3_argument_with_prefix
 FAILED tests/test_feature_shell_completion.py::test_r4_custom_items_keep_help_and_order
-4 failed, 20 passed in 0.22s
+4 failed, 20 passed in 0.21s

@@ -62,4 +62,4 @@ FAILED tests/test_feature_group_dispatch.py::test_r2_unique_prefix_invokes_comma
 FAILED tests/test_feature_group_dispatch.py::test_r2_subcommand_context_uses_full_name
 FAILED tests/test_feature_group_dispatch.py::test_r5_hidden_command_not_a_prefix_candidate
 FAILED tests/test_feature_group_dispatch.py::test_r6_prefix_compared_against_normalized_names
-4 failed, 14 passed in 0.33s
+4 failed, 14 passed in 0.18s

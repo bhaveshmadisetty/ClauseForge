@@ -1,0 +1,13 @@
+{
+  "task": "byte-size-param-type",
+  "reward": 0.9167,
+  "patch_lines": 150,
+  "f2p_passed": 22,
+  "f2p_total": 24,
+  "p2p_failed_count": 0,
+  "f2p_failed": [
+    "tests/test_feature_param_type_rules.py::test_r3_many_digit_fraction_not_rounded",
+    "tests/test_feature_param_type_rules.py::test_r3_many_digit_numbers_exact"
+  ],
+  "patch": "evidence/_cells/param-type-rules/amend1_previous_reference.patch"
+}

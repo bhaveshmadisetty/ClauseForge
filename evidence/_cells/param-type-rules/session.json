@@ -3,5 +3,6 @@
   "models": [
     "claude-opus-5-5[1m]"
   ],
-  "cost_usd": 0.7730376
+  "cost_usd": 0.7730376,
+  "session_cost": 1.4100474000000003
 }

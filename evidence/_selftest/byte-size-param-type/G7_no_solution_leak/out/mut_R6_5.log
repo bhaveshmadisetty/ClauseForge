@@ -1,17 +1,17 @@
-................F.....                                                   [100%]
+..................F.....                                                 [100%]
 =================================== FAILURES ===================================
 ___________________________ test_r6_bounds_inclusive ___________________________
 
     def test_r6_bounds_inclusive():
 >       assert _convert("1KiB", max="1KiB") == 1024
 
-tests/test_feature_param_type_rules.py:140: 
+tests/test_feature_param_type_rules.py:157: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 tests/test_feature_param_type_rules.py:17: in _convert
     return click.ByteSize(**type_kwargs).convert(value, None, None)
-src/click/types.py:841: in convert
+src/click/types.py:846: in convert
     return self._check_range(int(amount), param, ctx)
-src/click/types.py:850: in _check_range
+src/click/types.py:855: in _check_range
     self.fail(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
@@ -31,4 +31,4 @@ E       click.exceptions.BadParameter: 1024 is not in the range x<=1024.
 src/click/types.py:144: BadParameter
 =========================== short test summary info ============================
 FAILED tests/test_feature_param_type_rules.py::test_r6_bounds_inclusive - cli...
-1 failed, 21 passed in 0.16s
+1 failed, 23 passed in 0.22s

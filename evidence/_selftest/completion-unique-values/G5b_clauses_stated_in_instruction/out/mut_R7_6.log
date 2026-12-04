@@ -17,4 +17,4 @@ tests/test_feature_shell_completion.py:245: Failed
 =========================== short test summary info ============================
 FAILED tests/test_feature_shell_completion.py::test_r7_option_with_nargs_two_raises
 FAILED tests/test_feature_shell_completion.py::test_r7_argument_nargs_two_raises
-2 failed, 22 passed in 0.19s
+2 failed, 22 passed in 0.12s

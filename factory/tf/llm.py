@@ -10,13 +10,15 @@ from .core import run, which
 ALLOWED_TOOLS = "Read,Edit,Write,Glob,Grep"
 
 
-def claude(prompt: str, cwd: Path, resume: str | None = None, timeout: int = 2400) -> dict:
+def claude(prompt: str, cwd: Path, resume: str | None = None, timeout: int = 2400,
+           model: str | None = None) -> dict:
     cmd = [which("claude"), "-p", "--output-format", "json",
            "--permission-mode", "acceptEdits",
            "--allowedTools", ALLOWED_TOOLS, "--disallowedTools", "Bash,WebFetch,WebSearch",
            "--strict-mcp-config"]
-    if os.environ.get("TF_MODEL"):
-        cmd += ["--model", os.environ["TF_MODEL"]]
+    model = model or os.environ.get("TF_MODEL")
+    if model:
+        cmd += ["--model", model]
     if resume:
         cmd += ["--resume", resume]
     p = run(cmd, cwd=cwd, input=prompt, timeout=timeout)

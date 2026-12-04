@@ -81,4 +81,4 @@ FAILED tests/test_feature_shell_completion.py::test_r4_custom_string_completions
 FAILED tests/test_feature_shell_completion.py::test_r4_custom_items_keep_help_and_order
 FAILED tests/test_feature_shell_completion.py::test_r6_int_values_compared_as_strings
 FAILED tests/test_feature_shell_completion.py::test_r6_converted_value_used_not_raw_text
-4 failed, 20 passed in 0.17s
+4 failed, 20 passed in 0.22s

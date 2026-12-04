@@ -1,4 +1,4 @@
-........F.............                                                   [100%]
+........FF..............                                                 [100%]
 =================================== FAILURES ===================================
 _________________ test_r3_fractional_with_unit_not_whole_fails _________________
 
@@ -16,6 +16,26 @@ excinfo = <ExceptionInfo for raises contextmanager>
 E       Failed: DID NOT RAISE <class 'click.exceptions.BadParameter'>
 
 tests/test_feature_param_type_rules.py:21: Failed
+___________________ test_r3_many_digit_fraction_not_rounded ____________________
+
+    def test_r3_many_digit_fraction_not_rounded():
+        value = "1.00000000000000000000000000001B"
+        assert _error(value) == f"{value!r} is not a whole number of bytes."
+        value = "0.0000000000000000000000000000001KiB"
+>       assert _error(value) == f"{value!r} is not a whole number of bytes."
+
+tests/test_feature_param_type_rules.py:98: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+value = '0.0000000000000000000000000000001KiB', type_kwargs = {}
+excinfo = <ExceptionInfo for raises contextmanager>
+
+    def _error(value, **type_kwargs):
+>       with pytest.raises(click.BadParameter) as excinfo:
+E       Failed: DID NOT RAISE <class 'click.exceptions.BadParameter'>
+
+tests/test_feature_param_type_rules.py:21: Failed
 =========================== short test summary info ============================
 FAILED tests/test_feature_param_type_rules.py::test_r3_fractional_with_unit_not_whole_fails
-1 failed, 21 passed in 0.16s
+FAILED tests/test_feature_param_type_rules.py::test_r3_many_digit_fraction_not_rounded
+2 failed, 22 passed in 0.19s

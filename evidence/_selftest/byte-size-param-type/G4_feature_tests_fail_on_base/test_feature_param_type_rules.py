@@ -50,6 +50,12 @@ def test_r3_fraction_of_byte_fails():
 def test_r3_fractional_with_unit_not_whole_fails():
     assert True
 
+def test_r3_many_digit_fraction_not_rounded():
+    assert True
+
+def test_r3_many_digit_numbers_exact():
+    assert True
+
 def test_r4_unknown_unit():
     assert True
 

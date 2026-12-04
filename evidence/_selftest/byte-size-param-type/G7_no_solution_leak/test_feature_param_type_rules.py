@@ -91,6 +91,23 @@ def test_r3_fractional_with_unit_not_whole_fails():
     assert _error("0.3KiB") == "'0.3KiB' is not a whole number of bytes."
 
 
+def test_r3_many_digit_fraction_not_rounded():
+    value = "1.00000000000000000000000000001B"
+    assert _error(value) == f"{value!r} is not a whole number of bytes."
+    value = "0.0000000000000000000000000000001KiB"
+    assert _error(value) == f"{value!r} is not a whole number of bytes."
+    result = _run(["--size", "1.00000000000000000000000000001B"])
+    assert result.exit_code == 2
+    assert "is not a whole number of bytes." in result.output
+
+
+def test_r3_many_digit_numbers_exact():
+    digits = "123456789012345678901234567890123"
+    assert _convert(digits) == int(digits)
+    assert _convert(digits + "KiB") == int(digits) * 1024
+    assert _convert("1." + "0" * 40 + "TB") == 1000**4
+
+
 def test_r4_unknown_unit():
     result = _run(["--size", "10XB"])
     assert result.exit_code == 2

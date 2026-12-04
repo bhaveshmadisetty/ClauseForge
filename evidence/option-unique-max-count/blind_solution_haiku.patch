@@ -1,0 +1,83 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index d940dd8..36a708d 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2416,7 +2416,29 @@ class Parameter:
+                 return tuple(self.type(x, self, ctx) for x in value)
+ 
+         if self.multiple:
+-            return tuple(convert(x) for x in check_iter(value))
++            rv = tuple(convert(x) for x in check_iter(value))
++
++            if self.unique:
++                unique_rv: list[t.Any] = []
++
++                for item in rv:
++                    if item not in unique_rv:
++                        unique_rv.append(item)
++
++                rv = tuple(unique_rv)
++
++            if self.max_count is not None and len(rv) > self.max_count:
++                raise BadParameter(
++                    ngettext(
++                        "At most {max} value is allowed, but {len} were given.",
++                        "At most {max} values are allowed, but {len} were given.",
++                        self.max_count,
++                    ).format(max=self.max_count, len=len(rv)),
++                    ctx=ctx,
++                    param=self,
++                )
++
++            return rv
+ 
+         return convert(value)
+ 
+@@ -2705,6 +2727,12 @@ class Option(Parameter):
+                      multiple times and recorded.  This is similar to ``nargs``
+                      in how it works but supports arbitrary number of
+                      arguments.
++    :param unique: if this is set to `True` then duplicate values are removed
++                   from the collected values, keeping the first occurrence.
++                   Requires ``multiple``.
++    :param max_count: the maximum number of values that can be collected. More
++                      values than this is a usage error. Requires ``multiple``
++                      and must be at least 1.
+     :param count: this flag makes an option increment an integer.
+     :param allow_from_autoenv: if this is enabled then the value of this
+                                parameter will be pulled from an environment
+@@ -2755,6 +2783,8 @@ class Option(Parameter):
+         show_choices: bool = True,
+         show_envvar: bool = False,
+         deprecated: bool | str = False,
++        unique: bool = False,
++        max_count: int | None = None,
+         **attrs: t.Any,
+     ) -> None:
+         if help:
+@@ -2871,6 +2901,8 @@ class Option(Parameter):
+         self.show_default = show_default
+         self.show_choices = show_choices
+         self.show_envvar = show_envvar
++        self.unique = unique
++        self.max_count = max_count
+ 
+         if __debug__:
+             if deprecated and prompt:
+@@ -2879,6 +2911,16 @@ class Option(Parameter):
+             if self.nargs == -1:
+                 raise TypeError("nargs=-1 is not supported for options.")
+ 
++            if self.unique and not self.multiple:
++                raise TypeError("'unique' is only valid with 'multiple'.")
++
++            if self.max_count is not None:
++                if not self.multiple:
++                    raise TypeError("'max_count' is only valid with 'multiple'.")
++
++                if self.max_count < 1:
++                    raise ValueError("'max_count' must be at least 1.")
++
+             if not self.is_bool_flag and self.secondary_opts:
+                 raise TypeError("Secondary flag is not valid for non-boolean flag.")
+ 

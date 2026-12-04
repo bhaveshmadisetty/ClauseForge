@@ -9,4 +9,4 @@ E       ImportError: cannot import name 'ByteSize' from 'click.types' (/app/src/
 tests/test_feature_param_type_rules.py:27: ImportError
 =========================== short test summary info ============================
 FAILED tests/test_feature_param_type_rules.py::test_r1_plain_digits_are_bytes
-1 failed in 0.05s
+1 failed in 0.06s

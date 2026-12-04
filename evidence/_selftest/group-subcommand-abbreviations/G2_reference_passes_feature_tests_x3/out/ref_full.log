@@ -31,4 +31,4 @@ E        +  where True = <Group cli>.allow_abbreviations
 tests/test_feature_group_dispatch.py:28: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_feature_group_dispatch.py::test_r1_default_is_disabled - as...
-1 failed, 1453 passed, 23 skipped, 30000 deselected, 1 xfailed in 11.06s
+1 failed, 1453 passed, 23 skipped, 30000 deselected, 1 xfailed in 8.40s

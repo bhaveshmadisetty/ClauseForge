@@ -49,7 +49,10 @@ mut_total = sum(len(r.get("mutants", {})) for r in accepted)
 mut_killed = sum(sum(v == "killed" for v in r.get("mutants", {}).values()) for r in accepted)
 clauses = sum(r["stats"]["clauses"] for r in accepted)
 f2p = sum(r["stats"]["f2p"] for r in accepted)
-repairs = sum(len(r["attempts"]) - 1 for r in records)
+repairs = sum(len([a for a in r["attempts"] if not a.get("amendment")]) - 1 for r in records)
+amends = [(r, am) for r in records for am in r.get("amendments", [])]
+amend_ok = sum(am["accepted"] for _, am in amends)
+cx = {k: v for r in accepted for k, v in r.get("counterexamples", {}).items()}
 harbor_ok = sum(r.get("harbor", {}).get("nop", {}).get("reward") == 0.0 and
                 r.get("harbor", {}).get("oracle", {}).get("reward") == 1.0 for r in accepted)
 ck = J("crosskill.json", {})
@@ -59,6 +62,9 @@ blind_n = bs.get("tasks", 0)
 blind_full = bs.get("fully_solved", 0)
 blind_mean = bs.get("mean_reward", 0)
 blind_cost = sum(x.get("est_cost_usd", 0) for x in bs.get("results", []))
+bh = J("blind_solve_haiku.json", {})
+haiku_n, haiku_full = bh.get("tasks", 0), bh.get("fully_solved", 0)
+prev_grade = J("byte-size-param-type/grade_previous-reference.json", {})
 
 
 # ---------------------------------------------------------------- helpers
@@ -225,9 +231,9 @@ text(s, 0.45, 2.55, 5.4, 2.6, [
 ], size=12.5)
 box(s, 6.15, 1.5, 3.45, 3.75, TINT)
 stat(s, 6.4, 1.62, 3.0, f"{len(accepted)}/{len(records)}", "taxonomy cells → accepted tasks", NAVY)
-stat(s, 6.4, 2.82, 3.0, f"{mut_killed}/{mut_total}", "near-miss wrong implementations caught", BLUE)
+stat(s, 6.4, 2.82, 3.0, f"{mut_killed}/{mut_total}", "generator-written near-miss implementations caught", BLUE)
 stat(s, 6.4, 4.02, 3.0, f"{blind_full}/{blind_n}" if blind_n else "—",
-     "blind-solved from the instruction alone (specs complete; harder tier is next)", ORANGE)
+     f"blind-solved from the instruction alone ({haiku_full}/{haiku_n} by a smaller model)", ORANGE)
 
 # 3. Opportunity ----------------------------------------------------------
 s = S[2]
@@ -250,9 +256,10 @@ for i, (t, b) in enumerate(cols):
 box(s, 0.4, TOP + 3.0, 9.15, 0.78, TINT)
 text(s, 0.6, TOP + 3.07, 8.8, 0.66, [
     [("Honest limits:  ", {"bold": True, "color": ORANGE}),
-     ("an independent agent solved all 8 tasks from the instruction alone, so the specs are complete but the "
-      "tasks are still easy for frontier agents. Next: a calibrated difficulty axis, and a second repo (zod) "
-      "through the same adapter interface.", {})]], size=12)
+     ("a reviewer found a precision bug that had passed every gate; the factory fixed it and gate G9 proves the "
+      f"tests now catch it. Blind solvers: Opus {blind_full}/{blind_n}, Haiku {haiku_full}/{haiku_n} (it broke a "
+      "hidden repo rule). The specs are complete, but this batch is a smoke test, not an agent ranking.", {})]],
+     size=11.5)
 
 # 4. Features -------------------------------------------------------------
 s = S[3]
@@ -260,7 +267,7 @@ set_heading(heading_box(s), "List of features offered by the solution", 20)
 feats = [
     ("Taxonomy-driven variety", "8 cells = click subsystem × behaviour dimension (parsing rules, constraints, rendering, dispatch, precedence…)"),
     ("Headless generator", "Claude Code in an edit-only sandbox at the pinned commit writes spec, patch, tests, mutants"),
-    ("9 execution gates", "collect · apply · pass ×3 · no regressions · fail at base · clause coverage · mutants · no leakage · Harbor"),
+    ("10 execution gates", "collect · apply · pass ×3 · no regressions · fail at base · clause coverage · mutants · no leakage · Harbor · counterexamples"),
     ("Automatic repair loop", "Gate findings + logs go back to the same session (≤2 rounds); nothing is edited by hand"),
     ("Harbor-native packages", "task.toml with base_commit, fail_to_pass / pass_to_pass, separate tamper-proof verifier, partial reward"),
     ("Evidence & report", "Ledger of every step and cost, cross-kill matrix, gate self-test, blind solve → REPORT.md"),
@@ -304,18 +311,19 @@ s = S[5]
 set_heading(heading_box(s), "Wireframes/Mock diagrams of the proposed solution (optional)", 20)
 box(s, 0.4, TOP, 5.0, 3.85, NAVY)
 cli = ["$ python -m tf generate --jobs 4",
-       "[generate] cell=param-type-rules turns=14",
-       "[validate] cell=param-type-rules accepted=True",
-       "[validate] cell=value-source attempt=0 accepted=False",
-       "[repair]   cell=value-source attempt=1",
-       "[validate] cell=value-source attempt=2 accepted=True",
+       "[validate] value-source attempt=0 failed=G0",
+       "           (missing files -> repair)",
+       "[validate] value-source attempt=2 accepted=True",
        f"[batch_done] accepted={len(accepted)} total={len(records)}",
-       "$ python -m tf crosskill && python -m tf selftest",
-       f"caught {st.get('caught', '?')}/{st.get('total', '?')}",
-       "$ python -m tf blind && python -m tf report",
-       "wrote REPORT.md"]
-text(s, 0.6, TOP + 0.2, 4.7, 3.5, [[(l, {"font": "Courier New", "color": ORANGE if l.startswith("$") else WHITE})] for l in cli],
-     size=10.5)
+       "$ python -m tf amend --cell param-type-rules \\",
+       "    --finding-file findings/byte-size-r3...md",
+       "[validate] attempt=1 amendment=1 accepted=True",
+       "           G9 previous reference: killed",
+       "$ python -m tf grade ... previous_reference",
+       f"reward={prev_grade.get('reward', '?')}  feature tests "
+       f"{prev_grade.get('f2p_passed', '?')}/{prev_grade.get('f2p_total', '?')}"]
+text(s, 0.55, TOP + 0.15, 4.8, 3.6, [[(l, {"font": "Courier New", "color": ORANGE if l.startswith(("$", "    --")) else WHITE})] for l in cli],
+     size=9.5)
 box(s, 5.6, TOP, 4.0, 3.85, TINT)
 text(s, 5.8, TOP + 0.15, 3.6, 0.35, "REPORT.md (generated)", size=13.5, bold=True, color=BLUE)
 rows = [("Task", "F2P", "Mutants", "Harbor")]
@@ -439,13 +447,14 @@ box(s, 4.95, TOP, 4.65, 3.85, TINT)
 text(s, 5.15, TOP + 0.12, 4.3, 0.35, "Validation results (all from executed code)", size=13.5, bold=True, color=BLUE)
 res = [(f"{harbor_ok}/{len(accepted)}", "Harbor nop = 0.0 and oracle = 1.0"),
        (f"{clauses} / {f2p}", "requirement clauses / fail-to-pass tests"),
-       (f"{mut_killed}/{mut_total}", "near-miss mutants caught"),
+       (f"{mut_killed}/{mut_total}", "generator-written near-misses caught"),
        (f"{st.get('caught', 0)}/{st.get('total', 0)}", "deliberately corrupted tasks rejected"),
-       (f"{blind_full}/{blind_n}" if blind_n else "—", "blind-solved from instruction.md alone"),
+       (f"{blind_full}/{blind_n} · {haiku_full}/{haiku_n}", "blind-solved by Opus · Haiku (instruction only)"),
        (f"{ck.get('pairs_fully_solved_by_other', 0)}/{ck.get('pairs', 0)}", "task pairs where one solution passes another's tests"),
-       (str(repairs), "repair rounds used (logged, no manual edits)")]
+       (str(repairs), "retries after incomplete generations (missing files)"),
+       (f"{amend_ok}/{len(amends)}", "external finding fixed by the factory (G9 passed)")]
 for i, (v, l) in enumerate(res):
-    y = TOP + 0.58 + i * 0.45
+    y = TOP + 0.55 + i * 0.41
     text(s, 5.15, y, 1.15, 0.4, v, size=15, bold=True, color=ORANGE if i == 4 else NAVY)
     text(s, 6.35, y + 0.05, 3.15, 0.4, l, size=10.5)
 

@@ -1,4 +1,4 @@
-....FFF.F......FF....F                                                   [100%]
+....FFF.F.F......FF....F                                                 [100%]
 =================================== FAILURES ===================================
 _____________________________ test_r2_binary_units _____________________________
 
@@ -43,6 +43,17 @@ excinfo = <ExceptionInfo for raises contextmanager>
 E       Failed: DID NOT RAISE <class 'click.exceptions.BadParameter'>
 
 tests/test_feature_param_type_rules.py:21: Failed
+_______________________ test_r3_many_digit_numbers_exact _______________________
+
+    def test_r3_many_digit_numbers_exact():
+        digits = "123456789012345678901234567890123"
+        assert _convert(digits) == int(digits)
+>       assert _convert(digits + "KiB") == int(digits) * 1024
+E       AssertionError: assert 123456789012345678901234567890123000 == (123456789012345678901234567890123 * 1024)
+E        +  where 123456789012345678901234567890123000 = _convert(('123456789012345678901234567890123' + 'KiB'))
+E        +  and   123456789012345678901234567890123 = int('123456789012345678901234567890123')
+
+tests/test_feature_param_type_rules.py:107: AssertionError
 ___________________________ test_r6_max_string_bound ___________________________
 
     def test_r6_max_string_bound():
@@ -52,7 +63,7 @@ ___________________________ test_r6_max_string_bound ___________________________
 E       assert '2000 is not in the range x<=1024.' in "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--size': 2000 is not in the range x<=1000.\n"
 E        +  where "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n\nError: Invalid value for '--size': 2000 is not in the range x<=1000.\n" = <Result SystemExit(2)>.output
 
-tests/test_feature_param_type_rules.py:136: AssertionError
+tests/test_feature_param_type_rules.py:153: AssertionError
 ___________________________ test_r6_bounds_inclusive ___________________________
 
     def test_r6_bounds_inclusive():
@@ -60,7 +71,7 @@ ___________________________ test_r6_bounds_inclusive ___________________________
 E       AssertionError: assert 1000 == 1024
 E        +  where 1000 = _convert('1KiB', max='1KiB')
 
-tests/test_feature_param_type_rules.py:140: AssertionError
+tests/test_feature_param_type_rules.py:157: AssertionError
 ______________________________ test_r7_info_dict _______________________________
 
     def test_r7_info_dict():
@@ -77,13 +88,14 @@ E         Differing items:
 E         {'min': 1000} != {'min': 1024}
 E         Use -v to get more diff
 
-tests/test_feature_param_type_rules.py:180: AssertionError
+tests/test_feature_param_type_rules.py:197: AssertionError
 =========================== short test summary info ============================
 FAILED tests/test_feature_param_type_rules.py::test_r2_binary_units - Asserti...
 FAILED tests/test_feature_param_type_rules.py::test_r2_units_case_insensitive
 FAILED tests/test_feature_param_type_rules.py::test_r3_fractional_whole_results
 FAILED tests/test_feature_param_type_rules.py::test_r3_fractional_with_unit_not_whole_fails
+FAILED tests/test_feature_param_type_rules.py::test_r3_many_digit_numbers_exact
 FAILED tests/test_feature_param_type_rules.py::test_r6_max_string_bound - ass...
 FAILED tests/test_feature_param_type_rules.py::test_r6_bounds_inclusive - Ass...
 FAILED tests/test_feature_param_type_rules.py::test_r7_info_dict - AssertionE...
-7 failed, 15 passed in 0.12s
+8 failed, 16 passed in 0.25s

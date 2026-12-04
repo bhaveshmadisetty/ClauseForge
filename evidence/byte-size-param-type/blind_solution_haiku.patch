@@ -1,0 +1,151 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index fa485a0..2760180 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -51,6 +51,7 @@ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
++from .types import ByteSize as ByteSize
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
+diff --git a/src/click/types.py b/src/click/types.py
+index e71c1c2..8582bf6 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -3,10 +3,12 @@ from __future__ import annotations
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+ from datetime import datetime
++from fractions import Fraction
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -1057,6 +1059,121 @@ class Path(ParamType):
+         return [CompletionItem(incomplete, type=type)]
+ 
+ 
++class ByteSize(ParamType):
++    """Parse a human-readable size such as ``10MB`` or ``1.5 GiB`` into an
++    exact number of bytes, returned as an :class:`int`.
++
++    A number without a unit, or with the unit ``B``, is a number of bytes.
++    Units are case-insensitive. ``K``, ``M``, ``G``, and ``T`` (with or
++    without ``B``) are powers of 1000, and ``KiB``, ``MiB``, ``GiB``, and
++    ``TiB`` are powers of 1024. The result must be a whole number of bytes.
++
++    :param min: The smallest allowed size, inclusive. An :class:`int` number
++        of bytes, or a size string such as ``"1KiB"``.
++    :param max: The largest allowed size, inclusive. An :class:`int` number
++        of bytes, or a size string such as ``"1KiB"``.
++
++    .. versionadded:: 8.4
++    """
++
++    name = "byte size"
++
++    _pattern: t.ClassVar[re.Pattern[str]] = re.compile(
++        r"\s*(?P<number>[0-9]+(?:\.[0-9]+)?)\s*(?P<unit>[A-Za-z]*)\s*"
++    )
++    _units: t.ClassVar[dict[str, int]] = {
++        "": 1,
++        "b": 1,
++        "k": 1000,
++        "kb": 1000,
++        "m": 1000**2,
++        "mb": 1000**2,
++        "g": 1000**3,
++        "gb": 1000**3,
++        "t": 1000**4,
++        "tb": 1000**4,
++        "kib": 1024,
++        "mib": 1024**2,
++        "gib": 1024**3,
++        "tib": 1024**4,
++    }
++
++    def __init__(
++        self,
++        min: int | str | None = None,
++        max: int | str | None = None,
++    ) -> None:
++        self.min = None if min is None else self._to_bytes(min, None, None)
++        self.max = None if max is None else self._to_bytes(max, None, None)
++
++    def to_info_dict(self) -> dict[str, t.Any]:
++        info_dict = super().to_info_dict()
++        info_dict.update(min=self.min, max=self.max)
++        return info_dict
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
++        return "SIZE"
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> t.Any:
++        rv = self._to_bytes(value, param, ctx)
++
++        if (self.min is not None and rv < self.min) or (
++            self.max is not None and rv > self.max
++        ):
++            self.fail(
++                _("{value} is not in the range {range}.").format(
++                    value=rv, range=self._describe_range()
++                ),
++                param,
++                ctx,
++            )
++
++        return rv
++
++    def _to_bytes(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> int:
++        """Convert a value to a number of bytes without checking the
++        bounds.
++        """
++        if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
++            return int(value)
++
++        match = self._pattern.fullmatch(value) if isinstance(value, str) else None
++
++        if match is None or match["unit"].lower() not in self._units:
++            self.fail(
++                _("{value!r} is not a valid byte size.").format(value=value),
++                param,
++                ctx,
++            )
++
++        # Fraction keeps the arithmetic exact regardless of how many digits
++        # the number has.
++        size = Fraction(match["number"]) * self._units[match["unit"].lower()]
++
++        if size.denominator != 1:
++            self.fail(
++                _("{value!r} is not a whole number of bytes.").format(value=value),
++                param,
++                ctx,
++            )
++
++        return size.numerator
++
++    def _describe_range(self) -> str:
++        """Describe the bounds in the same form as the number range types."""
++        if self.min is None:
++            return f"x<={self.max}"
++
++        if self.max is None:
++            return f"x>={self.min}"
++
++        return f"{self.min}<=x<={self.max}"
++
++
+ class Tuple(CompositeParamType):
+     """The default behavior of Click is to apply a type on a value directly.
+     This works well in most cases, except for when `nargs` is set to a fixed

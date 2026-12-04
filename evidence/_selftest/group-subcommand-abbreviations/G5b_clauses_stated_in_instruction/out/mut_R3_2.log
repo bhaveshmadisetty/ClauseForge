@@ -49,4 +49,4 @@ tests/test_feature_group_dispatch.py:114: AssertionError
 FAILED tests/test_feature_group_dispatch.py::test_r3_exact_match_beats_longer_prefix_match
 FAILED tests/test_feature_group_dispatch.py::test_r3_hidden_command_reachable_by_exact_name
 FAILED tests/test_feature_group_dispatch.py::test_r3_normalized_exact_match_beats_prefix_match
-3 failed, 15 passed in 0.25s
+3 failed, 15 passed in 0.29s

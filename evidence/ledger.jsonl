@@ -77,3 +77,41 @@
 {"ts": "2026-12-03T18:28:10", "event": "blind_solve", "task": "option-conflicts-with-requires", "reward": 1.0, "f2p": "25/25"}
 {"ts": "2026-12-03T18:29:48", "event": "blind_solve", "task": "option-unique-max-count", "reward": 1.0, "f2p": "22/22"}
 {"ts": "2026-12-03T18:29:49", "event": "blind_solve", "task": "result-check-exit-code", "reward": 1.0, "f2p": "20/20"}
+{"ts": "2026-12-04T10:46:21", "event": "amend", "cell": "param-type-rules", "amendment": 1, "session_cost_usd": 1.4100474000000003, "turns": 8, "is_error": false}
+{"ts": "2026-12-04T10:47:11", "event": "validate", "cell": "param-type-rules", "attempt": 1, "accepted": true, "failed": [], "amendment": 1}
+{"ts": "2026-12-04T10:49:00", "event": "blind_solve", "task": "group-subcommand-abbreviations", "solver": "haiku", "reward": 1.0, "f2p": "18/18"}
+{"ts": "2026-12-04T10:49:36", "event": "blind_solve", "task": "completion-unique-values", "solver": "haiku", "reward": 1.0, "f2p": "24/24"}
+{"ts": "2026-12-04T10:50:16", "event": "amend_done", "cell": "param-type-rules", "amendment": 1, "accepted": true, "cost_usd": 0.637}
+{"ts": "2026-12-04T10:51:52", "event": "blind_solve", "task": "inherit-parent-param-value", "solver": "haiku", "reward": 1.0, "f2p": "22/22"}
+{"ts": "2026-12-04T10:52:17", "event": "blind_solve", "task": "option-conflicts-with-requires", "solver": "haiku", "reward": 1.0, "f2p": "25/25"}
+{"ts": "2026-12-04T10:53:35", "event": "blind_solve", "task": "byte-size-param-type", "solver": "default", "reward": 1.0, "f2p": "24/24"}
+{"ts": "2026-12-04T10:54:09", "event": "blind_solve", "task": "option-help-group-sections", "solver": "haiku", "reward": 1.0, "f2p": "20/20"}
+{"ts": "2026-12-04T10:54:22", "event": "crosskill_row", "task": "byte-size-param-type", "max_pass_by_other": 0.0}
+{"ts": "2026-12-04T10:54:24", "event": "blind_solve", "task": "option-unique-max-count", "solver": "haiku", "reward": 1.0, "f2p": "22/22"}
+{"ts": "2026-12-04T10:55:09", "event": "crosskill_row", "task": "completion-unique-values", "max_pass_by_other": 0.0}
+{"ts": "2026-12-04T10:55:52", "event": "blind_solve", "task": "result-check-exit-code", "solver": "haiku", "reward": 1.0, "f2p": "20/20"}
+{"ts": "2026-12-04T10:56:12", "event": "crosskill_row", "task": "group-subcommand-abbreviations", "max_pass_by_other": 0.0}
+{"ts": "2026-12-04T10:56:52", "event": "crosskill_row", "task": "inherit-parent-param-value", "max_pass_by_other": 0.0}
+{"ts": "2026-12-04T10:57:36", "event": "crosskill_row", "task": "option-conflicts-with-requires", "max_pass_by_other": 0.0}
+{"ts": "2026-12-04T10:58:19", "event": "crosskill_row", "task": "option-help-group-sections", "max_pass_by_other": 0.0}
+{"ts": "2026-12-04T10:58:59", "event": "crosskill_row", "task": "option-unique-max-count", "max_pass_by_other": 0.0}
+{"ts": "2026-12-04T10:59:31", "event": "crosskill_row", "task": "result-check-exit-code", "max_pass_by_other": 0.0}
+{"ts": "2026-12-04T11:02:00", "event": "blind_solve", "task": "byte-size-param-type", "solver": "haiku", "reward": 0.0, "f2p": "24/24"}
+{"ts": "2026-12-04T11:02:32", "event": "selftest", "task": "byte-size-param-type", "corruption": "hollow tests (every body = assert True)", "caught": true}
+{"ts": "2026-12-04T11:03:04", "event": "selftest", "task": "byte-size-param-type", "corruption": "weak suite (only first test kept)", "caught": true}
+{"ts": "2026-12-04T11:03:28", "event": "selftest", "task": "byte-size-param-type", "corruption": "wrong reference (a near-miss mutant shipped as the solution)", "caught": true}
+{"ts": "2026-12-04T11:03:49", "event": "selftest", "task": "byte-size-param-type", "corruption": "reference silently changes existing behaviour", "caught": true}
+{"ts": "2026-12-04T11:04:15", "event": "selftest", "task": "byte-size-param-type", "corruption": "solution diff pasted into instruction", "caught": true}
+{"ts": "2026-12-04T11:04:43", "event": "selftest", "task": "byte-size-param-type", "corruption": "clause R1 deleted from instruction", "caught": true}
+{"ts": "2026-12-04T11:05:12", "event": "selftest", "task": "completion-unique-values", "corruption": "hollow tests (every body = assert True)", "caught": true}
+{"ts": "2026-12-04T11:05:36", "event": "selftest", "task": "completion-unique-values", "corruption": "weak suite (only first test kept)", "caught": true}
+{"ts": "2026-12-04T11:05:58", "event": "selftest", "task": "completion-unique-values", "corruption": "wrong reference (a near-miss mutant shipped as the solution)", "caught": true}
+{"ts": "2026-12-04T11:06:25", "event": "selftest", "task": "completion-unique-values", "corruption": "reference silently changes existing behaviour", "caught": true}
+{"ts": "2026-12-04T11:07:02", "event": "selftest", "task": "completion-unique-values", "corruption": "solution diff pasted into instruction", "caught": true}
+{"ts": "2026-12-04T11:07:30", "event": "selftest", "task": "completion-unique-values", "corruption": "clause R1 deleted from instruction", "caught": true}
+{"ts": "2026-12-04T11:07:57", "event": "selftest", "task": "group-subcommand-abbreviations", "corruption": "hollow tests (every body = assert True)", "caught": true}
+{"ts": "2026-12-04T11:08:24", "event": "selftest", "task": "group-subcommand-abbreviations", "corruption": "weak suite (only first test kept)", "caught": true}
+{"ts": "2026-12-04T11:08:47", "event": "selftest", "task": "group-subcommand-abbreviations", "corruption": "wrong reference (a near-miss mutant shipped as the solution)", "caught": true}
+{"ts": "2026-12-04T11:09:16", "event": "selftest", "task": "group-subcommand-abbreviations", "corruption": "reference silently changes existing behaviour", "caught": true}
+{"ts": "2026-12-04T11:09:48", "event": "selftest", "task": "group-subcommand-abbreviations", "corruption": "solution diff pasted into instruction", "caught": true}
+{"ts": "2026-12-04T11:10:23", "event": "selftest", "task": "group-subcommand-abbreviations", "corruption": "clause R1 deleted from instruction", "caught": true}

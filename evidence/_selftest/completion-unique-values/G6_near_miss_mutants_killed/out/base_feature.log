@@ -11,4 +11,4 @@ E       AttributeError: 'Option' object has no attribute 'complete_unique'
 tests/test_feature_shell_completion.py:52: AttributeError
 =========================== short test summary info ============================
 FAILED tests/test_feature_shell_completion.py::test_r1_default_is_false - Att...
-1 failed in 0.09s
+1 failed in 0.08s
