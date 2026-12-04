@@ -1,6 +1,6 @@
 {
-  "tasks": 8,
-  "pairs": 56,
+  "tasks": 9,
+  "pairs": 72,
   "pairs_fully_solved_by_other": 0,
   "max_cross_pass_rate": 0.0,
   "matrix": {
@@ -8,6 +8,7 @@
       "completion-unique-values": 0.0,
       "group-subcommand-abbreviations": 0.0,
       "inherit-parent-param-value": 0.0,
+      "int-set-param-type": 0.0,
       "option-conflicts-with-requires": 0.0,
       "option-help-group-sections": 0.0,
       "option-unique-max-count": 0.0,
@@ -17,6 +18,7 @@
       "byte-size-param-type": 0.0,
       "group-subcommand-abbreviations": 0.0,
       "inherit-parent-param-value": 0.0,
+      "int-set-param-type": 0.0,
       "option-conflicts-with-requires": 0.0,
       "option-help-group-sections": 0.0,
       "option-unique-max-count": 0.0,
@@ -26,6 +28,7 @@
       "byte-size-param-type": 0.0,
       "completion-unique-values": 0.0,
       "inherit-parent-param-value": 0.0,
+      "int-set-param-type": 0.0,
       "option-conflicts-with-requires": 0.0,
       "option-help-group-sections": 0.0,
       "option-unique-max-count": 0.0,
@@ -35,6 +38,17 @@
       "byte-size-param-type": 0.0,
       "completion-unique-values": 0.0,
       "group-subcommand-abbreviations": 0.0,
+      "int-set-param-type": 0.0,
+      "option-conflicts-with-requires": 0.0,
+      "option-help-group-sections": 0.0,
+      "option-unique-max-count": 0.0,
+      "result-check-exit-code": 0.0
+    },
+    "int-set-param-type": {
+      "byte-size-param-type": 0.0,
+      "completion-unique-values": 0.0,
+      "group-subcommand-abbreviations": 0.0,
+      "inherit-parent-param-value": 0.0,
       "option-conflicts-with-requires": 0.0,
       "option-help-group-sections": 0.0,
       "option-unique-max-count": 0.0,
@@ -45,6 +59,7 @@
       "completion-unique-values": 0.0,
       "group-subcommand-abbreviations": 0.0,
       "inherit-parent-param-value": 0.0,
+      "int-set-param-type": 0.0,
       "option-help-group-sections": 0.0,
       "option-unique-max-count": 0.0,
       "result-check-exit-code": 0.0
@@ -54,6 +69,7 @@
       "completion-unique-values": 0.0,
       "group-subcommand-abbreviations": 0.0,
       "inherit-parent-param-value": 0.0,
+      "int-set-param-type": 0.0,
       "option-conflicts-with-requires": 0.0,
       "option-unique-max-count": 0.0,
       "result-check-exit-code": 0.0
@@ -63,6 +79,7 @@
       "completion-unique-values": 0.0,
       "group-subcommand-abbreviations": 0.0,
       "inherit-parent-param-value": 0.0,
+      "int-set-param-type": 0.0,
       "option-conflicts-with-requires": 0.0,
       "option-help-group-sections": 0.0,
       "result-check-exit-code": 0.0
@@ -72,6 +89,7 @@
       "completion-unique-values": 0.0,
       "group-subcommand-abbreviations": 0.0,
       "inherit-parent-param-value": 0.0,
+      "int-set-param-type": 0.0,
       "option-conflicts-with-requires": 0.0,
       "option-help-group-sections": 0.0,
       "option-unique-max-count": 0.0

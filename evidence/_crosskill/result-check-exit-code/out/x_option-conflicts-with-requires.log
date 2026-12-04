@@ -200,4 +200,4 @@ FAILED tests/test_feature_testing_runner.py::test_r6_newline_only_output_is_empt
 FAILED tests/test_feature_testing_runner.py::test_r7_bool_rejected_even_if_equal
 FAILED tests/test_feature_testing_runner.py::test_r7_false_rejected_on_success
 FAILED tests/test_feature_testing_runner.py::test_r7_string_rejected - Attrib...
-20 failed in 0.28s
+20 failed in 0.22s

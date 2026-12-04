@@ -8,6 +8,7 @@ x_byte-size-param-type exit=1
 x_completion-unique-values exit=1
 x_group-subcommand-abbreviations exit=1
 x_inherit-parent-param-value exit=1
+x_int-set-param-type exit=1
 x_option-conflicts-with-requires exit=1
 x_option-unique-max-count exit=1
 x_result-check-exit-code exit=1

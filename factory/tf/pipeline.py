@@ -14,20 +14,44 @@ def test_file_for(cell: dict) -> str:
     return f"test_feature_{cell['id'].replace('-', '_')}.py"
 
 
-def run_cell(adapter: dict, cell: dict, run_harbor: bool = True, reuse: bool = False) -> dict:
+def cell_key(cell: dict, variant: int = 1) -> str:
+    """Evidence/worktree key: the cell id for the first sample, `<cell>--v<n>` for further samples."""
+    return cell["id"] if variant == 1 else f"{cell['id']}--v{variant}"
+
+
+def avoid_list(cell: dict) -> str:
+    """Features already shipped, so a new sample must differ in rule, not just in name."""
+    rows = []
+    for v in sorted(EVIDENCE.glob("*/validation.json")):
+        r = read_json(v, {})
+        if not r.get("slug") or not (TASKS / r["slug"]).exists():
+            continue
+        same = " (SAME cell as yours)" if r.get("cell") == cell["id"] else ""
+        clauses = "; ".join(c.get("text", "") for c in r.get("clauses", []))
+        rows.append(f"- `{r['slug']}`{same}: {clauses}")
+    if not rows:
+        return ""
+    return ("## Already generated (do not repeat)\n"
+            "These tasks already exist. Your feature must require a DIFFERENT rule or behaviour from every one of "
+            "them, especially those in your cell: renaming an API or changing units/wording does not count. "
+            "Do not reuse their slugs.\n" + "\n".join(rows) + "\n\n")
+
+
+def run_cell(adapter: dict, cell: dict, run_harbor: bool = True, reuse: bool = False, variant: int = 1) -> dict:
     cid = cell["id"]
+    key = cell_key(cell, variant)
     test_file = test_file_for(cell)
-    ev = EVIDENCE / "_cells" / cid
-    wt = WORK / "gen" / cid
+    ev = EVIDENCE / "_cells" / key
+    wt = WORK / "gen" / key
     reuse = reuse and (wt / "_task" / "meta.json").exists()
     if not reuse:
-        wt = fresh_worktree(adapter, cid)
+        wt = fresh_worktree(adapter, key)
     prompt = (PROMPTS / "generate.md").read_text().format(
         repo=adapter["name"], base_commit=adapter["base_commit"], base_ref=adapter["base_ref"],
         repo_context=adapter["repo_context"], cell_id=cid, area=cell["area"],
         dimension=cell["dimension"], direction=cell["direction"],
         difficulty=cell.get("difficulty", "medium"), source_dirs=", ".join(adapter["source_dirs"]),
-        test_file=test_file)
+        test_file=test_file, avoid=avoid_list(cell) if variant > 1 else "")
 
     cost, models, attempts = 0.0, set(), []
     if reuse:  # re-validate an existing generation (no LLM call)
@@ -54,12 +78,12 @@ def run_cell(adapter: dict, cell: dict, run_harbor: bool = True, reuse: bool = F
     verdict = validate_and_repair(adapter, cell, wt, ev, state, attempts, first_attempt=0)
     cost, models = state["cost"], state["models"]
 
-    record = {"cell": cid, "accepted": verdict["accepted"], "attempts": attempts,
+    record = {"cell": cid, "variant": variant, "evidence_key": key, "accepted": verdict["accepted"], "attempts": attempts,
               "llm_cost_usd": round(cost, 4), "models": sorted(models)}
     if verdict["accepted"]:
         _ship(adapter, cell, wt, verdict, record, run_harbor)
     write_json(ev / "record.json", record)
-    log_event("cell_done", cell=cid, accepted=record["accepted"], slug=record.get("slug"),
+    log_event("cell_done", cell=key, accepted=record["accepted"], slug=record.get("slug"),
               cost_usd=record["llm_cost_usd"])
     return record
 
@@ -67,6 +91,9 @@ def run_cell(adapter: dict, cell: dict, run_harbor: bool = True, reuse: bool = F
 def _ship(adapter: dict, cell: dict, wt, verdict: dict, record: dict, run_harbor: bool) -> None:
     """Package an accepted generation as a Harbor task and run the Harbor nop/oracle gate (G8)."""
     meta = read_json(wt / "_task" / "meta.json", {})
+    owner = read_json(EVIDENCE / meta["slug"] / "validation.json", {})
+    if owner and owner.get("evidence_key", owner.get("cell")) != record.get("evidence_key", record["cell"]):
+        raise RuntimeError(f"slug {meta['slug']!r} already belongs to another task; refusing to overwrite it")
     task_dir = package(adapter, cell, wt, verdict["patch"], test_file_for(cell), verdict, meta,
                        record["models"], amendments=len(record.get("amendments", [])))
     record.update(slug=meta["slug"], task_dir=str(task_dir.relative_to(task_dir.parents[1])),

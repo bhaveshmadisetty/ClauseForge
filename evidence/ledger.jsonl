@@ -115,3 +115,19 @@
 {"ts": "2026-12-04T11:09:16", "event": "selftest", "task": "group-subcommand-abbreviations", "corruption": "reference silently changes existing behaviour", "caught": true}
 {"ts": "2026-12-04T11:09:48", "event": "selftest", "task": "group-subcommand-abbreviations", "corruption": "solution diff pasted into instruction", "caught": true}
 {"ts": "2026-12-04T11:10:23", "event": "selftest", "task": "group-subcommand-abbreviations", "corruption": "clause R1 deleted from instruction", "caught": true}
+{"ts": "2026-12-04T13:44:00", "event": "batch_start", "repo": "click", "cells": ["param-type-rules"]}
+{"ts": "2026-12-04T13:46:47", "event": "generate", "cell": "param-type-rules", "cost_usd": 0.8628307999999999, "turns": 19, "seconds": 160.9, "is_error": false}
+{"ts": "2026-12-04T13:47:21", "event": "validate", "cell": "param-type-rules", "attempt": 0, "accepted": true, "failed": []}
+{"ts": "2026-12-04T13:49:17", "event": "cell_done", "cell": "param-type-rules--v2", "accepted": true, "slug": "int-set-param-type", "cost_usd": 0.8628}
+{"ts": "2026-12-04T13:49:17", "event": "batch_done", "accepted": 1, "total": 1}
+{"ts": "2026-12-04T13:51:20", "event": "blind_solve", "task": "int-set-param-type", "solver": "default", "reward": 1.0, "f2p": "29/29"}
+{"ts": "2026-12-04T13:53:16", "event": "blind_solve", "task": "int-set-param-type", "solver": "haiku", "reward": 1.0, "f2p": "29/29"}
+{"ts": "2026-12-04T13:53:51", "event": "crosskill_row", "task": "byte-size-param-type", "max_pass_by_other": 0.0}
+{"ts": "2026-12-04T13:54:34", "event": "crosskill_row", "task": "completion-unique-values", "max_pass_by_other": 0.0}
+{"ts": "2026-12-04T13:55:15", "event": "crosskill_row", "task": "group-subcommand-abbreviations", "max_pass_by_other": 0.0}
+{"ts": "2026-12-04T13:55:57", "event": "crosskill_row", "task": "inherit-parent-param-value", "max_pass_by_other": 0.0}
+{"ts": "2026-12-04T13:56:35", "event": "crosskill_row", "task": "int-set-param-type", "max_pass_by_other": 0.0}
+{"ts": "2026-12-04T13:57:21", "event": "crosskill_row", "task": "option-conflicts-with-requires", "max_pass_by_other": 0.0}
+{"ts": "2026-12-04T13:58:02", "event": "crosskill_row", "task": "option-help-group-sections", "max_pass_by_other": 0.0}
+{"ts": "2026-12-04T13:58:51", "event": "crosskill_row", "task": "option-unique-max-count", "max_pass_by_other": 0.0}
+{"ts": "2026-12-04T13:59:31", "event": "crosskill_row", "task": "result-check-exit-code", "max_pass_by_other": 0.0}

@@ -1,8 +1,8 @@
 {
   "solver": "haiku",
-  "tasks": 8,
-  "mean_reward": 0.875,
-  "fully_solved": 7,
+  "tasks": 9,
+  "mean_reward": 0.889,
+  "fully_solved": 8,
   "results": [
     {
       "task": "byte-size-param-type",
@@ -67,6 +67,22 @@
       "turns": 20,
       "llm_is_error": false,
       "est_cost_usd": 0.019995820000000004
+    },
+    {
+      "task": "int-set-param-type",
+      "reward": 1.0,
+      "patch_lines": 145,
+      "f2p_passed": 29,
+      "f2p_total": 29,
+      "p2p_failed_count": 0,
+      "f2p_failed": [],
+      "solver": "haiku",
+      "models": [
+        "claude-haiku-5-5"
+      ],
+      "turns": 14,
+      "llm_is_error": false,
+      "est_cost_usd": 0.017909720000000004
     },
     {
       "task": "option-conflicts-with-requires",

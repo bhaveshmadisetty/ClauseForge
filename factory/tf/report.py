@@ -50,7 +50,7 @@ def report() -> None:
             failed = [g for g, ok in a["gates"].items() if not ok] or ["-"]
             finding = "; ".join(a["findings"])[:300].replace("|", "\\|").replace("\n", " ") or "-"
             tag = f" (amendment {a['amendment']})" if a.get("amendment") else ""
-            L.append(f"| {r['cell']} | {a['attempt']}{tag} | {', '.join(failed)} | {finding} |")
+            L.append(f"| {r.get('evidence_key', r['cell'])} | {a['attempt']}{tag} | {', '.join(failed)} | {finding} |")
         if r.get("error"):
             L.append(f"| {r['cell']} | - | pipeline error | {r['error'][:200]} |")
 
@@ -92,7 +92,7 @@ def report() -> None:
         L += ["## Blind solve (independent implementations from instruction.md only)", "",
               "Each solver is a fresh Claude Code session with no tests, no reference and no ability to run code. "
               "Harbor's verifier grades its patch with the task's real reward rule. A full score shows the "
-              "instruction is sufficient; it does not by itself show that a task separates strong agents.", "",
+              "instruction was enough for that solver; it does not by itself show that a task separates strong agents.", "",
               "| Task | " + " | ".join(f"{n}: reward (feature tests)" for n in names) + " |",
               "|---" * (len(names) + 1) + "|"]
         for t in sorted({t for d in by.values() for t in d}):

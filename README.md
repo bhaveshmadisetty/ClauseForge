@@ -4,7 +4,10 @@
 (`c06d2d0a6aee6bcc50bd8257be2a4a592f4e75d0`) · task interface: **Harbor 0.25**
 
 ClauseForge turns a repository + a *variation taxonomy* into **Harbor task packages** for feature
-development, and refuses to ship any package it cannot prove valid by executing code.
+development. It ships a package only after executed checks pass: the reference passes every feature and
+regression test, the feature tests fail without it, and they reject one deliberately wrong implementation
+per clause. Those checks are strong but not complete: an external reviewer still found a precision case they
+missed (see the amendment below).
 
 ```
 taxonomy cell ──► generator (Claude Code, headless, edit-only sandbox at the pinned commit)
@@ -23,16 +26,16 @@ taxonomy cell ──► generator (Claude Code, headless, edit-only sandbox at t
 
 | Metric | Value |
 |---|---|
-| Taxonomy cells run → tasks accepted | **8 → 8** (3 cells retried after incomplete generations with missing files, 4 rounds in total) |
-| Harbor `nop` / `oracle` reward | **0.0 / 1.0 on all 8** |
-| Requirement clauses / fail-to-pass tests | 55 clauses / 175 tests (all clauses covered) |
+| Generation runs → tasks accepted | **9 → 9**: one run for each of the 8 cells, plus a second sample of `param-type-rules` (3 runs retried after incomplete generations with missing files, 4 rounds in total) |
+| Harbor `nop` / `oracle` reward | **0.0 / 1.0 on all 9** |
+| Requirement clauses / fail-to-pass tests | 62 clauses / 204 tests (all clauses covered) |
 | Regression tests protected per task | 1,436 (full click suite) |
-| Generator-written near-miss implementations caught | **55 / 55** (one per clause; *not* a completeness proof, see amendment) |
+| Generator-written near-miss implementations caught | **62 / 62** (one per clause; *not* a completeness proof, see amendment) |
 | External finding after the batch | **1** (ByteSize precision): fixed by the factory; G9 shows the old reference now fails (reward 0.92) |
-| Cross-kill: pairs where another task's solution passes ≥1 of a task's feature tests | 0 / 56 (shows no duplicates; see note) |
+| Cross-kill: pairs where another task's solution passes ≥1 of a task's feature tests | 0 / 72 (shows no duplicates; see note) |
 | Gate self-test: deliberate corruptions caught by the intended gate | **18 / 18** |
-| Blind solve, instruction.md only, graded by Harbor | **Opus 8 / 8**; **Haiku 7 / 8** (failed one hidden repo rule; see below) |
-| LLM cost (API-equivalent estimate; run on a Claude subscription, $0 out of pocket) | $7.14 generation (≈ $0.89 per accepted task) + $0.64 amendment |
+| Blind solve, instruction.md only, graded by Harbor | **Opus 9 / 9**; **Haiku 8 / 9**: 17 of 18 attempts earned full reward, and every attempt passed all feature tests; the one 0.0 was a regression |
+| LLM cost (API-equivalent estimate; run on a Claude subscription, $0 out of pocket) | $8.00 generation (≈ $0.89 per accepted task) + $0.64 amendment |
 
 * **Sample outputs:** [`tasks/`](tasks) — every accepted package, ready for `harbor run`.
 * **Validation evidence:** [`REPORT.md`](REPORT.md) (generated) and raw logs/results in [`evidence/`](evidence).
@@ -54,6 +57,14 @@ clone as well.
 
 **Manual fixes: none.** No task, test, reference patch or evidence file was edited by hand. All 4 repair rounds
 were automatic (see the gate log in REPORT.md).
+
+**Within-cell variation.** A cell can be sampled again with `tf generate --cells <cell> --variant 2`. The new
+sample's prompt lists every existing task's clauses and asks for a different rule, not a renamed copy. The second
+`param-type-rules` sample produced `int-set-param-type`. `click.IntSet` parses `"9,1-3,2"` into a sorted,
+de-duplicated tuple, rejects descending ranges, and specifies which error wins when several apply. ByteSize, from
+the same cell, is about unit scaling and exact arithmetic. The new task was accepted on the first attempt (29
+feature tests, 7/7 near-misses, Harbor 0.0 / 1.0). One extra sample is evidence, not a statistic: other cells
+have one sample each.
 
 **One post-batch amendment, disclosed.** After the batch, an external review found an input that the accepted
 `byte-size-param-type` reference got wrong, although every gate had passed. R3 requires exact whole-byte
@@ -145,7 +156,7 @@ Batch-level evidence:
 * **Blind solve** (`tf blind`, `--solver haiku --model claude-haiku-5-5` for a second solver): a fresh Claude
   session gets only `instruction.md` and a clean checkout, never the tests or reference, and cannot run code.
   It implements the feature, and Harbor's verifier grades the patch. This checks that the instruction alone is
-  enough, and it gives a first difficulty signal. Opus solved 8/8 and Haiku 7/8. On ByteSize, Haiku passed all
+  enough, and it gives a first difficulty signal. Opus solved 9/9 and Haiku 8/9. On ByteSize, Haiku passed all
   24 feature tests but scored 0.0, because a module-level `from fractions import Fraction` broke click's
   existing `test_light_imports`. The regression suite enforced an unwritten repo rule that the reference
   respected (it imports `Decimal` inside the function). An agent that can run the test suite would see the
@@ -191,13 +202,14 @@ LLM cost per task is logged in `evidence/ledger.jsonl` and summarised in REPORT.
 
 * The generator writes the reference, tests and mutants in one session, so it can make one consistent
   misunderstanding in all three. The blind solve (`tf blind`) partly addresses this: a fresh session saw only
-  instruction.md and solved 8/8. We audited its transcripts (it read only files in its own worktree), and its
+  instruction.md and solved 8/8 of the first batch. We audited its transcripts (it read only files in its own worktree), and its
   patches are independent implementations (17–80% line overlap with the reference, mostly signatures and the
   error strings the spec fixes). But both blind solvers (Opus and Haiku) are the same model family as the
   generator, so they may share the generator's reading of an ambiguous clause. A solver from another vendor would
   be a stronger check. We had no budget for one.
-* **The tasks are not hard for a frontier agent.** Opus 8/8 and Haiku 7/8 show the specs are complete and
-  achievable. They also mean this batch is a feature-development smoke test, not a way to rank strong agents. The
+* **The tasks are not hard for a frontier agent.** Across 18 blind attempts (Opus and Haiku, one run each), 17
+  earned full reward and both solvers passed every feature test, so the instructions were enough to implement
+  from. That also means this batch is a feature-development smoke test, not a way to rank strong agents. The
   one difference came from a regression rule, not from the feature itself. Difficulty needs its own taxonomy axis
   (multi-module features, larger changes, hint levels) calibrated against solve rates. That is the most important next step.
 * In this batch, every repair round was triggered by G0 (a generation that stopped early without writing its

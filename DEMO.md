@@ -23,16 +23,22 @@ Record your screen with OBS or the Xbox Game Bar (Win+Alt+R) and upload it to Yo
    python -m tf grade tasks/byte-size-param-type evidence/byte-size-param-type/blind_solution.patch --label blind
    ```
    The old reference now scores 0.92 and fails the two precision tests. The blind solver's exact-integer patch
-   scores 1.0. Say: "A reviewer found it. The factory fixed it, and a new gate proves the tests now catch it."
+   scores 1.0. Say: "All our checks passed and a reviewer still found this. The factory fixed it, and gate G9 now
+   requires the old reference to fail."
 2. **(20 s) Problem.** Show the README's top diagram. Say: "AI coding benchmarks need fresh, valid feature
-   tasks. ClauseForge generates them for pallets/click and proves each one valid by running code."
+   tasks. ClauseForge generates them for pallets/click and ships one only after executed checks pass:
+   all 9 references passed, and the tests rejected 62 near-misses the generator wrote. Those checks are strong,
+   not complete, as the ByteSize case showed."
 3. **(25 s) Inputs.** Show `factory/repos/click/adapter.yaml` (pinned commit 8.3.3, full 40-char SHA) and
    `factory/taxonomy.yaml` (8 behaviour dimensions). Say: "Only the adapter is repo-specific; the taxonomy
    drives the variation."
-4. **(60 s) Run the pipeline live on one cell:**
+4. **(60 s) Run the pipeline live: a new sample from an existing cell** (in the `demo-run` clone):
    ```bash
-   python -m tf generate --cells multi-value --jobs 1
+   python -m tf generate --cells multi-value --variant 2 --jobs 1
    ```
+   Then put its `instruction.md` beside the committed `tasks/option-unique-max-count/instruction.md` (same
+   cell) and ask whether the rule is genuinely different. The committed example of this is ByteSize vs IntSet
+   (`param-type-rules`).
    Explain the log lines: generate → validate (gates G0–G7) → repair if needed → Harbor nop/oracle (G8).
    Generation takes about 3–8 min, so speed up that stretch in editing. If the new task gets
    rejected on camera, keep it: rejection shows the gates working.
@@ -41,17 +47,18 @@ Record your screen with OBS or the Xbox Game Bar (Win+Alt+R) and upload it to Yo
    - `tests/test_feature_*.py`: tests named `test_r3_…`
    - `task.toml`: `base_commit` and `post_batch_amendments = 1`
    - `tests/fail_to_pass.json`
-6. **(30 s) Harbor proof**, using the organisers' exact commands:
+6. **(30 s) Harbor check**, using the organisers' exact commands:
    ```bash
    harbor run -p tasks/byte-size-param-type -a nop    -k 1 -o jobs/demo-nop    --no-delete -y
    harbor run -p tasks/byte-size-param-type -a oracle -k 1 -o jobs/demo-oracle --no-delete -y
    ```
    Show reward 0.0 for nop and 1.0 for oracle.
 7. **(45 s) Evidence.** Open REPORT.md and walk through:
-   - the accepted tasks table. Call the 55/55 "near-misses the generator wrote", not proof of correctness.
+   - the accepted tasks table. Call the 62/62 "near-misses the generator wrote", not proof of correctness.
    - the amendment section and G9
    - the blind solve table with both solvers
    - the gate self-test, 18/18
-8. **(20 s) Limitations and close.** Say: "Both blind solvers solved nearly everything, so these specs are
-   complete, but this batch won't rank strong agents. Use it as a feature-development smoke test. The next step
-   is a calibrated difficulty axis." End on the repo URL.
+8. **(20 s) Limitations and close.** Say: "Across 18 blind attempts, every one passed all feature tests, and
+   17 earned full reward. The one zero broke an existing click guarantee. So use this batch as a test of 'add a
+   feature without breaking anything', not as a ranking of strong agents. A calibrated difficulty axis is next."
+   End on the repo URL.

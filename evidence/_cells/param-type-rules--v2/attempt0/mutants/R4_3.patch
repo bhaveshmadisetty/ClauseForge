@@ -1,0 +1,135 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index fa485a0..bb752c8 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -58,6 +58,7 @@ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+ from .types import INT as INT
+ from .types import IntRange as IntRange
++from .types import IntSet as IntSet
+ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
+diff --git a/src/click/types.py b/src/click/types.py
+index e71c1c2..917b5d2 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -658,6 +658,118 @@ class FloatRange(_NumberRangeBase, FloatParamType):
+         raise RuntimeError("Clamping is not supported for open bounds.")
+ 
+ 
++class IntSet(ParamType):
++    """Parse a comma separated list of non-negative integers and
++    inclusive ranges, such as ``0-3,8,10-11``, into a sorted tuple of
++    unique integers. Whitespace is allowed around each item and around
++    the ``-`` of a range.
++
++    An ``int`` or an iterable of ``int`` values is also accepted and is
++    normalized the same way.
++
++    :param min: The minimum allowed value (inclusive).
++    :param max: The maximum allowed value (inclusive).
++
++    .. versionadded:: 8.4
++    """
++
++    name = "integer set"
++
++    def __init__(self, min: int | None = None, max: int | None = None) -> None:
++        self.min = min
++        self.max = max
++
++    def to_info_dict(self) -> dict[str, t.Any]:
++        info_dict = super().to_info_dict()
++        info_dict.update(min=self.min, max=self.max)
++        return info_dict
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
++        return "INTSET"
++
++    def _describe_range(self) -> str:
++        if self.min is None:
++            return f"x<={self.max}"
++
++        if self.max is None:
++            return f"x>={self.min}"
++
++        return f"{self.min}<=x<={self.max}"
++
++    def _parse(self, value: str) -> list[tuple[int, int]] | None:
++        import re
++
++        items = []
++
++        for item in value.split(","):
++            match = re.fullmatch(r"\s*([0-9]+)\s*(?:-\s*([0-9]+)\s*)?", item)
++
++            if match is None:
++                return None
++
++            start = int(match.group(1))
++            end = start if match.group(2) is None else int(match.group(2))
++            items.append((start, end))
++
++        return items
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> t.Any:
++        invalid = _("{value!r} is not a valid integer set.").format(value=value)
++
++        if isinstance(value, str):
++            items = self._parse(value)
++
++            if items is None:
++                self.fail(invalid, param, ctx)
++
++            numbers: list[int] = []
++
++            for start, end in items:
++                if start > end + 1:
++                    self.fail(
++                        _("{start}-{end} is a descending range.").format(
++                            start=start, end=end
++                        ),
++                        param,
++                        ctx,
++                    )
++
++                numbers.extend(range(start, end + 1))
++        elif isinstance(value, int) and not isinstance(value, bool):
++            numbers = [value]
++        else:
++            try:
++                numbers = list(value)
++            except TypeError:
++                self.fail(invalid, param, ctx)
++
++            if not all(
++                isinstance(n, int) and not isinstance(n, bool) for n in numbers
++            ):
++                self.fail(invalid, param, ctx)
++
++        rv = tuple(sorted(set(numbers)))
++
++        for n in rv:
++            if (self.min is not None and n < self.min) or (
++                self.max is not None and n > self.max
++            ):
++                self.fail(
++                    _("{value} is not in the range {range}.").format(
++                        value=n, range=self._describe_range()
++                    ),
++                    param,
++                    ctx,
++                )
++
++        return rv
++
++    def __repr__(self) -> str:
++        return "IntSet"
++
++
+ class BoolParamType(ParamType):
+     name = "boolean"
+ 

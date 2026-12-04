@@ -1,0 +1,137 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index fa485a0..bb752c8 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -58,6 +58,7 @@ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+ from .types import INT as INT
+ from .types import IntRange as IntRange
++from .types import IntSet as IntSet
+ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
+diff --git a/src/click/types.py b/src/click/types.py
+index e71c1c2..e543b86 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -3,6 +3,7 @@ from __future__ import annotations
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -658,6 +659,112 @@ class FloatRange(_NumberRangeBase, FloatParamType):
+         raise RuntimeError("Clamping is not supported for open bounds.")
+ 
+ 
++class IntSet(ParamType):
++    """Parse a comma-separated list of non-negative integers and
++    inclusive ranges, such as ``0-3,8``, into a sorted tuple of unique
++    integers.
++
++    If ``min`` or ``max`` are not passed, any value is accepted in that
++    direction. Both boundaries are included in the accepted range.
++
++    Values that are already an ``int`` or an iterable of ``int`` are
++    accepted as well.
++
++    .. versionadded:: 8.3
++    """
++
++    name = "integer set"
++
++    _item_re = re.compile(r"\s*([0-9]+)\s*(?:-\s*([0-9]+)\s*)?")
++
++    def __init__(self, min: int | None = None, max: int | None = None) -> None:
++        self.min = min
++        self.max = max
++
++    def to_info_dict(self) -> dict[str, t.Any]:
++        info_dict = super().to_info_dict()
++        info_dict.update(min=self.min, max=self.max)
++        return info_dict
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
++        return "INTSET"
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> t.Any:
++        invalid_message = _("{value!r} is not a valid integer set.").format(
++            value=value
++        )
++
++        if isinstance(value, str):
++            ranges: list[tuple[int, int]] = []
++
++            for item in value.split(","):
++                match = self._item_re.fullmatch(item)
++
++                if match is None:
++                    self.fail(invalid_message, param, ctx)
++
++                start = int(match.group(1))
++                end = start if match.group(2) is None else int(match.group(2))
++                ranges.append((start, end))
++
++            numbers: set[int] = set()
++
++            for start, end in ranges:
++                if start > end:
++                    self.fail(
++                        _("{start}-{end} is a descending range.").format(
++                            start=start, end=end
++                        ),
++                        param,
++                        ctx,
++                    )
++
++                numbers.update(range(start, end + 1))
++        elif isinstance(value, int):
++            numbers = {int(value)}
++        else:
++            try:
++                items = list(value)
++            except TypeError:
++                self.fail(invalid_message, param, ctx)
++
++            if not all(isinstance(item, int) for item in items):
++                self.fail(invalid_message, param, ctx)
++
++            numbers = {int(item) for item in items}
++
++        rv = tuple(sorted(numbers))
++
++        for n in rv:
++            if (self.min is not None and n < self.min) or (
++                self.max is not None and n > self.max
++            ):
++                self.fail(
++                    _("{value} is not in the range {range}.").format(
++                        value=n, range=self._describe_range()
++                    ),
++                    param,
++                    ctx,
++                )
++
++        return rv
++
++    def _describe_range(self) -> str:
++        """Describe the range for use in error messages."""
++        if self.min is None:
++            return f"x<={self.max}"
++
++        if self.max is None:
++            return f"x>={self.min}"
++
++        return f"{self.min}<=x<={self.max}"
++
++    def __repr__(self) -> str:
++        return "IntSet"
++
++
+ class BoolParamType(ParamType):
+     name = "boolean"
+ 

@@ -22,7 +22,7 @@ src/click/decorators.py:346: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7ea168d361b0>
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7432a35262a0>
 param_decls = ('files',), required = False
 attrs = {'complete_unique': True, 'nargs': -1}
 
@@ -60,7 +60,7 @@ tests/test_feature_shell_completion.py:25: in _tag_cli
     click.Option(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7ea168b2e270>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7432a331de50>
 param_decls = ['--tag'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
@@ -109,7 +109,7 @@ tests/test_feature_shell_completion.py:39: in _files_cli
     click.Argument(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7ea168d354c0>
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7432a3525a00>
 param_decls = ['files'], required = False
 attrs = {'complete_unique': False, 'nargs': -1, 'type': Choice(['x', 'y', 'z'])}
 
@@ -147,7 +147,7 @@ tests/test_feature_shell_completion.py:25: in _tag_cli
     click.Option(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7ea168d34980>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7432a3524d70>
 param_decls = ['--tag'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
@@ -196,7 +196,7 @@ tests/test_feature_shell_completion.py:25: in _tag_cli
     click.Option(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7ea168b2f4a0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7432a331f5f0>
 param_decls = ['--tag'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
@@ -245,7 +245,7 @@ tests/test_feature_shell_completion.py:25: in _tag_cli
     click.Option(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7ea168b2c980>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7432a331cdd0>
 param_decls = ['--tag'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
@@ -294,7 +294,7 @@ tests/test_feature_shell_completion.py:25: in _tag_cli
     click.Option(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7ea168b2e300>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7432a331e570>
 param_decls = ['--tag'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
@@ -343,7 +343,7 @@ tests/test_feature_shell_completion.py:39: in _files_cli
     click.Argument(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7ea168cb16a0>
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7432a34a0080>
 param_decls = ['files'], required = False
 attrs = {'complete_unique': True, 'nargs': -1, 'type': Choice(['x', 'y', 'z'])}
 
@@ -381,7 +381,7 @@ tests/test_feature_shell_completion.py:39: in _files_cli
     click.Argument(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7ea168b2e300>
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7432a331e360>
 param_decls = ['files'], required = False
 attrs = {'complete_unique': True, 'nargs': -1, 'type': Choice(['x', 'y', 'z'])}
 
@@ -419,7 +419,7 @@ tests/test_feature_shell_completion.py:39: in _files_cli
     click.Argument(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7ea168b2e330>
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7432a331d4c0>
 param_decls = ['files'], required = False
 attrs = {'complete_unique': True, 'nargs': -1, 'type': Choice(['x', 'y', 'z'])}
 
@@ -467,13 +467,13 @@ ______________________ test_r4_custom_string_completions _______________________
 tests/test_feature_shell_completion.py:129: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7ea168d34e60>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7432a3524740>
 param_decls = ['--name'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
 allow_from_autoenv = True, type = None, help = None, hidden = False
 show_choices = True, show_envvar = False, deprecated = False
-attrs = {'complete_unique': True, 'shell_complete': <function test_r4_custom_string_completions.<locals>.complete at 0x7ea168b4ac00>}
+attrs = {'complete_unique': True, 'shell_complete': <function test_r4_custom_string_completions.<locals>.complete at 0x7432a333ac00>}
 
     def __init__(
         self,
@@ -527,9 +527,9 @@ ___________________ test_r4_custom_items_keep_help_and_order ___________________
 tests/test_feature_shell_completion.py:151: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7ea168d35070>
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7432a3524c80>
 param_decls = ['names'], required = False
-attrs = {'complete_unique': True, 'nargs': -1, 'shell_complete': <function test_r4_custom_items_keep_help_and_order.<locals>.complete at 0x7ea168b4b1a0>}
+attrs = {'complete_unique': True, 'nargs': -1, 'shell_complete': <function test_r4_custom_items_keep_help_and_order.<locals>.complete at 0x7432a333b1a0>}
 
     def __init__(
         self,
@@ -565,7 +565,7 @@ tests/test_feature_shell_completion.py:25: in _tag_cli
     click.Option(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7ea168b32120>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7432a3321eb0>
 param_decls = ['--tag'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
@@ -614,7 +614,7 @@ tests/test_feature_shell_completion.py:25: in _tag_cli
     click.Option(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7ea168b31e50>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7432a3321190>
 param_decls = ['--tag'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
@@ -654,7 +654,7 @@ E       TypeError: Parameter.__init__() got an unexpected keyword argument 'comp
 src/click/core.py:2763: TypeError
 ______________________ test_r5_envvar_values_not_excluded ______________________
 
-monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7ea168d34cb0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7432a3525a30>
 
     def test_r5_envvar_values_not_excluded(monkeypatch):
         monkeypatch.setenv("CU_TEST_TAGS", "a b")
@@ -666,7 +666,7 @@ tests/test_feature_shell_completion.py:25: in _tag_cli
     click.Option(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7ea168d36330>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7432a3524e00>
 param_decls = ['--tag'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
@@ -715,13 +715,13 @@ tests/test_feature_shell_completion.py:190: in _int_cli
     click.Option(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7ea168b2d3d0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7432a331d130>
 param_decls = ['--n'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
 allow_from_autoenv = True, type = <class 'int'>, help = None, hidden = False
 show_choices = True, show_envvar = False, deprecated = False
-attrs = {'complete_unique': True, 'shell_complete': <function _int_cli.<locals>.complete at 0x7ea168b4b6a0>}
+attrs = {'complete_unique': True, 'shell_complete': <function _int_cli.<locals>.complete at 0x7432a333b6a0>}
 
     def __init__(
         self,
@@ -764,13 +764,13 @@ tests/test_feature_shell_completion.py:190: in _int_cli
     click.Option(
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7ea168b2ce60>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7432a331cb90>
 param_decls = ['--n'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
 allow_from_autoenv = True, type = <class 'int'>, help = None, hidden = False
 show_choices = True, show_envvar = False, deprecated = False
-attrs = {'complete_unique': True, 'shell_complete': <function _int_cli.<locals>.complete at 0x7ea168b4b2e0>}
+attrs = {'complete_unique': True, 'shell_complete': <function _int_cli.<locals>.complete at 0x7432a333b2e0>}
 
     def __init__(
         self,
@@ -820,7 +820,7 @@ _______________________ test_r6_case_insensitive_choice ________________________
 tests/test_feature_shell_completion.py:215: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7ea168b33b60>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7432a33238f0>
 param_decls = ['--color'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
@@ -867,7 +867,7 @@ ____________________ test_r7_option_without_multiple_raises ____________________
 tests/test_feature_shell_completion.py:231: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7ea168b32cf0>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7432a3322cf0>
 param_decls = ['--x'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -924,7 +924,7 @@ _____________________ test_r7_option_with_nargs_two_raises _____________________
 tests/test_feature_shell_completion.py:236: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7ea168b32b10>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7432a3323110>
 param_decls = ['--x'], show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -981,7 +981,7 @@ ______________________ test_r7_argument_nargs_one_raises _______________________
 tests/test_feature_shell_completion.py:241: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7ea168b2e8d0>
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7432a331e1b0>
 param_decls = ['x'], required = True, attrs = {'complete_unique': True}
 
     def __init__(
@@ -1026,7 +1026,7 @@ ______________________ test_r7_argument_nargs_two_raises _______________________
 tests/test_feature_shell_completion.py:246: 
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7ea168d29ca0>
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x7432a35248c0>
 param_decls = ['x'], required = True
 attrs = {'complete_unique': True, 'nargs': 2}
 
@@ -1077,7 +1077,7 @@ src/click/decorators.py:374: in decorator
     _param_memo(f, cls(param_decls, **attrs))
 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7ea168b30950>
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x7432a33213a0>
 param_decls = ('--x',), show_default = None, prompt = False
 confirmation_prompt = False, prompt_required = True, hide_input = False
 is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
@@ -1150,4 +1150,4 @@ FAILED tests/test_feature_shell_completion.py::test_r7_option_with_nargs_two_rai
 FAILED tests/test_feature_shell_completion.py::test_r7_argument_nargs_one_raises
 FAILED tests/test_feature_shell_completion.py::test_r7_argument_nargs_two_raises
 FAILED tests/test_feature_shell_completion.py::test_r7_decorator_raises - Ass...
-24 failed in 1.65s
+24 failed in 1.12s

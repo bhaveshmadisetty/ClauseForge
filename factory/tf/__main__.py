@@ -1,6 +1,6 @@
 """ClauseForge CLI.
 
-  python -m tf generate [--repo click] [--cells a,b] [--jobs 4] [--no-harbor]
+  python -m tf generate [--repo click] [--cells a,b] [--jobs 4] [--no-harbor] [--variant 2]
   python -m tf harbor   <task_dir>...         # re-run Harbor nop/oracle gate
   python -m tf crosskill [--repo click]       # behavioural-distinctness matrix across accepted tasks
   python -m tf selftest [--limit 3]           # corrupt accepted tasks on purpose; gates must reject them
@@ -26,6 +26,8 @@ def main(argv=None):
     g.add_argument("--cells", default=""); g.add_argument("--jobs", type=int, default=3)
     g.add_argument("--no-harbor", action="store_true")
     g.add_argument("--reuse", action="store_true", help="re-validate existing generations without calling the LLM")
+    g.add_argument("--variant", type=int, default=1,
+                   help="draw sample N from each cell (N>1 is told every existing task, and must differ from them)")
     h = sub.add_parser("harbor"); h.add_argument("tasks", nargs="+")
     x = sub.add_parser("crosskill"); x.add_argument("--repo", default="click")
     sub.add_parser("report")
@@ -52,7 +54,7 @@ def main(argv=None):
 
         def safe(cell):
             try:
-                return run_cell(adapter, cell, run_harbor=not a.no_harbor, reuse=a.reuse)
+                return run_cell(adapter, cell, run_harbor=not a.no_harbor, reuse=a.reuse, variant=a.variant)
             except Exception as e:  # one bad cell must not kill the batch
                 log_event("cell_error", cell=cell["id"], error=str(e)[:500])
                 return {"cell": cell["id"], "accepted": False, "error": str(e)[:500]}

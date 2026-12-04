@@ -50,6 +50,7 @@ mut_killed = sum(sum(v == "killed" for v in r.get("mutants", {}).values()) for r
 clauses = sum(r["stats"]["clauses"] for r in accepted)
 f2p = sum(r["stats"]["f2p"] for r in accepted)
 repairs = sum(len([a for a in r["attempts"] if not a.get("amendment")]) - 1 for r in records)
+first = [r for r in records if r.get("variant", 1) == 1]
 amends = [(r, am) for r in records for am in r.get("amendments", [])]
 amend_ok = sum(am["accepted"] for _, am in amends)
 cx = {k: v for r in accepted for k, v in r.get("counterexamples", {}).items()}
@@ -222,7 +223,7 @@ text(s, 0.45, 1.5, 5.4, 1.0,
      [[("ClauseForge", {"bold": True, "color": NAVY}),
        (" turns a repository and a variation taxonomy into ", {}),
        ("Harbor feature-development tasks", {"bold": True}),
-       (" for evaluating AI coding agents, and ships only tasks it can prove valid by running code.", {})]],
+       (" for evaluating AI coding agents, and ships a task only after executed checks pass.", {})]],
      size=15)
 text(s, 0.45, 2.55, 5.4, 2.6, [
     [("1  ", {"bold": True, "color": ORANGE}), ("Claude Code invents a feature that does not exist in click and writes a spec with numbered clauses R1..Rn, a reference patch, clause-tagged tests and one near-miss wrong implementation per clause.", {})],
@@ -230,7 +231,8 @@ text(s, 0.45, 2.55, 5.4, 2.6, [
     [("3  ", {"bold": True, "color": ORANGE}), ("Accepted tasks are packaged for Harbor 0.25 and must score nop = 0, oracle = 1.", {})],
 ], size=12.5)
 box(s, 6.15, 1.5, 3.45, 3.75, TINT)
-stat(s, 6.4, 1.62, 3.0, f"{len(accepted)}/{len(records)}", "taxonomy cells → accepted tasks", NAVY)
+stat(s, 6.4, 1.62, 3.0, f"{len(accepted)}/{len(records)}",
+     f"generation runs → accepted tasks ({len({r['cell'] for r in records})} cells, one sampled twice)", NAVY)
 stat(s, 6.4, 2.82, 3.0, f"{mut_killed}/{mut_total}", "generator-written near-miss implementations caught", BLUE)
 stat(s, 6.4, 4.02, 3.0, f"{blind_full}/{blind_n}" if blind_n else "—",
      f"blind-solved from the instruction alone ({haiku_full}/{haiku_n} by a smaller model)", ORANGE)
@@ -241,7 +243,7 @@ set_heading(heading_box(s), "Opportunity", 20)
 cols = [
     ("How is it different?",
      "Existing benchmarks mine past commits (SWE-bench, SWE-smith) and risk contamination. ClauseForge invents "
-     "features that do not exist upstream and proves every task by execution, including that its tests catch "
+     "features that do not exist upstream and checks every task by execution, including that its tests catch "
      "wrong implementations, not only missing ones."),
     ("How does it solve the problem?",
      "One command runs taxonomy → generate → validate → repair → package → Harbor. Every task pins its base "
@@ -256,16 +258,16 @@ for i, (t, b) in enumerate(cols):
 box(s, 0.4, TOP + 3.0, 9.15, 0.78, TINT)
 text(s, 0.6, TOP + 3.07, 8.8, 0.66, [
     [("Honest limits:  ", {"bold": True, "color": ORANGE}),
-     ("a reviewer found a precision bug that had passed every gate; the factory fixed it and gate G9 proves the "
+     ("a reviewer found a precision bug that had passed every gate; the factory fixed it and gate G9 shows the "
       f"tests now catch it. Blind solvers: Opus {blind_full}/{blind_n}, Haiku {haiku_full}/{haiku_n} (it broke a "
-      "hidden repo rule). The specs are complete, but this batch is a smoke test, not an agent ranking.", {})]],
+      "hidden repo rule). Use this batch as a feature-plus-no-regression smoke test, not an agent ranking.", {})]],
      size=11.5)
 
 # 4. Features -------------------------------------------------------------
 s = S[3]
 set_heading(heading_box(s), "List of features offered by the solution", 20)
 feats = [
-    ("Taxonomy-driven variety", "8 cells = click subsystem × behaviour dimension (parsing rules, constraints, rendering, dispatch, precedence…)"),
+    ("Taxonomy-driven variety", "8 cells = click subsystem × behaviour dimension. A 2nd sample of one cell is told every existing task: it gave IntSet (ranges, dedup), not another ByteSize"),
     ("Headless generator", "Claude Code in an edit-only sandbox at the pinned commit writes spec, patch, tests, mutants"),
     ("10 execution gates", "collect · apply · pass ×3 · no regressions · fail at base · clause coverage · mutants · no leakage · Harbor · counterexamples"),
     ("Automatic repair loop", "Gate findings + logs go back to the same session (≤2 rounds); nothing is edited by hand"),
@@ -304,7 +306,7 @@ text(s, 0.4, 4.15, 9.2, 1.1, [
       "blind solve (independent agent sees only instruction.md) · report.", {})],
     [("Use case: ", {"bold": True, "color": NAVY}),
      ("an evaluation team points the factory at a repo, runs one command, and gets fresh, contamination-resistant tasks "
-      "with proof of validity.", {})]], size=12)
+      "with executed validation evidence for each one.", {})]], size=12)
 
 # 6. Wireframes: the CLI + report as they really look ----------------------
 s = S[5]
@@ -314,7 +316,7 @@ cli = ["$ python -m tf generate --jobs 4",
        "[validate] value-source attempt=0 failed=G0",
        "           (missing files -> repair)",
        "[validate] value-source attempt=2 accepted=True",
-       f"[batch_done] accepted={len(accepted)} total={len(records)}",
+       f"[batch_done] accepted={len(first)} total={len(first)}",
        "$ python -m tf amend --cell param-type-rules \\",
        "    --finding-file findings/byte-size-r3...md",
        "[validate] attempt=1 amendment=1 accepted=True",
@@ -324,27 +326,29 @@ cli = ["$ python -m tf generate --jobs 4",
        f"{prev_grade.get('f2p_passed', '?')}/{prev_grade.get('f2p_total', '?')}"]
 text(s, 0.55, TOP + 0.15, 4.8, 3.6, [[(l, {"font": "Courier New", "color": ORANGE if l.startswith(("$", "    --")) else WHITE})] for l in cli],
      size=9.5)
-box(s, 5.6, TOP, 4.0, 3.85, TINT)
-text(s, 5.8, TOP + 0.15, 3.6, 0.35, "REPORT.md (generated)", size=13.5, bold=True, color=BLUE)
-rows = [("Task", "F2P", "Mutants", "Harbor")]
-for r in accepted:
-    m = r.get("mutants", {})
-    h = r.get("harbor", {})
-    rows.append((r["slug"], str(r["stats"]["f2p"]), f"{sum(v == 'killed' for v in m.values())}/{len(m)}",
-                 f"{h.get('nop', {}).get('reward', '?'):g} / {h.get('oracle', {}).get('reward', '?'):g}"))
-tbl = s.shapes.add_table(len(rows), 4, Inches(5.8), Inches(TOP + 0.55), Inches(3.6), Inches(3.15)).table
-for ci, cw in enumerate((2.2, 0.35, 0.55, 0.5)):
-    tbl.columns[ci].width = Inches(cw)
-for ri, row in enumerate(rows):
-    for ci, val in enumerate(row):
-        cell = tbl.cell(ri, ci)
-        cell.text = val
-        cell.margin_left = cell.margin_right = Inches(0.04)
-        f = cell.text_frame.paragraphs[0].runs[0].font
-        f.size, f.name, f.bold = Pt(8.5), FONT, ri == 0
-        f.color.rgb = WHITE if ri == 0 else INK
-        cell.fill.solid()
-        cell.fill.fore_color.rgb = BLUE if ri == 0 else WHITE
+# right: the two ByteSize grades side by side, and what each tells a maintainer
+hz = J("byte-size-param-type/blind_solve_haiku.json", {})
+text(s, 5.6, TOP - 0.02, 4.0, 0.32, "One task, two failing patches, two lessons", size=13, bold=True, color=NAVY)
+grades = [
+    ("Old reference (pre-amendment)", f"{prev_grade.get('reward', 0):.2f}",
+     f"{prev_grade.get('f2p_passed', '?')}/{prev_grade.get('f2p_total', '?')} feature tests · "
+     f"{prev_grade.get('p2p_failed_count', 0)} regressions",
+     "Rounds 1.00000000000000000000000000001B to 1 byte. Lesson: the feature is wrong on an edge "
+     "case the spec names (exact arithmetic).", WARM, ORANGE),
+    ("Haiku blind solve", f"{hz.get('reward', 0):.2f}",
+     f"{hz.get('f2p_passed', '?')}/{hz.get('f2p_total', '?')} feature tests · "
+     f"{hz.get('p2p_failed_count', 0)} regression",
+     "Passes every feature test, but a top-level import broke click's test_light_imports. Lesson: "
+     "it breaks an existing guarantee, so it is not mergeable.", TINT, BLUE),
+]
+for k, (title, reward, counts, lesson, fill, col) in enumerate(grades):
+    y = TOP + 0.38 + k * 1.75
+    box(s, 5.6, y, 4.0, 1.62, fill)
+    text(s, 5.78, y + 0.1, 2.6, 0.3, title, size=12, bold=True, color=col)
+    text(s, 8.3, y + 0.02, 1.2, 0.5, reward, size=24, bold=True, color=NAVY, align=PP_ALIGN.RIGHT)
+    text(s, 5.78, y + 0.42, 3.7, 0.28, counts, size=10, color=MUTED)
+    text(s, 5.78, y + 0.72, 3.7, 0.85, lesson, size=10.5)
+
 
 # 7. Architecture -----------------------------------------------------------
 s = S[6]
@@ -375,7 +379,7 @@ text(s, cols_x[1] + cw + 0.04, 2.48, 0.3, 0.25, "fix", size=9, color=ORANGE, bol
 text(s, 0.4, 3.3, 2.1, 1.9, [
     [("Output", {"bold": True, "color": NAVY, "size": 13})],
     "tasks/<slug>/ — Harbor package",
-    "evidence/<slug>/ — proof",
+    "evidence/<slug>/ — gate results",
     "REPORT.md — summary"], size=11)
 text(s, 0.4, 4.6, 9.2, 0.6, "Repo-specific code lives only in the adapter + Dockerfile template; generation, gates, packaging "
      "and reporting are repo-agnostic.", size=11.5, color=MUTED)

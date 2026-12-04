@@ -9,7 +9,7 @@ You are in a checkout of the `{repo}` repository at commit {base_commit} (releas
 - Direction: {direction}
 - Target difficulty: {difficulty}
 
-Invent ONE realistic, useful feature in this area that does NOT already exist in this checkout
+{avoid}Invent ONE realistic, useful feature in this area that does NOT already exist in this checkout
 (grep the source to make sure) and is not a bug fix. A maintainer should find it plausible.
 It must be implementable in roughly 40-200 changed lines of library code.
 

@@ -1,0 +1,145 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index fa485a0..bb752c8 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -58,6 +58,7 @@ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+ from .types import INT as INT
+ from .types import IntRange as IntRange
++from .types import IntSet as IntSet
+ from .types import ParamType as ParamType
+ from .types import Path as Path
+ from .types import STRING as STRING
+diff --git a/src/click/types.py b/src/click/types.py
+index e71c1c2..4a57519 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -3,6 +3,7 @@ from __future__ import annotations
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -607,6 +608,120 @@ class IntRange(_NumberRangeBase, IntParamType):
+         return bound + dir
+ 
+ 
++class IntSet(ParamType):
++    """Parse a comma-separated list of non-negative integers and ranges,
++    such as ``0-3,8``, into a sorted tuple of unique integers.
++
++    Each item is either a number ``N`` or an inclusive range ``A-B``.
++    Whitespace around items and around the ``-`` of a range is ignored.
++    Ranges where the start is greater than the end are rejected.
++
++    If ``min`` or ``max`` are not passed, any value is accepted in that
++    direction. Both bounds are inclusive.
++
++    .. versionadded:: 8.4
++    """
++
++    name = "integer set"
++
++    def __init__(self, min: int | None = None, max: int | None = None) -> None:
++        self.min = min
++        self.max = max
++
++    def to_info_dict(self) -> dict[str, t.Any]:
++        info_dict = super().to_info_dict()
++        info_dict.update(min=self.min, max=self.max)
++        return info_dict
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
++        return "INTSET"
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> tuple[int, ...]:
++        if isinstance(value, int):
++            numbers = {value}
++        elif isinstance(value, str):
++            numbers = self._parse_str(value, param, ctx)
++        else:
++            try:
++                items = list(value)
++            except TypeError:
++                self._fail_invalid(value, param, ctx)
++
++            if not all(isinstance(item, int) for item in items):
++                self._fail_invalid(value, param, ctx)
++
++            numbers = set(items)
++
++        rv = tuple(sorted(numbers))
++        out_of_range = [
++            n
++            for n in rv
++            if (self.min is not None and n < self.min)
++            or (self.max is not None and n > self.max)
++        ]
++
++        if out_of_range:
++            if self.max is None:
++                range_desc = f"x>={self.min}"
++            elif self.min is None:
++                range_desc = f"x<={self.max}"
++            else:
++                range_desc = f"{self.min}<=x<={self.max}"
++
++            self.fail(
++                _("{n} is not in the range {range}.").format(
++                    n=out_of_range[0], range=range_desc
++                ),
++                param,
++                ctx,
++            )
++
++        return rv
++
++    def _parse_str(
++        self, value: str, param: Parameter | None, ctx: Context | None
++    ) -> set[int]:
++        items = [item.strip() for item in value.split(",")]
++
++        if not all(re.fullmatch(r"[0-9]+(?:\s*-\s*[0-9]+)?", item) for item in items):
++            self._fail_invalid(value, param, ctx)
++
++        ranges: list[tuple[int, int]] = []
++
++        for item in items:
++            start, sep, end = item.partition("-")
++            start_n = int(start)
++            ranges.append((start_n, int(end) if sep else start_n))
++
++        for start_n, end_n in ranges:
++            if start_n > end_n:
++                self.fail(
++                    _("{start}-{end} is a descending range.").format(
++                        start=start_n, end=end_n
++                    ),
++                    param,
++                    ctx,
++                )
++
++        numbers: set[int] = set()
++
++        for start_n, end_n in ranges:
++            numbers.update(range(start_n, end_n + 1))
++
++        return numbers
++
++    def _fail_invalid(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> t.NoReturn:
++        self.fail(
++            _("{value!r} is not a valid integer set.").format(value=value),
++            param,
++            ctx,
++        )
++
++
+ class FloatParamType(_NumberParamTypeBase):
+     name = "float"
+     _number_class = float
