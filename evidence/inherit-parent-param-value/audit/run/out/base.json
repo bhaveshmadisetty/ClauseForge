@@ -1,0 +1,8 @@
+{
+"tests/test_audit_inherit_parent_param_value.py::test_r2_ordinary_basic_inherit_from_root": "failed",
+"tests/test_audit_inherit_parent_param_value.py::test_r2_ordinary_inherited_value_converted_by_own_type": "failed",
+"tests/test_audit_inherit_parent_param_value.py::test_r3_tricky_inherited_beats_subcommand_default_map": "failed",
+"tests/test_audit_inherit_parent_param_value.py::test_r4_tricky_middle_default_skipped_root_explicit_inherited": "failed",
+"tests/test_audit_inherit_parent_param_value.py::test_r6_tricky_string_inherit_uses_named_parent_param": "failed",
+"tests/test_audit_inherit_parent_param_value.py::test_r7_tricky_prompt_suppressed_when_inherited_from_envvar_parent": "failed"
+}

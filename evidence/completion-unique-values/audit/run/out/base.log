@@ -1,0 +1,293 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+_________________ test_r2_ordinary_multiple_option_skips_given _________________
+
+    def test_r2_ordinary_multiple_option_skips_given():
+        """PREDICTION: option --tag multiple Choice(red, green, blue, yellow), complete_unique=True,
+        args ["--tag", "green", "--tag", "yellow", "--tag"], incomplete "" -> ["red", "blue"].
+        BASIS: R2 "every candidate whose value equals a value already given ... is omitted. The
+        remaining candidates keep their original order"."""
+    
+        @click.command()
+>       @click.option(
+            "--tag",
+            multiple=True,
+            type=click.Choice(["red", "green", "blue", "yellow"]),
+            complete_unique=True,
+        )
+
+tests/test_audit_completion_unique_values.py:22: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x72e425b6a480>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = Choice(['red', 'green', 'blue', 'yellow'])
+help = None, hidden = False, show_choices = True, show_envvar = False
+deprecated = False, attrs = {'complete_unique': True}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:2763: TypeError
+__________________ test_r1_ordinary_default_off_still_offers ___________________
+
+    def test_r1_ordinary_default_off_still_offers():
+        """PREDICTION: same option without complete_unique, args ["--tag", "red", "--tag"],
+        incomplete "" -> ["red", "green", "blue"], and param.complete_unique is False.
+        BASIS: R1 "When it is False (the default), completion behaves exactly as before: values
+        already given are still offered"."""
+    
+        @click.command()
+        @click.option("--tag", multiple=True, type=click.Choice(["red", "green", "blue"]))
+        def cli(tag):
+            pass
+    
+>       assert cli.params[0].complete_unique is False
+E       AttributeError: 'Option' object has no attribute 'complete_unique'
+
+tests/test_audit_completion_unique_values.py:46: AttributeError
+________________ test_r5_tricky_default_and_envvar_not_excluded ________________
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x72e425b6f5c0>
+
+    def test_r5_tricky_default_and_envvar_not_excluded(monkeypatch):
+        """PREDICTION: option --tag multiple Choice(red, green, blue), default=("red",),
+        envvar TAG="blue", complete_unique=True; args ["--tag", "green", "--tag"], incomplete ""
+        -> ["red", "blue"]; args ["--tag"] -> ["red", "green", "blue"].
+        BASIS: R5 "Values coming from the parameter's default or from its environment variable
+        (envvar) are never excluded ... only the command-line values are excluded"."""
+        monkeypatch.setenv("TAG", "blue")
+    
+        @click.command()
+>       @click.option(
+            "--tag",
+            multiple=True,
+            type=click.Choice(["red", "green", "blue"]),
+            default=("red",),
+            envvar="TAG",
+            complete_unique=True,
+        )
+
+tests/test_audit_completion_unique_values.py:59: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x72e425b6f920>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = Choice(['red', 'green', 'blue']), help = None
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+attrs = {'complete_unique': True, 'default': ('red',), 'envvar': 'TAG'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:2763: TypeError
+__________________ test_r6_tricky_callback_transformed_value ___________________
+
+    def test_r6_tricky_callback_transformed_value():
+        """PREDICTION: option --tag multiple str with callback upper-casing values,
+        complete_unique=True, shell_complete returning ["red", "RED", "blue"];
+        args ["--tag", "red", "--tag"], incomplete "" -> ["red", "blue"] ("RED" excluded,
+        the literally typed "red" kept).
+        BASIS: R6 "equal to str(v) for some value v of the parameter's processed value (after
+        type conversion and the parameter's callback ...)"."""
+    
+        def upper(ctx, param, value):
+            return tuple(v.upper() for v in value)
+    
+        def complete(ctx, param, incomplete):
+            return [v for v in ["red", "RED", "blue"] if v.startswith(incomplete)]
+    
+        @click.command()
+>       @click.option(
+            "--tag",
+            multiple=True,
+            callback=upper,
+            shell_complete=complete,
+            complete_unique=True,
+        )
+
+tests/test_audit_completion_unique_values.py:89: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x72e425bb6390>
+param_decls = ('--tag',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = True, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'callback': <function test_r6_tricky_callback_transformed_value.<locals>.upper at 0x72e42590dee0>, 'complete_unique': True, 'shell_complete': <function test_r6_tricky_callback_transformed_value.<locals>.complete at 0x72e42590e8e0>}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:2763: TypeError
+______________ test_r4_tricky_argument_completion_items_unchanged ______________
+
+    def test_r4_tricky_argument_completion_items_unchanged():
+        """PREDICTION: argument nargs=-1, complete_unique=True, shell_complete returning
+        CompletionItems c(help "C"), a(help "A"), b(help "B"); args ["c"], incomplete "" ->
+        items [a, b] in that order with help "A", "B" and type "plain" preserved.
+        BASIS: R3 (nargs=-1 argument) + R4 "Items that are kept are returned unchanged (same
+        value, help and other attributes) and in the order the function returned them"."""
+    
+        def complete(ctx, param, incomplete):
+            return [
+                CompletionItem("c", help="C"),
+                CompletionItem("a", help="A"),
+                CompletionItem("b", help="B"),
+            ]
+    
+        @click.command()
+>       @click.argument("names", nargs=-1, shell_complete=complete, complete_unique=True)
+
+tests/test_audit_completion_unique_values.py:117: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:346: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Argument' object has no attribute 'name'") raised in repr()] Argument object at 0x72e425bb6a50>
+param_decls = ('names',), required = False
+attrs = {'complete_unique': True, 'nargs': -1, 'shell_complete': <function test_r4_tricky_argument_completion_items_unchanged.<locals>.complete at 0x72e42590f060>}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str],
+        required: bool | None = None,
+        **attrs: t.Any,
+    ) -> None:
+        # Auto-detect the requirement status of the argument if not explicitly set.
+        if required is None:
+            # The argument gets automatically required if it has no explicit default
+            # value set and is setup to match at least one value.
+            if attrs.get("default", UNSET) is UNSET:
+                required = attrs.get("nargs", 1) > 0
+            # If the argument has a default value, it is not required.
+            else:
+                required = False
+    
+        if "multiple" in attrs:
+            raise TypeError("__init__() got an unexpected keyword argument 'multiple'.")
+    
+>       super().__init__(param_decls, required=required, **attrs)
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+src/click/core.py:3406: TypeError
+_____________ test_r7_tricky_option_nargs2_without_multiple_raises _____________
+
+    def test_r7_tricky_option_nargs2_without_multiple_raises():
+        """PREDICTION: click.Option(["--p"], nargs=2, complete_unique=True) -> TypeError with
+        message "'complete_unique' requires 'multiple=True' or 'nargs=-1'."; with multiple=True
+        added it is accepted and complete_unique is True.
+        BASIS: R7 "a parameter that is neither multiple=True nor nargs=-1 raises TypeError with
+        exactly the message ..."; R1 attribute."""
+        import pytest
+    
+        with pytest.raises(TypeError) as exc:
+            click.Option(["--p"], nargs=2, complete_unique=True)
+>       assert str(exc.value) == "'complete_unique' requires 'multiple=True' or 'nargs=-1'."
+E       assert "Parameter.__...plete_unique'" == "'complete_un...r 'nargs=-1'."
+E         
+E         - 'complete_unique' requires 'multiple=True' or 'nargs=-1'.
+E         + Parameter.__init__() got an unexpected keyword argument 'complete_unique'
+
+tests/test_audit_completion_unique_values.py:137: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_audit_completion_unique_values.py::test_r2_ordinary_multiple_option_skips_given
+FAILED tests/test_audit_completion_unique_values.py::test_r1_ordinary_default_off_still_offers
+FAILED tests/test_audit_completion_unique_values.py::test_r5_tricky_default_and_envvar_not_excluded
+FAILED tests/test_audit_completion_unique_values.py::test_r6_tricky_callback_transformed_value
+FAILED tests/test_audit_completion_unique_values.py::test_r4_tricky_argument_completion_items_unchanged
+FAILED tests/test_audit_completion_unique_values.py::test_r7_tricky_option_nargs2_without_multiple_raises
+6 failed in 0.37s

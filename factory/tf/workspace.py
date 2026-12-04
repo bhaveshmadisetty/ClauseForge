@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import shutil
 import threading
+import time
 from pathlib import Path
 
 from .core import WORK, read_json, run, write
@@ -23,8 +24,16 @@ def mirror(adapter: dict) -> Path:
 
 
 def fresh_worktree(adapter: dict, cell_id: str) -> Path:
-    with _GIT_LOCK:
-        return _fresh_worktree(adapter, cell_id)
+    # the lock covers threads; separate processes sharing the mirror can still collide on git's own lock
+    # files, so retry a few times before giving up
+    for attempt in range(4):
+        try:
+            with _GIT_LOCK:
+                return _fresh_worktree(adapter, cell_id)
+        except Exception:
+            if attempt == 3:
+                raise
+            time.sleep(5 * (attempt + 1))
 
 
 def _fresh_worktree(adapter: dict, cell_id: str) -> Path:

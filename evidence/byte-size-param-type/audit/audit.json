@@ -1,0 +1,61 @@
+{
+  "task": "byte-size-param-type",
+  "probe_file": "evidence/byte-size-param-type/audit/test_audit_byte_size_param_type.py",
+  "sha256": "5d287e77522013f4dfa9d073a0f9e1cb954918251bcf47e81c6fc82133a50086",
+  "recorded_at": "2026-12-04T11:22:42+00:00",
+  "session_id": "e4df4b3c-b0ed-4660-b8a9-8fc30b82ee40",
+  "models": [
+    "claude-opus-5-5[1m]"
+  ],
+  "est_cost_usd": 0.2391704,
+  "probes": [
+    {
+      "name": "test_r2_ordinary_cli_lowercase_binary_unit",
+      "clause": "R2",
+      "kind": "ordinary",
+      "prediction": "PREDICTION: `--size \"5 mib\"` on an option of type click.ByteSize() -> callback receives int 5242880. BASIS: R1 \"optional whitespace is allowed between the number and the unit\", \"returns an int\"; R2 \"matched case-insensitively\", MiB = 1024**2.",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r7_ordinary_help_metavar_and_int_default",
+      "clause": "R7",
+      "kind": "ordinary",
+      "prediction": "PREDICTION: an option `--limit` with type ByteSize(max=\"1KiB\") and default=0 -> help shows `--limit SIZE`, and invoking with no args yields 0. BASIS: R7 \"the type's metavar is SIZE\"; R5 \"returned unchanged when it is 0 or greater, so integer defaults such as default=0 work\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r3_tricky_float_trap_and_huge_fraction",
+      "clause": "R3",
+      "kind": "tricky",
+      "prediction": "PREDICTION: \"1.1KB\" -> 1100 (float math would give 1100.0000000000002), and \"12345678901234567.5KiB\" -> 12345678901234567*1024 + 512 exactly. BASIS: R3 \"computed exactly, with no floating point or limited-precision rounding, however many digits the number has\"; R2 KB = 1000, KiB = 1024.",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r3_tricky_not_whole_reports_original_value_with_whitespace",
+      "clause": "R3",
+      "kind": "tricky",
+      "prediction": "PREDICTION: \"  2.5 b \" -> BadParameter with message \"'  2.5 b ' is not a whole number of bytes.\" BASIS: R1 whitespace ignored and optional space before unit; R2 case-insensitive \"B\" = 1; R3 message uses \"value as originally given\" (repr of the untrimmed string).",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r6_tricky_string_bounds_with_int_and_string_inputs",
+      "clause": "R6",
+      "kind": "tricky",
+      "prediction": "PREDICTION: ByteSize(min=\"1KB\", max=\"1KiB\"): int 999 -> \"999 is not in the range 1000<=x<=1024.\"; \"1.025 kb\" -> \"1025 is not in the range 1000<=x<=1024.\"; \"1 KiB\" -> 1024 and int 1000 -> 1000 accepted; to_info_dict bounds are 1000 and 1024. BASIS: R6 bounds \"given ... as a size string parsed with the rules above\", \"Every converted value, including int inputs\", range format \"{min}<=x<={max}\" with \"integer byte counts\", \"Values equal to a bound are accepted\"; R7 to_info_dict \"resolved integer byte counts\".",
+      "reference": "passed",
+      "base": "failed"
+    }
+  ],
+  "ambiguities": [
+    "bool input such as True / False. R5 says a Python `int` \"(not\n# `bool`)\" is accepted, but does not say what happens to a bool: one reading is\n# that it fails with \"True is not a valid byte size.\"; another is that it falls\n# through to some other handling (e.g. str(True) -> \"True\" -> invalid, with a\n# different repr in the message: \"'True' is not a valid byte size.\").\n#",
+    "non-ASCII digits or whitespace, e.g. \"\uff14\uff12\" (fullwidth 42)\n# or \"10\\tKB\". \"decimal digits\" / \"whitespace\" could mean ASCII only (reject /\n# accept only spaces) or Unicode categories as Python's str.isdigit / \\d / \\s\n# would match (accept).\n#",
+    "a value that is both not whole and out of range, e.g.\n# ByteSize(max=10) with \"100.5B\": the instruction does not state whether the\n# \"not a whole number\" or the range error takes precedence (most likely the\n# whole-number error since the range message needs a converted integer, but\n# not stated)."
+  ],
+  "agree": 5,
+  "disagree": [],
+  "session_paths_outside_worktree": []
+}

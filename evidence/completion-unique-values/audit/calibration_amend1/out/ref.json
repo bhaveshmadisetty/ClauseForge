@@ -1,0 +1,8 @@
+{
+"tests/test_audit_completion_unique_values.py::test_r1_ordinary_default_off_still_offers": "passed",
+"tests/test_audit_completion_unique_values.py::test_r2_ordinary_multiple_option_skips_given": "passed",
+"tests/test_audit_completion_unique_values.py::test_r4_tricky_argument_completion_items_unchanged": "passed",
+"tests/test_audit_completion_unique_values.py::test_r5_tricky_default_and_envvar_not_excluded": "passed",
+"tests/test_audit_completion_unique_values.py::test_r6_tricky_callback_transformed_value": "passed",
+"tests/test_audit_completion_unique_values.py::test_r7_tricky_option_nargs2_without_multiple_raises": "passed"
+}

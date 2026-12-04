@@ -1,0 +1,271 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+______________ test_r2_ordinary_unique_prefix_resolves_full_name _______________
+
+    def test_r2_ordinary_unique_prefix_resolves_full_name():
+        """PREDICTION: group(allow_abbreviations=True) with `status` and `commit`; `cli stat` -> status
+        runs, ctx.invoked_subcommand == "status", exit 0; `cli stat --help` shows
+        `Usage: cli status [OPTIONS]`. BASIS: R2 "If exactly one candidate name starts with the typed
+        name, that command is invoked as if its full name had been typed: ctx.invoked_subcommand is the
+        full name and the subcommand's context info_name is the full name"."""
+        import click
+        from click.testing import CliRunner
+    
+>       @click.group(allow_abbreviations=True)
+
+tests/test_audit_group_subcommand_abbreviations.py:10: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x74e10dbb6b10>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'allow_abbreviations': True, 'callback': <function test_r2_ordinary_unique_prefix_resolves_full_name.<locals>.cli at 0x74e10d950d60>, 'help': None, 'params': []}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'allow_abbreviations'
+
+src/click/core.py:1598: TypeError
+____________ test_r4_ordinary_ambiguous_prefix_lists_sorted_matches ____________
+
+    def test_r4_ordinary_ambiguous_prefix_lists_sorted_matches():
+        """PREDICTION: commands `push`, `pull`, `pop` with abbreviations; `cli pu` -> exit 2,
+        `Error: Ambiguous command 'pu'. Possible matches: pull, push.` (pop excluded), nothing invoked.
+        BASIS: R4 "more than one candidate name starts with the typed name ... usage error (exit code 2)
+        ... matching command names sorted alphabetically and joined with ', '. No subcommand is
+        invoked"."""
+        import click
+        from click.testing import CliRunner
+    
+>       @click.group(allow_abbreviations=True)
+
+tests/test_audit_group_subcommand_abbreviations.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x74e10dbb63c0>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'allow_abbreviations': True, 'callback': <function test_r4_ordinary_ambiguous_prefix_lists_sorted_matches.<locals>.cli at 0x74e10d951120>, 'help': None, 'params': []}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'allow_abbreviations'
+
+src/click/core.py:1598: TypeError
+____________ test_r5_tricky_hidden_sibling_does_not_cause_ambiguity ____________
+
+    def test_r5_tricky_hidden_sibling_does_not_cause_ambiguity():
+        """PREDICTION: visible `status` and hidden `stash`; `cli st` -> status runs (no ambiguity),
+        invoked_subcommand == "status". BASIS: R5 "Hidden commands are never prefix-match candidates:
+        they neither cause ambiguity nor are reached by a prefix" combined with R2 "exactly one
+        candidate"."""
+        import click
+        from click.testing import CliRunner
+    
+>       @click.group(allow_abbreviations=True)
+
+tests/test_audit_group_subcommand_abbreviations.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x74e10dbf9df0>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'allow_abbreviations': True, 'callback': <function test_r5_tricky_hidden_sibling_does_not_cause_ambiguity.<locals>.cli at 0x74e10d951940>, 'help': None, 'params': []}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'allow_abbreviations'
+
+src/click/core.py:1598: TypeError
+_________ test_r3_tricky_hidden_exact_name_beats_visible_prefix_match __________
+
+    def test_r3_tricky_hidden_exact_name_beats_visible_prefix_match():
+        """PREDICTION: hidden `log` and visible `login`; `cli log` -> hidden `log` runs, exit 0,
+        invoked_subcommand == "log" (login not run). BASIS: R3 "An exact match always takes precedence
+        over prefix matching ... Hidden commands remain reachable by their exact name"."""
+        import click
+        from click.testing import CliRunner
+    
+>       @click.group(allow_abbreviations=True)
+
+tests/test_audit_group_subcommand_abbreviations.py:106: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x74e10dbb72c0>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'allow_abbreviations': True, 'callback': <function test_r3_tricky_hidden_exact_name_beats_visible_prefix_match.<locals>.cli at 0x74e10d951800>, 'help': None, 'params': []}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'allow_abbreviations'
+
+src/click/core.py:1598: TypeError
+______________ test_r2_tricky_chain_abbreviates_every_subcommand _______________
+
+    def test_r2_tricky_chain_abbreviates_every_subcommand():
+        """PREDICTION: chain=True group with `build`, `test`, `deploy`; `cli bu te de` -> all three run
+        in order build, test, deploy, exit 0. BASIS: R2 "This applies to every subcommand in chain=True
+        groups"."""
+        import click
+        from click.testing import CliRunner
+    
+>       @click.group(chain=True, allow_abbreviations=True)
+
+tests/test_audit_group_subcommand_abbreviations.py:133: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:248: in decorator
+    cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x74e10dbfa4e0>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = True
+result_callback = None
+kwargs = {'allow_abbreviations': True, 'callback': <function test_r2_tricky_chain_abbreviates_every_subcommand.<locals>.cli at 0x74e10d951c60>, 'help': None, 'params': []}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'allow_abbreviations'
+
+src/click/core.py:1598: TypeError
+__________ test_r4_tricky_command_collection_ambiguity_across_sources __________
+
+    def test_r4_tricky_command_collection_ambiguity_across_sources():
+        """PREDICTION: CommandCollection(allow_abbreviations=True) over source A (`status`) and source B
+        (`start`); `cli star` -> start runs; `cli st` -> exit 2 with
+        `Ambiguous command 'st'. Possible matches: start, status.` BASIS: R1 "can be passed through ...
+        click.CommandCollection(...)", R2 "commands provided by CommandCollection sources", R4."""
+        import click
+        from click.testing import CliRunner
+    
+        @click.group()
+        def a():
+            pass
+    
+        @a.command()
+        def status():
+            click.echo("status-ran")
+    
+        @click.group()
+        def b():
+            pass
+    
+        @b.command()
+        def start():
+            click.echo("start-ran")
+    
+>       cli = click.CommandCollection(name="cli", sources=[a, b], allow_abbreviations=True)
+
+tests/test_audit_group_subcommand_abbreviations.py:179: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:2012: in __init__
+    super().__init__(name, **kwargs)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'CommandCollection' object has no attribute 'name'") raised in repr()] CommandCollection object at 0x74e10db438c0>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None, kwargs = {'allow_abbreviations': True}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'allow_abbreviations'
+
+src/click/core.py:1598: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_audit_group_subcommand_abbreviations.py::test_r2_ordinary_unique_prefix_resolves_full_name
+FAILED tests/test_audit_group_subcommand_abbreviations.py::test_r4_ordinary_ambiguous_prefix_lists_sorted_matches
+FAILED tests/test_audit_group_subcommand_abbreviations.py::test_r5_tricky_hidden_sibling_does_not_cause_ambiguity
+FAILED tests/test_audit_group_subcommand_abbreviations.py::test_r3_tricky_hidden_exact_name_beats_visible_prefix_match
+FAILED tests/test_audit_group_subcommand_abbreviations.py::test_r2_tricky_chain_abbreviates_every_subcommand
+FAILED tests/test_audit_group_subcommand_abbreviations.py::test_r4_tricky_command_collection_ambiguity_across_sources
+6 failed in 0.46s

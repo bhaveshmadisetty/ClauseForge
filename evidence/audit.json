@@ -1,0 +1,660 @@
+{
+  "tasks": 9,
+  "probes": 52,
+  "agree": 52,
+  "disagree": 0,
+  "ambiguities": 21,
+  "results": [
+    {
+      "task": "byte-size-param-type",
+      "probe_file": "evidence/byte-size-param-type/audit/test_audit_byte_size_param_type.py",
+      "sha256": "5d287e77522013f4dfa9d073a0f9e1cb954918251bcf47e81c6fc82133a50086",
+      "recorded_at": "2026-12-04T11:22:42+00:00",
+      "session_id": "e4df4b3c-b0ed-4660-b8a9-8fc30b82ee40",
+      "models": [
+        "claude-opus-5-5[1m]"
+      ],
+      "est_cost_usd": 0.2391704,
+      "probes": [
+        {
+          "name": "test_r2_ordinary_cli_lowercase_binary_unit",
+          "clause": "R2",
+          "kind": "ordinary",
+          "prediction": "PREDICTION: `--size \"5 mib\"` on an option of type click.ByteSize() -> callback receives int 5242880. BASIS: R1 \"optional whitespace is allowed between the number and the unit\", \"returns an int\"; R2 \"matched case-insensitively\", MiB = 1024**2.",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r7_ordinary_help_metavar_and_int_default",
+          "clause": "R7",
+          "kind": "ordinary",
+          "prediction": "PREDICTION: an option `--limit` with type ByteSize(max=\"1KiB\") and default=0 -> help shows `--limit SIZE`, and invoking with no args yields 0. BASIS: R7 \"the type's metavar is SIZE\"; R5 \"returned unchanged when it is 0 or greater, so integer defaults such as default=0 work\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r3_tricky_float_trap_and_huge_fraction",
+          "clause": "R3",
+          "kind": "tricky",
+          "prediction": "PREDICTION: \"1.1KB\" -> 1100 (float math would give 1100.0000000000002), and \"12345678901234567.5KiB\" -> 12345678901234567*1024 + 512 exactly. BASIS: R3 \"computed exactly, with no floating point or limited-precision rounding, however many digits the number has\"; R2 KB = 1000, KiB = 1024.",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r3_tricky_not_whole_reports_original_value_with_whitespace",
+          "clause": "R3",
+          "kind": "tricky",
+          "prediction": "PREDICTION: \"  2.5 b \" -> BadParameter with message \"'  2.5 b ' is not a whole number of bytes.\" BASIS: R1 whitespace ignored and optional space before unit; R2 case-insensitive \"B\" = 1; R3 message uses \"value as originally given\" (repr of the untrimmed string).",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r6_tricky_string_bounds_with_int_and_string_inputs",
+          "clause": "R6",
+          "kind": "tricky",
+          "prediction": "PREDICTION: ByteSize(min=\"1KB\", max=\"1KiB\"): int 999 -> \"999 is not in the range 1000<=x<=1024.\"; \"1.025 kb\" -> \"1025 is not in the range 1000<=x<=1024.\"; \"1 KiB\" -> 1024 and int 1000 -> 1000 accepted; to_info_dict bounds are 1000 and 1024. BASIS: R6 bounds \"given ... as a size string parsed with the rules above\", \"Every converted value, including int inputs\", range format \"{min}<=x<={max}\" with \"integer byte counts\", \"Values equal to a bound are accepted\"; R7 to_info_dict \"resolved integer byte counts\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        }
+      ],
+      "ambiguities": [
+        "bool input such as True / False. R5 says a Python `int` \"(not\n# `bool`)\" is accepted, but does not say what happens to a bool: one reading is\n# that it fails with \"True is not a valid byte size.\"; another is that it falls\n# through to some other handling (e.g. str(True) -> \"True\" -> invalid, with a\n# different repr in the message: \"'True' is not a valid byte size.\").\n#",
+        "non-ASCII digits or whitespace, e.g. \"\uff14\uff12\" (fullwidth 42)\n# or \"10\\tKB\". \"decimal digits\" / \"whitespace\" could mean ASCII only (reject /\n# accept only spaces) or Unicode categories as Python's str.isdigit / \\d / \\s\n# would match (accept).\n#",
+        "a value that is both not whole and out of range, e.g.\n# ByteSize(max=10) with \"100.5B\": the instruction does not state whether the\n# \"not a whole number\" or the range error takes precedence (most likely the\n# whole-number error since the range message needs a converted integer, but\n# not stated)."
+      ],
+      "agree": 5,
+      "disagree": [],
+      "session_paths_outside_worktree": []
+    },
+    {
+      "task": "completion-unique-values",
+      "probe_file": "evidence/completion-unique-values/audit/test_audit_completion_unique_values.py",
+      "sha256": "7f0a67fb55b8316eea19081bac0006e7171328eb21fefaa9d0b45dd930930db3",
+      "recorded_at": "2026-12-04T11:23:01+00:00",
+      "session_id": "b370eaf5-6164-42d9-bd0f-2d684ec08072",
+      "models": [
+        "claude-opus-5-5[1m]"
+      ],
+      "est_cost_usd": 0.34071660000000004,
+      "probes": [
+        {
+          "name": "test_r2_ordinary_multiple_option_skips_given",
+          "clause": "R2",
+          "kind": "ordinary",
+          "prediction": "PREDICTION: option --tag multiple Choice(red, green, blue, yellow), complete_unique=True,\nargs [\"--tag\", \"green\", \"--tag\", \"yellow\", \"--tag\"], incomplete \"\" -> [\"red\", \"blue\"].\nBASIS: R2 \"every candidate whose value equals a value already given ... is omitted. The\nremaining candidates keep their original order\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r1_ordinary_default_off_still_offers",
+          "clause": "R1",
+          "kind": "ordinary",
+          "prediction": "PREDICTION: same option without complete_unique, args [\"--tag\", \"red\", \"--tag\"],\nincomplete \"\" -> [\"red\", \"green\", \"blue\"], and param.complete_unique is False.\nBASIS: R1 \"When it is False (the default), completion behaves exactly as before: values\nalready given are still offered\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r5_tricky_default_and_envvar_not_excluded",
+          "clause": "R5",
+          "kind": "tricky",
+          "prediction": "PREDICTION: option --tag multiple Choice(red, green, blue), default=(\"red\",),\nenvvar TAG=\"blue\", complete_unique=True; args [\"--tag\", \"green\", \"--tag\"], incomplete \"\"\n-> [\"red\", \"blue\"]; args [\"--tag\"] -> [\"red\", \"green\", \"blue\"].\nBASIS: R5 \"Values coming from the parameter's default or from its environment variable\n(envvar) are never excluded ... only the command-line values are excluded\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r6_tricky_callback_transformed_value",
+          "clause": "R6",
+          "kind": "tricky",
+          "prediction": "PREDICTION: option --tag multiple str with callback upper-casing values,\ncomplete_unique=True, shell_complete returning [\"red\", \"RED\", \"blue\"];\nargs [\"--tag\", \"red\", \"--tag\"], incomplete \"\" -> [\"red\", \"blue\"] (\"RED\" excluded,\nthe literally typed \"red\" kept).\nBASIS: R6 \"equal to str(v) for some value v of the parameter's processed value (after\ntype conversion and the parameter's callback ...)\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r4_tricky_argument_completion_items_unchanged",
+          "clause": "R4",
+          "kind": "tricky",
+          "prediction": "PREDICTION: argument nargs=-1, complete_unique=True, shell_complete returning\nCompletionItems c(help \"C\"), a(help \"A\"), b(help \"B\"); args [\"c\"], incomplete \"\" ->\nitems [a, b] in that order with help \"A\", \"B\" and type \"plain\" preserved.\nBASIS: R3 (nargs=-1 argument) + R4 \"Items that are kept are returned unchanged (same\nvalue, help and other attributes) and in the order the function returned them\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r7_tricky_option_nargs2_without_multiple_raises",
+          "clause": "R7",
+          "kind": "tricky",
+          "prediction": "PREDICTION: click.Option([\"--p\"], nargs=2, complete_unique=True) -> TypeError with\nmessage \"'complete_unique' requires 'multiple=True' or 'nargs=-1'.\"; with multiple=True\nadded it is accepted and complete_unique is True.\nBASIS: R7 \"a parameter that is neither multiple=True nor nargs=-1 raises TypeError with\nexactly the message ...\"; R1 attribute.",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        }
+      ],
+      "ambiguities": [
+        "option with multiple=True and nargs=2 (complete_unique=True), args\n# [\"--p\", \"a\", \"b\", \"--p\"]. The processed value is ((\"a\", \"b\"),), so under R6 a literal\n# reading compares candidates to str((\"a\", \"b\")) and excludes nothing; a \"per-token\"\n# reading would exclude \"a\" and \"b\". Both are defensible, so no probe is written.\n#",
+        "an option name given on the command line but whose value fails type\n# conversion in resilient parsing (e.g. int option given \"--n x --n\"). Click resets the\n# value to UNSET, so one reading excludes nothing; another excludes the raw \"x\". Not probed."
+      ],
+      "agree": 6,
+      "disagree": [],
+      "session_paths_outside_worktree": []
+    },
+    {
+      "task": "group-subcommand-abbreviations",
+      "probe_file": "evidence/group-subcommand-abbreviations/audit/test_audit_group_subcommand_abbreviations.py",
+      "sha256": "4bc7483221dbb1290ab8c7ae857de75f82fcd71d0c653d7c14c6ba021e022384",
+      "recorded_at": "2026-12-04T11:22:54+00:00",
+      "session_id": "7567b06b-66af-4585-89c9-defedb2fbde3",
+      "models": [
+        "claude-opus-5-5[1m]"
+      ],
+      "est_cost_usd": 0.2844564,
+      "probes": [
+        {
+          "name": "test_r2_ordinary_unique_prefix_resolves_full_name",
+          "clause": "R2",
+          "kind": "ordinary",
+          "prediction": "PREDICTION: group(allow_abbreviations=True) with `status` and `commit`; `cli stat` -> status\nruns, ctx.invoked_subcommand == \"status\", exit 0; `cli stat --help` shows\n`Usage: cli status [OPTIONS]`. BASIS: R2 \"If exactly one candidate name starts with the typed\nname, that command is invoked as if its full name had been typed: ctx.invoked_subcommand is the\nfull name and the subcommand's context info_name is the full name\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r4_ordinary_ambiguous_prefix_lists_sorted_matches",
+          "clause": "R4",
+          "kind": "ordinary",
+          "prediction": "PREDICTION: commands `push`, `pull`, `pop` with abbreviations; `cli pu` -> exit 2,\n`Error: Ambiguous command 'pu'. Possible matches: pull, push.` (pop excluded), nothing invoked.\nBASIS: R4 \"more than one candidate name starts with the typed name ... usage error (exit code 2)\n... matching command names sorted alphabetically and joined with ', '. No subcommand is\ninvoked\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r5_tricky_hidden_sibling_does_not_cause_ambiguity",
+          "clause": "R5",
+          "kind": "tricky",
+          "prediction": "PREDICTION: visible `status` and hidden `stash`; `cli st` -> status runs (no ambiguity),\ninvoked_subcommand == \"status\". BASIS: R5 \"Hidden commands are never prefix-match candidates:\nthey neither cause ambiguity nor are reached by a prefix\" combined with R2 \"exactly one\ncandidate\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r3_tricky_hidden_exact_name_beats_visible_prefix_match",
+          "clause": "R3",
+          "kind": "tricky",
+          "prediction": "PREDICTION: hidden `log` and visible `login`; `cli log` -> hidden `log` runs, exit 0,\ninvoked_subcommand == \"log\" (login not run). BASIS: R3 \"An exact match always takes precedence\nover prefix matching ... Hidden commands remain reachable by their exact name\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r2_tricky_chain_abbreviates_every_subcommand",
+          "clause": "R2",
+          "kind": "tricky",
+          "prediction": "PREDICTION: chain=True group with `build`, `test`, `deploy`; `cli bu te de` -> all three run\nin order build, test, deploy, exit 0. BASIS: R2 \"This applies to every subcommand in chain=True\ngroups\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r4_tricky_command_collection_ambiguity_across_sources",
+          "clause": "R4",
+          "kind": "tricky",
+          "prediction": "PREDICTION: CommandCollection(allow_abbreviations=True) over source A (`status`) and source B\n(`start`); `cli star` -> start runs; `cli st` -> exit 2 with\n`Ambiguous command 'st'. Possible matches: start, status.` BASIS: R1 \"can be passed through ...\nclick.CommandCollection(...)\", R2 \"commands provided by CommandCollection sources\", R4.",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        }
+      ],
+      "ambiguities": [
+        "\"sorted alphabetically\" with mixed-case registered names, e.g. commands `beta` and\n# `Alpha` (no normalize func) is not exercised since neither shares a prefix; but with\n# token_normalize_func=str.lower and commands `apple`, `Apricot`, typing `ap` -> the list could be\n# sorted case-sensitively (\"Apricot, apple\") or case-insensitively/by normalized form\n# (\"apple, Apricot\"). Both readings of \"alphabetically\" are plausible.\n#",
+        "with token_normalize_func=str.lower and two registered commands `Start` and `START`,\n# typing `start` (no direct match for the lowercase name) -> both have a normalized registered\n# name equal to the normalized typed name. R3 says such a command \"counts as an exact match\" but\n# does not say which one wins or whether this is an ambiguity error."
+      ],
+      "agree": 6,
+      "disagree": [],
+      "session_paths_outside_worktree": []
+    },
+    {
+      "task": "inherit-parent-param-value",
+      "probe_file": "evidence/inherit-parent-param-value/audit/test_audit_inherit_parent_param_value.py",
+      "sha256": "c0421f2658e1384399b841c157c9070f679d9ad4cfc1f3b60bd664da6302eabd",
+      "recorded_at": "2026-12-04T11:23:26+00:00",
+      "session_id": "b59f21d9-883b-46a3-9d8e-746f38d50589",
+      "models": [
+        "claude-opus-5-5[1m]"
+      ],
+      "est_cost_usd": 0.2469042,
+      "probes": [
+        {
+          "name": "test_r2_ordinary_basic_inherit_from_root",
+          "clause": "R2",
+          "kind": "ordinary",
+          "prediction": "PREDICTION: root group `--profile dev`, subcommand `--profile` with inherit=True\nand default \"base\", invoked as `--profile dev sub` -> subcommand sees \"dev\" and\nsource is ParameterSource.INHERITED. BASIS: R2 \"its value is taken from a parent\ncontext's parameter of the same name ... returns ParameterSource.INHERITED\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r2_ordinary_inherited_value_converted_by_own_type",
+          "clause": "R2",
+          "kind": "ordinary",
+          "prediction": "PREDICTION: root `--level` (string type) given \"7\"; subcommand `--level`\ntype=int, inherit=True -> subcommand receives int 7. BASIS: R2 \"processed by\nthe inheriting parameter like any other value (converted with its own type ...)\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r3_tricky_inherited_beats_subcommand_default_map",
+          "clause": "R3",
+          "kind": "tricky",
+          "prediction": "PREDICTION: parent given `--profile dev` on command line; subcommand has a\ndefault_map entry {\"sub\": {\"profile\": \"dm\"}} and inherit=True -> subcommand sees\n\"dev\" with source INHERITED. BASIS: R3 \"An inherited value wins over the\nsubcommand's default_map entry\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r4_tricky_middle_default_skipped_root_explicit_inherited",
+          "clause": "R4",
+          "kind": "tricky",
+          "prediction": "PREDICTION: root `--level` given \"a\" on command line; middle group has\n`--level` with default \"mid\" not given; leaf `--level` inherit=True -> leaf\nsees \"a\" (middle's DEFAULT-sourced value is skipped). BASIS: R4 \"A parent value\nwhose source is DEFAULT ... is not inherited\"; R5 \"is skipped and the search\ncontinues with its parent\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r6_tricky_string_inherit_uses_named_parent_param",
+          "clause": "R6",
+          "kind": "tricky",
+          "prediction": "PREDICTION: parent has `--cfg X` and `--name Y` both given on command line;\nsubcommand `--name` with inherit=\"cfg\" -> subcommand's name is \"X\", not \"Y\".\nBASIS: R6 \"it names the parent parameter to inherit from ... A parent parameter\nthat has the inheriting parameter's own name is then not considered\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r7_tricky_prompt_suppressed_when_inherited_from_envvar_parent",
+          "clause": "R7",
+          "kind": "tricky",
+          "prediction": "PREDICTION: parent `--token` filled from envvar TOKEN=secret (source\nENVIRONMENT); subcommand `--token` with prompt=True and inherit=True, no stdin\ninput -> no prompt shown, exit 0, value \"secret\". BASIS: R4 source \"ENVIRONMENT\"\nis inheritable; R7 \"an inherited value counts as provided: no prompt is shown\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        }
+      ],
+      "ambiguities": [
+        "Parent option is a flag/`multiple=True`/`nargs` option whose final value\n# in ctx.params is a bool or tuple, and the inheriting parameter has a different\n# shape (e.g. a non-multiple string option). One reading: the raw parent value is\n# passed through the child's type conversion and may error or be stringified;\n# another reading: the implementation adapts the value. The text says it is\n# \"processed ... like any other value\" but does not decide how mismatched shapes behave.\n#",
+        "Parent's parameter source is COMMANDLINE but its final value is None\n# (e.g. a callback returning None). One reading: it is still inherited (source\n# rules only), giving the child None with source INHERITED; another: None is treated\n# as \"no value\" and the search continues / falls back to the child's default."
+      ],
+      "agree": 6,
+      "disagree": [],
+      "session_paths_outside_worktree": []
+    },
+    {
+      "task": "int-set-param-type",
+      "probe_file": "evidence/int-set-param-type/audit/test_audit_int_set_param_type.py",
+      "sha256": "de571a17c7ad033d172101a23dcd9708a0b92146957c31e56f47c43771064081",
+      "recorded_at": "2026-12-04T11:23:35+00:00",
+      "session_id": "ca1e668c-eca0-405d-ad33-eda0c1801e3f",
+      "models": [
+        "claude-opus-5-5[1m]"
+      ],
+      "est_cost_usd": 0.225422,
+      "probes": [
+        {
+          "name": "test_r1_ordinary_cli_parses_and_normalises",
+          "clause": "R1",
+          "kind": "ordinary",
+          "prediction": "PREDICTION: --cpus \" 8 , 0-3,2\" -> value (0, 1, 2, 3, 8) as a tuple. BASIS: R1 \"comma-separated list\", \"inclusive range\", \"Whitespace is allowed before and after each item\"; R2 \"tuple of int, sorted ... duplicates removed\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r7_ordinary_help_metavar",
+          "clause": "R7",
+          "kind": "ordinary",
+          "prediction": "PREDICTION: --help for an option of type IntSet() shows \"--cpus INTSET\". BASIS: R7 \"the default metavar for an option of this type is INTSET\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r3_tricky_malformed_after_descending_wins",
+          "clause": "R3",
+          "kind": "tricky",
+          "prediction": "PREDICTION: IntSet(max=2).convert(\"5-1,3 4\") -> BadParameter \"'5-1,3 4' is not a valid integer set.\" (not the descending-range or bounds message). BASIS: R3 \"an item containing two numbers separated by whitespace\" is malformed; \"The whole string is checked for malformed items before any of the checks in R4 and R5, so this error takes precedence\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r1_tricky_non_ascii_digits_rejected",
+          "clause": "R1",
+          "kind": "tricky",
+          "prediction": "PREDICTION: IntSet().convert(\"1,\\u0663\") (Arabic-Indic digit three) -> BadParameter \"'1,\\u0663' is not a valid integer set.\". BASIS: R1 \"non-negative integer N written with ASCII digits only\", \"any other characters are not allowed\"; R3 message uses {value!r}.",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r4_tricky_first_descending_with_spaces_and_zeros",
+          "clause": "R4",
+          "kind": "tricky",
+          "prediction": "PREDICTION: IntSet().convert(\"1, 010 - 02 ,7-3\") -> BadParameter \"10-2 is a descending range.\". BASIS: R1 whitespace \"on either side of the -\" and leading zeros allowed; R4 \"using the parsed integer values\", \"the first one from the left is reported\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r5_tricky_int_input_bounds_checked",
+          "clause": "R5",
+          "kind": "tricky",
+          "prediction": "PREDICTION: IntSet(max=3).convert(7) -> BadParameter \"7 is not in the range x<=3.\"; IntSet(min=2, max=5).convert([9, 1, 3]) -> \"1 is not in the range 2<=x<=5.\". BASIS: R6 \"An int converts to a one-element tuple\", iterable \"bounds-checked as in R5\"; R5 \"n is the smallest resulting number that is out of range\", \"x<={max} when only max is set\", \"{min}<=x<={max} when both are set\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        }
+      ],
+      "ambiguities": [
+        "IntSet(max=5).convert(\"9-7,1\") contains both a descending range\n# (R4) and, depending on interpretation, out-of-range numbers (R5). R3 only\n# fixes that malformed-input errors precede R4 and R5; the relative order of R4\n# and R5 is not stated. Reading A: \"9-7 is a descending range.\" Reading B: the\n# bounds check runs first on the endpoints and reports \"7 is not in the range\n# x<=5.\" (or similar).\n#",
+        "IntSet().convert([True, 2]) \u2014 bool is a subclass of int in Python.\n# Reading A: True counts as an int value and the result is (1, 2). Reading B:\n# only exact int is accepted and the R3 message \"[True, 2] is not a valid\n# integer set.\" is raised."
+      ],
+      "agree": 6,
+      "disagree": [],
+      "session_paths_outside_worktree": []
+    },
+    {
+      "task": "option-conflicts-with-requires",
+      "probe_file": "evidence/option-conflicts-with-requires/audit/test_audit_option_conflicts_with_requires.py",
+      "sha256": "bdbbd823e48654ea4a2f69e848aeb3f79ac34f2134d86e0701a19fc8fbd543ea",
+      "recorded_at": "2026-12-04T11:23:51+00:00",
+      "session_id": "886910d4-b68f-400c-831e-f6b891d41fd5",
+      "models": [
+        "claude-opus-5-5[1m]"
+      ],
+      "est_cost_usd": 0.28351059999999995,
+      "probes": [
+        {
+          "name": "test_r2_ordinary_conflict_reported_from_declaring_side",
+          "clause": "R2",
+          "kind": "ordinary",
+          "prediction": "PREDICTION: --json conflicts_with \"table\"; invoking with `--table --json` -> exit code 2 and output\ncontains \"'--json' cannot be used together with '--table'.\". BASIS: R2 \"parsing fails with a\nclick.UsageError (exit code 2 ...) whose message is {A} cannot be used together with {B}.\" and\n\"enforced whatever order the options appear ... always reported from A's side\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r3_ordinary_requires_missing_and_satisfied",
+          "clause": "R3",
+          "kind": "ordinary",
+          "prediction": "PREDICTION: -p/--password requires \"user\"; `-p secret` -> exit 2 with\n\"'-p' / '--password' requires '--user'.\"; `-p secret --user bob` -> exit 0. BASIS: R3 \"{A} requires {B}\"\nand \"When all required options are provided, no error occurs\"; R2 rendering \"option strings, each in\nsingle quotes, joined by ` / `\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r4_tricky_default_map_does_not_satisfy_but_envvar_does",
+          "clause": "R4",
+          "kind": "tricky",
+          "prediction": "PREDICTION: --password requires \"user\"; with default_map={\"user\": \"bob\"} and `--password x` -> exit 2\n\"'--password' requires '--user'.\"; with --user set only through its envvar -> exit 0. BASIS: R4 \"Values\ncoming from ... Context.default_map do not count ... neither ... satisfy a requirement\" and \"came from ...\nan environment variable\" counts as provided.",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r5_tricky_first_violation_order",
+          "clause": "R5",
+          "kind": "tricky",
+          "prediction": "PREDICTION: --a (first decorator) conflicts_with (\"x\", \"y\") and requires \"z\"; --b (second decorator)\nrequires \"z\"; invoking `--b --y --x --a` -> exit 2 and the only error is\n\"'--a' cannot be used together with '--x'.\". BASIS: R5 \"options are checked in the order they appear in\nthe command's params list\" and \"conflicts_with check is performed before its requires check\"; R2 \"{B} is\nthe first name in A's conflicts_with (in the order given) that is provided\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r6_tricky_reference_to_argument_is_unknown",
+          "clause": "R6",
+          "kind": "tricky",
+          "prediction": "PREDICTION: option --a with requires=\"src\" where \"src\" is a click.argument, making a context with\nargs [\"value\"] (no option given) -> TypeError \"'--a' references unknown option 'src'.\". BASIS: R6 \"does\nnot match the name of any Option ... (including names of arguments, which are not options), parsing the\ncommand raises TypeError ... whether or not any option was provided\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r7_tricky_resilient_parsing_keeps_values",
+          "clause": "R7",
+          "kind": "tricky",
+          "prediction": "PREDICTION: --json conflicts_with \"table\" and --user-pw requires \"user\"; make_context with\n[\"--json\", \"--table\", \"--user-pw\", \"s\"] and resilient_parsing=True -> no exception and ctx.params\nhas as_json=True, table=True, user_pw=\"s\", user=None. BASIS: R7 \"violations are not reported and the\ncontext is created normally with all parsed values\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        }
+      ],
+      "ambiguities": [
+        "Option with show_envvar=True and envvar set (e.g. --user with envvar=\"U\", show_envvar=True).\n# Option.get_error_hint appends \" (env var: 'U')\" in Click's other usage errors. Reading 1: \"rendered as in\n# Click's other usage errors\" means the env var suffix is included in {A}/{B}. Reading 2: R2's explicit\n# description (\"its option strings, each in single quotes, joined by ` / `\") excludes the suffix.\n#",
+        "R6 under resilient_parsing=True (unknown referenced name). Reading 1: TypeError is still raised\n# (\"whether or not any option was provided\" makes it a configuration error). Reading 2: R7 says the context\n# \"is created normally\", so nothing is raised. R7 only mentions violations, but it is not explicit.\n#",
+        "An option whose value comes from an environment variable that is set to the empty string.\n# Click treats an empty envvar as unset in some paths; whether the source is ENVIRONMENT (provided) or\n# DEFAULT (not provided) depends on existing Click behaviour, not decided by the instruction."
+      ],
+      "agree": 6,
+      "disagree": [],
+      "session_paths_outside_worktree": []
+    },
+    {
+      "task": "option-help-group-sections",
+      "probe_file": "evidence/option-help-group-sections/audit/test_audit_option_help_group_sections.py",
+      "sha256": "0835a037f3072b7a8573087003107144762ab5de46430aa7df39a9dbb27f5e41",
+      "recorded_at": "2026-12-04T11:24:20+00:00",
+      "session_id": "c8ca893a-a48e-441b-95da-d121badfaf7a",
+      "models": [
+        "claude-opus-5-5[1m]"
+      ],
+      "est_cost_usd": 0.29611020000000005,
+      "probes": [
+        {
+          "name": "test_r1_ordinary_attribute_and_sections",
+          "clause": "R1",
+          "kind": "ordinary",
+          "prediction": "PREDICTION: @click.option('--verbose') plus '--color'/'--width' with help_group='Output formatting' -> attribute values None / 'Output formatting'; help shows --verbose and --help under 'Options:', --color and --width under 'Output formatting:' after Options. BASIS: R1 'stored on the instance as the help_group attribute (None when not given)', 'not listed in the default Options: section'; R2 'heading is the group name used verbatim ... followed by a colon', 'rendered after the Options: section'.",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r3_tricky_interleaved_and_hidden_ordering",
+          "clause": "R3",
+          "kind": "tricky",
+          "prediction": "PREDICTION: params declared as --h1 (Beta, hidden), --a1 (Alpha), --b1 (Beta), --a2 (Alpha), --b2 (Beta), --g1 (Gamma, hidden) -> 'Alpha:' section precedes 'Beta:', Alpha lists --a1 then --a2, Beta lists --b1 then --b2 only, no 'Gamma:' heading and no --h1/--g1. BASIS: R3 'order in which each group's first visible option appears', 'options are listed in declaration order, even when ... interleaved'; R4 'a hidden option does not influence the order', 'a group whose options are all hidden produces no section (and no heading)'.",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r4_tricky_no_ungrouped_options_omits_options_section",
+          "clause": "R4",
+          "kind": "tricky",
+          "prediction": "PREDICTION: add_help_option=False with --host TEXT / --port INTEGER both in group 'Network' -> help is exactly 'Usage: cli [OPTIONS]\\n\\nNetwork:\\n  --host TEXT     Server host.\\n  --port INTEGER  Server port.\\n' (no 'Options:' heading). BASIS: R4 'If a command has no visible ungrouped option ... the Options: section is omitted entirely while the group sections are still rendered'; R2 formatting 'a blank line before the heading, entries indented by two spaces'.",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r5_tricky_group_sections_before_commands",
+          "clause": "R5",
+          "kind": "tricky",
+          "prediction": "PREDICTION: click.Group with ungrouped --debug, '--retries' in group 'Network', and subcommand 'sync' -> 'Options:' then 'Network:' then 'Commands:' in that order, 'sync' listed under Commands. BASIS: R5 'all option sections (Options: and every group section) are rendered before the Commands: section'; R2 'rendered after the Options: section'.",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r6_tricky_whitespace_group_rejected_via_decorator",
+          "clause": "R6",
+          "kind": "tricky",
+          "prediction": "PREDICTION: @click.option('--x', help_group=' \\t ') and click.Option(['--y'], help_group='') -> ValueError \"'help_group' must be a non-empty string.\" raised at option creation. BASIS: R6 'empty or whitespace-only string ... raises ValueError with the message ... when the option is created (this also applies when using @click.option)'.",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        }
+      ],
+      "ambiguities": [
+        "help_group=\" Net \" (non-empty with surrounding spaces). R2 says the\n# heading is used verbatim with no trimming, so one reading renders \" Net :\"\n# (write_heading adds the current indent in front). Another reading is that the\n# section heading line could still be normalised by the formatter's indentation.\n# Not probed beyond the R2 example.\n#",
+        "a non-str help_group (e.g. 123) \u2014 R1 annotates `str | None` but R6 only\n# specifies empty/whitespace strings; an implementation may raise (TypeError or\n# ValueError) or accept and str() it."
+      ],
+      "agree": 5,
+      "disagree": [],
+      "session_paths_outside_worktree": []
+    },
+    {
+      "task": "option-unique-max-count",
+      "probe_file": "evidence/option-unique-max-count/audit/test_audit_option_unique_max_count.py",
+      "sha256": "7d8710d5a1e7ca1e2104515c19f61f97150d5f6cfce1bd7c8e3a522b6bc251ff",
+      "recorded_at": "2026-12-04T11:24:17+00:00",
+      "session_id": "31b0c054-2d4c-489f-aa0d-b21c712f5361",
+      "models": [
+        "claude-opus-5-5[1m]"
+      ],
+      "est_cost_usd": 0.2347594,
+      "probes": [
+        {
+          "name": "test_r2_ordinary_dedupe_strings_preserve_order",
+          "clause": "R2",
+          "kind": "ordinary",
+          "prediction": "PREDICTION: unique=True, `--tag x --tag y --tag x --tag z --tag y` -> exit 0, value (\"x\", \"y\", \"z\"). BASIS: R2 \"duplicate values are removed ... keeping the first occurrence ... preserving the order of first occurrences\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r4_ordinary_max_count_exceeded_message",
+          "clause": "R4",
+          "kind": "ordinary",
+          "prediction": "PREDICTION: max_count=3 on `--name`, 4 values -> exit 2 with \"Invalid value for '--name': At most 3 values are allowed, but 4 were given.\"; exactly 3 values -> exit 0. BASIS: R4 message template and \"Exactly max_count values ... are accepted\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r5_tricky_dedupe_before_limit",
+          "clause": "R5",
+          "kind": "tricky",
+          "prediction": "PREDICTION: unique=True, max_count=2: `--t a --t a --t b --t a` -> exit 0 with (\"a\", \"b\"); `--t a --t b --t a --t c` -> exit 2 with \"At most 2 values are allowed, but 3 were given.\". BASIS: R5 \"duplicates are removed first and the limit is checked against the number of remaining values (the count in the error message is also the de-duplicated count)\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r6_tricky_envvar_unique_with_int_conversion",
+          "clause": "R6",
+          "kind": "tricky",
+          "prediction": "PREDICTION: unique=True, type=int, envvar NUMS=\"3 03 1 3\" and no CLI args -> exit 0 with (3, 1). BASIS: R6 \"regardless of where it comes from ... an environment variable (envvar, split on whitespace ...)\" plus R2 \"Values are compared after type conversion\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r6_tricky_default_exceeds_max_count",
+          "clause": "R6",
+          "kind": "tricky",
+          "prediction": "PREDICTION: max_count=1, default=(\"a\", \"b\"), invoked with no args -> exit 2 with \"Invalid value for '--tag': At most 1 value is allowed, but 2 were given.\"; option creation itself does not raise. BASIS: R6 rules apply to \"the option's default\"; R4 singular message for max_count 1; R7 lists only three creation-time errors.",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r7_tricky_max_count_zero_with_multiple",
+          "clause": "R7",
+          "kind": "tricky",
+          "prediction": "PREDICTION: click.Option([\"--x\"], multiple=True, max_count=0) -> ValueError(\"'max_count' must be at least 1.\"). BASIS: R7 \"max_count less than 1 raises ValueError(\"'max_count' must be at least 1.\")\" (0 is not None, so the 'only valid with multiple' rule does not interfere).",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        }
+      ],
+      "ambiguities": [
+        "click.Option([\"--x\"], max_count=0) (no multiple=True) violates two R7\n# rules at once. Reading A: TypeError(\"'max_count' is only valid with 'multiple'.\")\n# is raised because the multiple check runs first. Reading B: ValueError(\"'max_count'\n# must be at least 1.\") is raised because the range check runs first. R7 gives no order.",
+        "unique=True with a default that contains duplicates and a value from the\n# command line: the CLI value replaces the default (normal click behaviour), so this is\n# decided; but whether `show_default` help text shows the de-duplicated default or the\n# raw default is not specified. Reading A: help shows the raw default. Reading B: help\n# shows the de-duplicated default."
+      ],
+      "agree": 6,
+      "disagree": [],
+      "session_paths_outside_worktree": []
+    },
+    {
+      "task": "result-check-exit-code",
+      "probe_file": "evidence/result-check-exit-code/audit/test_audit_result_check_exit_code.py",
+      "sha256": "fcdee4aef5050df611c076c33a43b15285dd71b26fa88b413a210f4b28a6034d",
+      "recorded_at": "2026-12-04T11:21:48+00:00",
+      "session_id": "fca656cc-4c3c-488d-aeb1-1412c3b2cbb0",
+      "models": [
+        "claude-opus-5-5[1m]"
+      ],
+      "est_cost_usd": 0.2765642,
+      "probes": [
+        {
+          "name": "test_r1_ordinary_success_returns_same_result",
+          "clause": "R1",
+          "kind": "ordinary",
+          "prediction": "PREDICTION: command echoing \"hi\" and exiting 0; result.check_exit_code() -> returns the very same Result object, so .output is \"hi\\n\". BASIS: R1 \"returns the same Result object\", \"default value of expected is 0\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r2_ordinary_uncaught_exception_full_message",
+          "clause": "R2",
+          "kind": "ordinary",
+          "prediction": "PREDICTION: command echoes \"working\" then raises RuntimeError(\"kaput\"); check_exit_code() -> AssertionError with message \"Expected exit code 0, got 1.\\nException: RuntimeError: kaput\\nOutput:\\nworking\" and __cause__ is result.exception. BASIS: R2 first line, R4 \"Exception: {type name}: {str(exception)}\" and \"__cause__ is the very object\", R6 \"Output:\" followed by text, joined with \\n.",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r1_tricky_exception_with_matching_expected_returns",
+          "clause": "R1",
+          "kind": "tricky",
+          "prediction": "PREDICTION: command raises ValueError (exit_code 1); check_exit_code(1) -> no error, returns the same Result. BASIS: R1 \"When the result's exit_code equals expected, the method returns the same Result object\"; R4 only applies \"If the check fails\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r5_tricky_ctx_exit_multiline_output_trailing_newlines",
+          "clause": "R5",
+          "kind": "tricky",
+          "prediction": "PREDICTION: command echoes \"a\\nb\\n\\n\" then ctx.exit(3); check_exit_code() -> AssertionError with message exactly \"Expected exit code 0, got 3.\\nOutput:\\na\\nb\" (no Exception line, inner newline kept, trailing newlines stripped) and __cause__ None. BASIS: R5 \"SystemExit ... the message has no Exception: line and ... __cause__ equal to None\"; R6 \"all trailing newline characters removed\", \"Output: followed on the next lines by that text\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r3_tricky_none_accepts_usage_error_rejects_zero_newline_only_output",
+          "clause": "R3",
+          "kind": "tricky",
+          "prediction": "PREDICTION: usage error (exit 2) with check_exit_code(None) -> returns result; command printing only newlines and exiting 0 with check_exit_code(None) -> AssertionError \"Expected a non-zero exit code, got 0.\\nOutput: (empty)\" with __cause__ None. BASIS: R3 \"any non-zero exit code is accepted (including ... 2 for usage errors)\" and \"Expected a non-zero exit code, got 0.\"; R5 exception None -> no Exception line; R6 \"only newlines\" -> \"Output: (empty)\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        },
+        {
+          "name": "test_r7_tricky_bool_and_str_rejected_even_when_equal",
+          "clause": "R7",
+          "kind": "tricky",
+          "prediction": "PREDICTION: successful run (exit_code 0); check_exit_code(False) -> TypeError \"'expected' must be an int or None, got bool.\" despite False == 0; check_exit_code(\"0\") -> TypeError \"... got str.\"; failing run (exit 1) with check_exit_code(True) -> TypeError, not AssertionError. BASIS: R7 \"including bool values\", \"validation happens before the exit code is compared\".",
+          "reference": "passed",
+          "base": "failed",
+          "disposition": "agrees"
+        }
+      ],
+      "ambiguities": [
+        "an exception whose str() is empty, e.g. ValueError(). Reading A: the\n# second line is \"Exception: ValueError: \" (literal template, trailing space kept).\n# Reading B: the line is \"Exception: ValueError\" (separator dropped / line stripped).\n#",
+        "output ending in \"\\r\\n\" (e.g. text written with Windows line endings).\n# Reading A: \"\\r\" counts as a newline character and is stripped along with \"\\n\".\n# Reading B: only \"\\n\" is stripped, leaving a trailing \"\\r\" in the Output section.\n#",
+        "output consisting only of whitespace other than newlines (e.g. \"  \\n\").\n# Reading A: only newlines are removed, so the text \"  \" is non-empty and printed\n# after \"Output:\". Reading B: the text is considered blank -> \"Output: (empty)\"."
+      ],
+      "agree": 6,
+      "disagree": [],
+      "session_paths_outside_worktree": []
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "solver": "opus-r1",
+  "tasks": 3,
+  "mean_reward": 1.0,
+  "fully_solved": 3,
+  "results": [
+    {
+      "task": "byte-size-param-type",
+      "reward": 1.0,
+      "patch_lines": 170,
+      "f2p_passed": 24,
+      "f2p_total": 24,
+      "p2p_failed_count": 0,
+      "f2p_failed": [],
+      "solver": "opus-r1",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "turns": 9,
+      "llm_is_error": false,
+      "est_cost_usd": 0.3532964
+    },
+    {
+      "task": "group-subcommand-abbreviations",
+      "reward": 1.0,
+      "patch_lines": 110,
+      "f2p_passed": 21,
+      "f2p_total": 21,
+      "p2p_failed_count": 0,
+      "f2p_failed": [],
+      "solver": "opus-r1",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "turns": 8,
+      "llm_is_error": false,
+      "est_cost_usd": 0.3047588
+    },
+    {
+      "task": "result-check-exit-code",
+      "reward": 1.0,
+      "patch_lines": 59,
+      "f2p_passed": 20,
+      "f2p_total": 20,
+      "p2p_failed_count": 0,
+      "f2p_failed": [],
+      "solver": "opus-r1",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "turns": 5,
+      "llm_is_error": false,
+      "est_cost_usd": 0.0866148
+    }
+  ]
+}

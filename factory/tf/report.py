@@ -1,6 +1,8 @@
 """Aggregate all evidence into REPORT.md (judges' entry point for validation evidence)."""
 from __future__ import annotations
 
+import re
+
 from .core import EVIDENCE, ROOT, read_json, write
 
 
@@ -73,6 +75,57 @@ def report() -> None:
                 L.append(f"- G9: `{k}` against the amended tests: **{v}**")
             L.append("")
 
+    au = read_json(EVIDENCE / "audit.json")
+    if au and au.get("results"):
+        L += ["## Independent behaviour audit (`tf audit`)", "",
+              "For every shipped task, a fresh Claude Code session read ONLY instruction.md (plus the repository at "
+              "the base commit). It never saw the reference, the tests or the mutants. It wrote its predictions as "
+              "probe tests: ordinary cases and tricky interactions. Each probe file was hashed and logged in "
+              "`evidence/ledger.jsonl` before anything ran. The probes then ran against the shipped reference. Every "
+              "disagreement is triaged below. Caveat: the auditor is the same model family as the generator.", "",
+              f"**{au['probes']} probes on {au['tasks']} tasks: {au['agree']} agree with the reference, "
+              f"{au['disagree']} disagree, {au['ambiguities']} ambiguous inputs noted (not tested).**", "",
+              "| Task | Probes (ordinary / tricky) | Agree | Disagree | Ambiguities noted | Auditor read task files? |",
+              "|---|---|---|---|---|---|"]
+        for r in au["results"]:
+            ps = r.get("probes", [])
+            if r.get("error"):
+                L.append(f"| `{r['task']}` | error: {r['error'][:80]} | | | | |")
+                continue
+            L.append(f"| [`{r['task']}`]({r['probe_file']}) | {len(ps)} ({sum(p['kind'] == 'ordinary' for p in ps)} / "
+                     f"{sum(p['kind'] == 'tricky' for p in ps)}) | {r['agree']} | {len(r['disagree'])} | "
+                     f"{len(r.get('ambiguities', []))} | {'no' if not r.get('session_paths_outside_worktree') else 'CHECK'} |")
+        dis = [(r["task"], p) for r in au["results"] for p in r.get("probes", []) if p.get("reference") != "passed"]
+        if dis:
+            L += ["", "Disagreements and their disposition:", "",
+                  "| Task | Probe | Prediction | Reference result | Disposition |", "|---|---|---|---|---|"]
+            for t, p in dis:
+                pred = p.get("prediction", "").replace("|", "\\|").replace("\n", " ")[:220]
+                L.append(f"| `{t}` | `{p['name']}` | {pred} | {p['reference']} | {p.get('disposition', 'untriaged')} |")
+        cal = read_json(EVIDENCE / "audit_calibration.json")
+        if cal:
+            L += ["", "**Calibration: would this audit have caught the defects we already know about?** We ran each "
+                  "amended task's probes against its previous, known-wrong reference.", "",
+                  "| Task | Known defect (fixed by amendment) | Probes failing the old reference | Flagged? |",
+                  "|---|---|---|---|"]
+            for c in cal:
+                L.append(f"| `{c['task']}` | amendment {c['amendment']} | {len(c['probes_failing_old_reference'])}/{c['probes']} | "
+                         f"{'yes' if c['flagged'] else '**no**'} |")
+            caught = sum(c["flagged"] for c in cal)
+            L += ["", f"The audit flagged **{caught} of {len(cal)}** known defects, even though its probes were written from "
+                  "the amended instructions that now state those cases. A clean audit is therefore weak evidence: "
+                  "the outside reviewers found all three defects, and this same-family model auditor found none. "
+                  "We did not tune the audit prompt against these three cases, because that would make this check "
+                  "meaningless."]
+        amb = [(r["task"], a) for r in au["results"] for a in r.get("ambiguities", [])]
+        if amb:
+            L += ["", "<details><summary>Ambiguous inputs the auditor declined to predict "
+                  f"({len(amb)}; untested, so no solver is penalised for them)</summary>", ""]
+            for t, a in amb:
+                L.append(f"- `{t}`: " + " ".join(x.lstrip("# ").strip() for x in a.splitlines()).strip()[:400])
+            L += ["", "</details>"]
+        L.append("")
+
     grades = sorted(EVIDENCE.glob("*/grade_*.json"))
     if grades:
         L += ["## Patches graded with Harbor (`tf grade`)", "",
@@ -87,6 +140,8 @@ def report() -> None:
     solvers = [(p.stem.removeprefix("blind_solve").lstrip("_") or "default", read_json(p))
                for p in sorted(EVIDENCE.glob("blind_solve*.json"))]
     solvers = [(n, s) for n, s in solvers if s and s.get("results")]
+    repeats = [(n, s) for n, s in solvers if re.search(r"-r\d+$", n)]
+    solvers = [(n, s) for n, s in solvers if not re.search(r"-r\d+$", n)]
     if solvers:
         by = {n: {x["task"]: x for x in s["results"]} for n, s in solvers}
         names = [n for n, _ in solvers]
@@ -110,6 +165,21 @@ def report() -> None:
             L.append(f"- **{n}** ({', '.join(models) or 'account default model'}): mean reward "
                      f"**{s['mean_reward']}**, fully solved **{s['fully_solved']}/{s['tasks']}**")
         L.append("- *regraded*: the saved patch was graded again after the task's tests changed (no new LLM call).")
+
+    if repeats:
+        groups: dict = {}
+        for n, s_ in repeats:
+            for x in s_["results"]:
+                groups.setdefault((n.rsplit("-r", 1)[0], x["task"]), []).append(x)
+        L += ["", "### Targeted follow-up: repeated fresh attempts", "",
+              "Selected tasks, not a random sample: the two tasks where a solver lost credit, plus one control task "
+              "both solved. Every attempt is a fresh session on the current instruction, with the same settings.", "",
+              "| Solver | Task | Attempts | Full reward | Lost feature tests | Broke existing tests | Rewards |",
+              "|---|---|---|---|---|---|---|"]
+        for (solver, task), xs in sorted(groups.items()):
+            L.append(f"| {solver} | `{task}` | {len(xs)} | {sum(x['reward'] == 1.0 for x in xs)} | "
+                     f"{sum(bool(x.get('f2p_failed')) for x in xs)} | {sum(bool(x.get('p2p_failed_count')) for x in xs)} | "
+                     f"{', '.join(str(x['reward']) for x in xs)} |")
 
     pre = sorted(EVIDENCE.glob("*/blind_solve*_pre-amendment.json"))
     if pre:

@@ -115,6 +115,60 @@ An external review found an input that an accepted task mishandles. A person sup
 - Previous reference kept at `evidence/_cells/shell-completion/amend1_previous_reference.patch`
 - G9: `CX_previous_reference` against the amended tests: **killed**
 
+## Independent behaviour audit (`tf audit`)
+
+For every shipped task, a fresh Claude Code session read ONLY instruction.md (plus the repository at the base commit). It never saw the reference, the tests or the mutants. It wrote its predictions as probe tests: ordinary cases and tricky interactions. Each probe file was hashed and logged in `evidence/ledger.jsonl` before anything ran. The probes then ran against the shipped reference. Every disagreement is triaged below. Caveat: the auditor is the same model family as the generator.
+
+**52 probes on 9 tasks: 52 agree with the reference, 0 disagree, 21 ambiguous inputs noted (not tested).**
+
+| Task | Probes (ordinary / tricky) | Agree | Disagree | Ambiguities noted | Auditor read task files? |
+|---|---|---|---|---|---|
+| [`byte-size-param-type`](evidence/byte-size-param-type/audit/test_audit_byte_size_param_type.py) | 5 (2 / 3) | 5 | 0 | 3 | no |
+| [`completion-unique-values`](evidence/completion-unique-values/audit/test_audit_completion_unique_values.py) | 6 (2 / 4) | 6 | 0 | 2 | no |
+| [`group-subcommand-abbreviations`](evidence/group-subcommand-abbreviations/audit/test_audit_group_subcommand_abbreviations.py) | 6 (2 / 4) | 6 | 0 | 2 | no |
+| [`inherit-parent-param-value`](evidence/inherit-parent-param-value/audit/test_audit_inherit_parent_param_value.py) | 6 (2 / 4) | 6 | 0 | 2 | no |
+| [`int-set-param-type`](evidence/int-set-param-type/audit/test_audit_int_set_param_type.py) | 6 (2 / 4) | 6 | 0 | 2 | no |
+| [`option-conflicts-with-requires`](evidence/option-conflicts-with-requires/audit/test_audit_option_conflicts_with_requires.py) | 6 (2 / 4) | 6 | 0 | 3 | no |
+| [`option-help-group-sections`](evidence/option-help-group-sections/audit/test_audit_option_help_group_sections.py) | 5 (1 / 4) | 5 | 0 | 2 | no |
+| [`option-unique-max-count`](evidence/option-unique-max-count/audit/test_audit_option_unique_max_count.py) | 6 (2 / 4) | 6 | 0 | 2 | no |
+| [`result-check-exit-code`](evidence/result-check-exit-code/audit/test_audit_result_check_exit_code.py) | 6 (2 / 4) | 6 | 0 | 3 | no |
+
+**Calibration: would this audit have caught the defects we already know about?** We ran each amended task's probes against its previous, known-wrong reference.
+
+| Task | Known defect (fixed by amendment) | Probes failing the old reference | Flagged? |
+|---|---|---|---|
+| `group-subcommand-abbreviations` | amendment 1 | 0/6 | **no** |
+| `byte-size-param-type` | amendment 1 | 0/5 | **no** |
+| `completion-unique-values` | amendment 1 | 0/6 | **no** |
+
+The audit flagged **0 of 3** known defects, even though its probes were written from the amended instructions that now state those cases. A clean audit is therefore weak evidence: the outside reviewers found all three defects, and this same-family model auditor found none. We did not tune the audit prompt against these three cases, because that would make this check meaningless.
+
+<details><summary>Ambiguous inputs the auditor declined to predict (21; untested, so no solver is penalised for them)</summary>
+
+- `byte-size-param-type`: bool input such as True / False. R5 says a Python `int` "(not `bool`)" is accepted, but does not say what happens to a bool: one reading is that it fails with "True is not a valid byte size."; another is that it falls through to some other handling (e.g. str(True) -> "True" -> invalid, with a different repr in the message: "'True' is not a valid byte size.").
+- `byte-size-param-type`: non-ASCII digits or whitespace, e.g. "４２" (fullwidth 42) or "10\tKB". "decimal digits" / "whitespace" could mean ASCII only (reject / accept only spaces) or Unicode categories as Python's str.isdigit / \d / \s would match (accept).
+- `byte-size-param-type`: a value that is both not whole and out of range, e.g. ByteSize(max=10) with "100.5B": the instruction does not state whether the "not a whole number" or the range error takes precedence (most likely the whole-number error since the range message needs a converted integer, but not stated).
+- `completion-unique-values`: option with multiple=True and nargs=2 (complete_unique=True), args ["--p", "a", "b", "--p"]. The processed value is (("a", "b"),), so under R6 a literal reading compares candidates to str(("a", "b")) and excludes nothing; a "per-token" reading would exclude "a" and "b". Both are defensible, so no probe is written.
+- `completion-unique-values`: an option name given on the command line but whose value fails type conversion in resilient parsing (e.g. int option given "--n x --n"). Click resets the value to UNSET, so one reading excludes nothing; another excludes the raw "x". Not probed.
+- `group-subcommand-abbreviations`: "sorted alphabetically" with mixed-case registered names, e.g. commands `beta` and `Alpha` (no normalize func) is not exercised since neither shares a prefix; but with token_normalize_func=str.lower and commands `apple`, `Apricot`, typing `ap` -> the list could be sorted case-sensitively ("Apricot, apple") or case-insensitively/by normalized form ("apple, Apricot"). Both readings of "alphabeticall
+- `group-subcommand-abbreviations`: with token_normalize_func=str.lower and two registered commands `Start` and `START`, typing `start` (no direct match for the lowercase name) -> both have a normalized registered name equal to the normalized typed name. R3 says such a command "counts as an exact match" but does not say which one wins or whether this is an ambiguity error.
+- `inherit-parent-param-value`: Parent option is a flag/`multiple=True`/`nargs` option whose final value in ctx.params is a bool or tuple, and the inheriting parameter has a different shape (e.g. a non-multiple string option). One reading: the raw parent value is passed through the child's type conversion and may error or be stringified; another reading: the implementation adapts the value. The text says it is "processed ... lik
+- `inherit-parent-param-value`: Parent's parameter source is COMMANDLINE but its final value is None (e.g. a callback returning None). One reading: it is still inherited (source rules only), giving the child None with source INHERITED; another: None is treated as "no value" and the search continues / falls back to the child's default.
+- `int-set-param-type`: IntSet(max=5).convert("9-7,1") contains both a descending range (R4) and, depending on interpretation, out-of-range numbers (R5). R3 only fixes that malformed-input errors precede R4 and R5; the relative order of R4 and R5 is not stated. Reading A: "9-7 is a descending range." Reading B: the bounds check runs first on the endpoints and reports "7 is not in the range x<=5." (or similar).
+- `int-set-param-type`: IntSet().convert([True, 2]) — bool is a subclass of int in Python. Reading A: True counts as an int value and the result is (1, 2). Reading B: only exact int is accepted and the R3 message "[True, 2] is not a valid integer set." is raised.
+- `option-conflicts-with-requires`: Option with show_envvar=True and envvar set (e.g. --user with envvar="U", show_envvar=True). Option.get_error_hint appends " (env var: 'U')" in Click's other usage errors. Reading 1: "rendered as in Click's other usage errors" means the env var suffix is included in {A}/{B}. Reading 2: R2's explicit description ("its option strings, each in single quotes, joined by ` / `") excludes the suffix.
+- `option-conflicts-with-requires`: R6 under resilient_parsing=True (unknown referenced name). Reading 1: TypeError is still raised ("whether or not any option was provided" makes it a configuration error). Reading 2: R7 says the context "is created normally", so nothing is raised. R7 only mentions violations, but it is not explicit.
+- `option-conflicts-with-requires`: An option whose value comes from an environment variable that is set to the empty string. Click treats an empty envvar as unset in some paths; whether the source is ENVIRONMENT (provided) or DEFAULT (not provided) depends on existing Click behaviour, not decided by the instruction.
+- `option-help-group-sections`: help_group=" Net " (non-empty with surrounding spaces). R2 says the heading is used verbatim with no trimming, so one reading renders " Net :" (write_heading adds the current indent in front). Another reading is that the section heading line could still be normalised by the formatter's indentation. Not probed beyond the R2 example.
+- `option-help-group-sections`: a non-str help_group (e.g. 123) — R1 annotates `str | None` but R6 only specifies empty/whitespace strings; an implementation may raise (TypeError or ValueError) or accept and str() it.
+- `option-unique-max-count`: click.Option(["--x"], max_count=0) (no multiple=True) violates two R7 rules at once. Reading A: TypeError("'max_count' is only valid with 'multiple'.") is raised because the multiple check runs first. Reading B: ValueError("'max_count' must be at least 1.") is raised because the range check runs first. R7 gives no order.
+- `option-unique-max-count`: unique=True with a default that contains duplicates and a value from the command line: the CLI value replaces the default (normal click behaviour), so this is decided; but whether `show_default` help text shows the de-duplicated default or the raw default is not specified. Reading A: help shows the raw default. Reading B: help shows the de-duplicated default.
+- `result-check-exit-code`: an exception whose str() is empty, e.g. ValueError(). Reading A: the second line is "Exception: ValueError: " (literal template, trailing space kept). Reading B: the line is "Exception: ValueError" (separator dropped / line stripped).
+- `result-check-exit-code`: output ending in "\r\n" (e.g. text written with Windows line endings). Reading A: "\r" counts as a newline character and is stripped along with "\n". Reading B: only "\n" is stripped, leaving a trailing "\r" in the Output section.
+- `result-check-exit-code`: output consisting only of whitespace other than newlines (e.g. "  \n"). Reading A: only newlines are removed, so the text "  " is non-empty and printed after "Output:". Reading B: the text is considered blank -> "Output: (empty)".
+
+</details>
+
 ## Patches graded with Harbor (`tf grade`)
 
 | Task | Patch | Harbor reward | Feature tests passed | Failing feature tests |
@@ -143,6 +197,19 @@ Each solver is a fresh Claude Code session with no tests, no reference and no ab
 - **default** (claude-opus-5-5[1m]): mean reward **1.0**, fully solved **9/9**
 - **haiku** (claude-haiku-5-5): mean reward **0.878**, fully solved **7/9**
 - *regraded*: the saved patch was graded again after the task's tests changed (no new LLM call).
+
+### Targeted follow-up: repeated fresh attempts
+
+Selected tasks, not a random sample: the two tasks where a solver lost credit, plus one control task both solved. Every attempt is a fresh session on the current instruction, with the same settings.
+
+| Solver | Task | Attempts | Full reward | Lost feature tests | Broke existing tests | Rewards |
+|---|---|---|---|---|---|---|
+| haiku | `byte-size-param-type` | 3 | 2 | 0 | 1 | 0.0, 1.0, 1.0 |
+| haiku | `group-subcommand-abbreviations` | 3 | 3 | 0 | 0 | 1.0, 1.0, 1.0 |
+| haiku | `result-check-exit-code` | 3 | 3 | 0 | 0 | 1.0, 1.0, 1.0 |
+| opus | `byte-size-param-type` | 3 | 3 | 0 | 0 | 1.0, 1.0, 1.0 |
+| opus | `group-subcommand-abbreviations` | 3 | 3 | 0 | 0 | 1.0, 1.0, 1.0 |
+| opus | `result-check-exit-code` | 3 | 3 | 0 | 0 | 1.0, 1.0, 1.0 |
 
 ### Blind patches written before an amendment, graded against the amended tests
 

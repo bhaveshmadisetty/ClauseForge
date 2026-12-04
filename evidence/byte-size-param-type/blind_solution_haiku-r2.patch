@@ -1,0 +1,157 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index fa485a0..2760180 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -51,6 +51,7 @@ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
++from .types import ByteSize as ByteSize
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
+diff --git a/src/click/types.py b/src/click/types.py
+index e71c1c2..be0a02d 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -3,6 +3,7 @@ from __future__ import annotations
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -751,6 +752,132 @@ class UUIDParameterType(ParamType):
+         return "UUID"
+ 
+ 
++class ByteSize(ParamType):
++    """Parse a human-readable size, such as ``10MB`` or ``1.5 GiB``, into
++    an exact number of bytes. Decimal units (``KB``, ``MB``, ...) use
++    powers of 1000, and binary units (``KiB``, ``MiB``, ...) use powers
++    of 1024. Units are case-insensitive, and a value without a unit is
++    a number of bytes.
++
++    The result is always an ``int``, and a value that does not come to a
++    whole number of bytes is rejected.
++
++    :param min: The smallest accepted size, as an integer number of bytes
++        or a size string.
++    :param max: The largest accepted size, as an integer number of bytes
++        or a size string. Both bounds are inclusive.
++
++    .. versionadded:: 8.4
++    """
++
++    name = "byte size"
++
++    units: t.ClassVar[dict[str, int]] = {
++        "": 1,
++        "b": 1,
++        "k": 1000,
++        "kb": 1000,
++        "m": 1000**2,
++        "mb": 1000**2,
++        "g": 1000**3,
++        "gb": 1000**3,
++        "t": 1000**4,
++        "tb": 1000**4,
++        "kib": 1024,
++        "mib": 1024**2,
++        "gib": 1024**3,
++        "tib": 1024**4,
++    }
++
++    _pattern = re.compile(r"([0-9]+)(?:\.([0-9]+))?\s*([A-Za-z]*)")
++
++    def __init__(
++        self,
++        min: int | str | None = None,
++        max: int | str | None = None,
++    ) -> None:
++        self.min = self._resolve_bound(min)
++        self.max = self._resolve_bound(max)
++
++    def to_info_dict(self) -> dict[str, t.Any]:
++        info_dict = super().to_info_dict()
++        info_dict.update(min=self.min, max=self.max)
++        return info_dict
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
++        return "SIZE"
++
++    def _resolve_bound(self, bound: int | str | None) -> int | None:
++        if bound is None or isinstance(bound, int):
++            return bound
++
++        return self._parse(bound, None, None)
++
++    def _parse(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> int:
++        invalid = _("{value!r} is not a valid byte size.").format(value=value)
++        match = (
++            self._pattern.fullmatch(value.strip()) if isinstance(value, str) else None
++        )
++
++        if match is None:
++            self.fail(invalid, param, ctx)
++
++        whole, fraction, unit = match.groups()
++        fraction = fraction or ""
++        multiplier = self.units.get(unit.lower())
++
++        if multiplier is None:
++            self.fail(invalid, param, ctx)
++
++        # Integer arithmetic keeps the result exact for any number of digits.
++        size, remainder = divmod(
++            int(whole + fraction) * multiplier, 10 ** len(fraction)
++        )
++
++        if remainder:
++            self.fail(
++                _("{value!r} is not a whole number of bytes.").format(value=value),
++                param,
++                ctx,
++            )
++
++        return size
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> t.Any:
++        if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
++            size = value
++        else:
++            size = self._parse(value, param, ctx)
++
++        lt_min = self.min is not None and size < self.min
++        gt_max = self.max is not None and size > self.max
++
++        if lt_min or gt_max:
++            self.fail(
++                _("{value} is not in the range {range}.").format(
++                    value=size, range=self._describe_range()
++                ),
++                param,
++                ctx,
++            )
++
++        return size
++
++    def _describe_range(self) -> str:
++        """Describe the range for use in error messages."""
++        if self.min is None:
++            return f"x<={self.max}"
++
++        if self.max is None:
++            return f"x>={self.min}"
++
++        return f"{self.min}<=x<={self.max}"
++
++
+ class File(ParamType):
+     """Declares a parameter to be a file for reading or writing.  The file
+     is automatically closed once the context tears down (after the command

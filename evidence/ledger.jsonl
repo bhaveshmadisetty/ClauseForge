@@ -172,3 +172,42 @@
 {"ts": "2026-12-04T16:22:02", "event": "blind_solve", "task": "completion-unique-values", "solver": "default", "reward": 1.0, "f2p": "27/27"}
 {"ts": "2026-12-04T16:23:56", "event": "blind_solve", "task": "group-subcommand-abbreviations", "solver": "haiku", "reward": 0.9048, "f2p": "19/21"}
 {"ts": "2026-12-04T16:24:24", "event": "blind_solve", "task": "completion-unique-values", "solver": "haiku", "reward": 1.0, "f2p": "27/27"}
+{"ts": "2026-12-04T16:51:48", "event": "audit_predictions_recorded", "task": "result-check-exit-code", "sha256": "fcdee4aef5050df611c076c33a43b15285dd71b26fa88b413a210f4b28a6034d", "session_id": "fca656cc-4c3c-488d-aeb1-1412c3b2cbb0"}
+{"ts": "2026-12-04T16:51:51", "event": "audit", "task": "result-check-exit-code", "probes": 6, "agree": 6, "disagree": 0, "ambiguities": 3}
+{"ts": "2026-12-04T16:52:42", "event": "audit_predictions_recorded", "task": "byte-size-param-type", "sha256": "5d287e77522013f4dfa9d073a0f9e1cb954918251bcf47e81c6fc82133a50086", "session_id": "e4df4b3c-b0ed-4660-b8a9-8fc30b82ee40"}
+{"ts": "2026-12-04T16:52:45", "event": "audit", "task": "byte-size-param-type", "probes": 5, "agree": 5, "disagree": 0, "ambiguities": 3}
+{"ts": "2026-12-04T16:52:54", "event": "audit_predictions_recorded", "task": "group-subcommand-abbreviations", "sha256": "4bc7483221dbb1290ab8c7ae857de75f82fcd71d0c653d7c14c6ba021e022384", "session_id": "7567b06b-66af-4585-89c9-defedb2fbde3"}
+{"ts": "2026-12-04T16:52:57", "event": "audit", "task": "group-subcommand-abbreviations", "probes": 6, "agree": 6, "disagree": 0, "ambiguities": 2}
+{"ts": "2026-12-04T16:53:01", "event": "audit_predictions_recorded", "task": "completion-unique-values", "sha256": "7f0a67fb55b8316eea19081bac0006e7171328eb21fefaa9d0b45dd930930db3", "session_id": "b370eaf5-6164-42d9-bd0f-2d684ec08072"}
+{"ts": "2026-12-04T16:53:05", "event": "audit", "task": "completion-unique-values", "probes": 6, "agree": 6, "disagree": 0, "ambiguities": 2}
+{"ts": "2026-12-04T16:53:26", "event": "audit_predictions_recorded", "task": "inherit-parent-param-value", "sha256": "c0421f2658e1384399b841c157c9070f679d9ad4cfc1f3b60bd664da6302eabd", "session_id": "b59f21d9-883b-46a3-9d8e-746f38d50589"}
+{"ts": "2026-12-04T16:53:29", "event": "audit", "task": "inherit-parent-param-value", "probes": 6, "agree": 6, "disagree": 0, "ambiguities": 2}
+{"ts": "2026-12-04T16:53:35", "event": "audit_predictions_recorded", "task": "int-set-param-type", "sha256": "de571a17c7ad033d172101a23dcd9708a0b92146957c31e56f47c43771064081", "session_id": "ca1e668c-eca0-405d-ad33-eda0c1801e3f"}
+{"ts": "2026-12-04T16:53:39", "event": "audit", "task": "int-set-param-type", "probes": 6, "agree": 6, "disagree": 0, "ambiguities": 2}
+{"ts": "2026-12-04T16:53:51", "event": "audit_predictions_recorded", "task": "option-conflicts-with-requires", "sha256": "bdbbd823e48654ea4a2f69e848aeb3f79ac34f2134d86e0701a19fc8fbd543ea", "session_id": "886910d4-b68f-400c-831e-f6b891d41fd5"}
+{"ts": "2026-12-04T16:53:54", "event": "audit", "task": "option-conflicts-with-requires", "probes": 6, "agree": 6, "disagree": 0, "ambiguities": 3}
+{"ts": "2026-12-04T16:54:17", "event": "audit_predictions_recorded", "task": "option-unique-max-count", "sha256": "7d8710d5a1e7ca1e2104515c19f61f97150d5f6cfce1bd7c8e3a522b6bc251ff", "session_id": "31b0c054-2d4c-489f-aa0d-b21c712f5361"}
+{"ts": "2026-12-04T16:54:19", "event": "audit", "task": "option-unique-max-count", "probes": 6, "agree": 6, "disagree": 0, "ambiguities": 2}
+{"ts": "2026-12-04T16:54:20", "event": "audit_predictions_recorded", "task": "option-help-group-sections", "sha256": "0835a037f3072b7a8573087003107144762ab5de46430aa7df39a9dbb27f5e41", "session_id": "c8ca893a-a48e-441b-95da-d121badfaf7a"}
+{"ts": "2026-12-04T16:54:23", "event": "audit", "task": "option-help-group-sections", "probes": 5, "agree": 5, "disagree": 0, "ambiguities": 2}
+{"ts": "2026-12-04T16:54:25", "event": "blind_solve", "task": "byte-size-param-type", "solver": "opus-r1", "reward": 1.0, "f2p": "24/24"}
+{"ts": "2026-12-04T16:54:57", "event": "audit_calibration", "task": "group-subcommand-abbreviations", "flagged": false, "failing": 0}
+{"ts": "2026-12-04T16:55:00", "event": "audit_calibration", "task": "byte-size-param-type", "flagged": false, "failing": 0}
+{"ts": "2026-12-04T16:55:03", "event": "audit_calibration", "task": "completion-unique-values", "flagged": false, "failing": 0}
+{"ts": "2026-12-04T16:56:06", "event": "blind_solve", "task": "group-subcommand-abbreviations", "solver": "opus-r1", "reward": 1.0, "f2p": "21/21"}
+{"ts": "2026-12-04T16:58:35", "event": "blind_solve", "task": "result-check-exit-code", "solver": "opus-r1", "reward": 1.0, "f2p": "20/20"}
+{"ts": "2026-12-04T16:59:47", "event": "blind_solve", "task": "group-subcommand-abbreviations", "solver": "haiku-r1", "reward": 1.0, "f2p": "21/21"}
+{"ts": "2026-12-04T17:00:21", "event": "blind_solve", "task": "byte-size-param-type", "solver": "haiku-r1", "reward": 0.0, "f2p": "24/24"}
+{"ts": "2026-12-04T17:00:48", "event": "blind_solve", "task": "group-subcommand-abbreviations", "solver": "opus-r2", "reward": 1.0, "f2p": "21/21"}
+{"ts": "2026-12-04T17:00:51", "event": "blind_solve", "task": "byte-size-param-type", "solver": "opus-r2", "reward": 1.0, "f2p": "24/24"}
+{"ts": "2026-12-04T17:01:28", "event": "blind_solve", "task": "result-check-exit-code", "solver": "haiku-r1", "reward": 1.0, "f2p": "20/20"}
+{"ts": "2026-12-04T17:02:15", "event": "blind_solve", "task": "result-check-exit-code", "solver": "opus-r2", "reward": 1.0, "f2p": "20/20"}
+{"ts": "2026-12-04T17:03:39", "event": "blind_solve", "task": "byte-size-param-type", "solver": "haiku-r2", "reward": 1.0, "f2p": "24/24"}
+{"ts": "2026-12-04T17:03:43", "event": "blind_solve", "task": "group-subcommand-abbreviations", "solver": "haiku-r2", "reward": 1.0, "f2p": "21/21"}
+{"ts": "2026-12-04T17:04:14", "event": "blind_solve", "task": "group-subcommand-abbreviations", "solver": "opus-r3", "reward": 1.0, "f2p": "21/21"}
+{"ts": "2026-12-04T17:04:15", "event": "blind_solve", "task": "byte-size-param-type", "solver": "opus-r3", "reward": 1.0, "f2p": "24/24"}
+{"ts": "2026-12-04T17:05:04", "event": "blind_solve", "task": "result-check-exit-code", "solver": "haiku-r2", "reward": 1.0, "f2p": "20/20"}
+{"ts": "2026-12-04T17:05:38", "event": "blind_solve", "task": "result-check-exit-code", "solver": "opus-r3", "reward": 1.0, "f2p": "20/20"}
+{"ts": "2026-12-04T17:06:56", "event": "blind_solve", "task": "group-subcommand-abbreviations", "solver": "haiku-r3", "reward": 1.0, "f2p": "21/21"}
+{"ts": "2026-12-04T17:07:13", "event": "blind_solve", "task": "byte-size-param-type", "solver": "haiku-r3", "reward": 1.0, "f2p": "24/24"}
+{"ts": "2026-12-04T17:08:13", "event": "blind_solve", "task": "result-check-exit-code", "solver": "haiku-r3", "reward": 1.0, "f2p": "20/20"}

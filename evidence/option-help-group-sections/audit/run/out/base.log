@@ -1,0 +1,285 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+___________________ test_r1_ordinary_attribute_and_sections ____________________
+
+    def test_r1_ordinary_attribute_and_sections():
+        """PREDICTION: @click.option('--verbose') plus '--color'/'--width' with help_group='Output formatting' -> attribute values None / 'Output formatting'; help shows --verbose and --help under 'Options:', --color and --width under 'Output formatting:' after Options. BASIS: R1 'stored on the instance as the help_group attribute (None when not given)', 'not listed in the default Options: section'; R2 'heading is the group name used verbatim ... followed by a colon', 'rendered after the Options: section'."""
+        import click
+        from click.testing import CliRunner
+    
+        @click.command()
+        @click.option("--verbose", is_flag=True, help="Be loud.")
+        @click.option("--color", is_flag=True, help="Use color.", help_group="Output formatting")
+>       @click.option("--width", type=int, help="Width.", help_group="Output formatting")
+
+tests/test_audit_option_help_group_sections.py:14: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79765e8c7770>
+param_decls = ('--width',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = <class 'int'>, help = 'Width.', hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_group': 'Output formatting'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+src/click/core.py:2763: TypeError
+________________ test_r3_tricky_interleaved_and_hidden_ordering ________________
+
+    def test_r3_tricky_interleaved_and_hidden_ordering():
+        """PREDICTION: params declared as --h1 (Beta, hidden), --a1 (Alpha), --b1 (Beta), --a2 (Alpha), --b2 (Beta), --g1 (Gamma, hidden) -> 'Alpha:' section precedes 'Beta:', Alpha lists --a1 then --a2, Beta lists --b1 then --b2 only, no 'Gamma:' heading and no --h1/--g1. BASIS: R3 'order in which each group's first visible option appears', 'options are listed in declaration order, even when ... interleaved'; R4 'a hidden option does not influence the order', 'a group whose options are all hidden produces no section (and no heading)'."""
+        import click
+        from click.testing import CliRunner
+    
+        @click.command()
+        @click.option("--h1", hidden=True, help="Hidden beta.", help_group="Beta")
+        @click.option("--a1", help="A one.", help_group="Alpha")
+        @click.option("--b1", help="B one.", help_group="Beta")
+        @click.option("--a2", help="A two.", help_group="Alpha")
+        @click.option("--b2", help="B two.", help_group="Beta")
+>       @click.option("--g1", hidden=True, help="Hidden gamma.", help_group="Gamma")
+
+tests/test_audit_option_help_group_sections.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79765e8c6810>
+param_decls = ('--g1',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = 'Hidden gamma.', hidden = True
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_group': 'Gamma'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+src/click/core.py:2763: TypeError
+__________ test_r4_tricky_no_ungrouped_options_omits_options_section ___________
+
+    def test_r4_tricky_no_ungrouped_options_omits_options_section():
+        """PREDICTION: add_help_option=False with --host TEXT / --port INTEGER both in group 'Network' -> help is exactly 'Usage: cli [OPTIONS]\\n\\nNetwork:\\n  --host TEXT     Server host.\\n  --port INTEGER  Server port.\\n' (no 'Options:' heading). BASIS: R4 'If a command has no visible ungrouped option ... the Options: section is omitted entirely while the group sections are still rendered'; R2 formatting 'a blank line before the heading, entries indented by two spaces'."""
+        import click
+    
+        @click.command(add_help_option=False)
+        @click.option("--host", help="Server host.", help_group="Network")
+>       @click.option("--port", type=int, help="Server port.", help_group="Network")
+
+tests/test_audit_option_help_group_sections.py:78: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79765e90ffe0>
+param_decls = ('--port',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = <class 'int'>, help = 'Server port.'
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_group': 'Network'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+src/click/core.py:2763: TypeError
+________________ test_r5_tricky_group_sections_before_commands _________________
+
+    def test_r5_tricky_group_sections_before_commands():
+        """PREDICTION: click.Group with ungrouped --debug, '--retries' in group 'Network', and subcommand 'sync' -> 'Options:' then 'Network:' then 'Commands:' in that order, 'sync' listed under Commands. BASIS: R5 'all option sections (Options: and every group section) are rendered before the Commands: section'; R2 'rendered after the Options: section'."""
+        import click
+        from click.testing import CliRunner
+    
+        @click.group()
+        @click.option("--debug", is_flag=True, help="Debug mode.")
+>       @click.option("--retries", type=int, help="Retry count.", help_group="Network")
+
+tests/test_audit_option_help_group_sections.py:101: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79765e8c6510>
+param_decls = ('--retries',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = <class 'int'>, help = 'Retry count.'
+hidden = False, show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_group': 'Network'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+src/click/core.py:2763: TypeError
+____________ test_r6_tricky_whitespace_group_rejected_via_decorator ____________
+
+    def test_r6_tricky_whitespace_group_rejected_via_decorator():
+        """PREDICTION: @click.option('--x', help_group=' \\t ') and click.Option(['--y'], help_group='') -> ValueError "'help_group' must be a non-empty string." raised at option creation. BASIS: R6 'empty or whitespace-only string ... raises ValueError with the message ... when the option is created (this also applies when using @click.option)'."""
+        import click
+    
+        msg = re.escape("'help_group' must be a non-empty string.")
+    
+        with pytest.raises(ValueError, match=msg):
+>           click.Option(["--y"], help_group="")
+
+tests/test_audit_option_help_group_sections.py:128: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x79765e8c5f10>
+param_decls = ['--y'], show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'help_group': ''}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'help_group'
+
+src/click/core.py:2763: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_audit_option_help_group_sections.py::test_r1_ordinary_attribute_and_sections
+FAILED tests/test_audit_option_help_group_sections.py::test_r3_tricky_interleaved_and_hidden_ordering
+FAILED tests/test_audit_option_help_group_sections.py::test_r4_tricky_no_ungrouped_options_omits_options_section
+FAILED tests/test_audit_option_help_group_sections.py::test_r5_tricky_group_sections_before_commands
+FAILED tests/test_audit_option_help_group_sections.py::test_r6_tricky_whitespace_group_rejected_via_decorator
+5 failed in 0.29s

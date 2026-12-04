@@ -34,7 +34,8 @@ taxonomy cell ──► generator (Claude Code, headless, edit-only sandbox at t
 | External findings after the batch | **3** (2 wrong references, 1 ambiguous spec): all fixed by the factory; each old reference now fails the amended tests (G9; rewards 0.92 / 0.89 / 0.90) |
 | Cross-kill: pairs where another task's solution passes ≥1 of a task's feature tests | 0 / 72 (shows no duplicates; see note) |
 | Gate self-test: deliberate corruptions caught by the intended gate | **18 / 18** |
-| Blind solve, instruction.md only, graded by Harbor | **Opus 9 / 9**; **Haiku 7 / 9** on the current instructions: one regression (ByteSize, 0.0) and one feature bug (dispatch, 0.90) |
+| Independent behaviour audit (predictions from instruction.md only, recorded before running) | 52 / 52 probes agree, 21 ambiguities noted. **Calibration: it flagged 0 of the 3 known defects**, so a clean audit is weak evidence |
+| Blind solve, instruction.md only, graded by Harbor | **Opus 9 / 9**; **Haiku 7 / 9** on the current instructions. A targeted follow-up ran 3 more fresh attempts on the 2 failure tasks plus a control. Haiku's ByteSize regression recurred (2 of 4 attempts in total) but its dispatch crash did not (1 of 4); Opus failed none of its 12 attempts on those tasks |
 | LLM cost (API-equivalent estimate; run on a Claude subscription, $0 out of pocket) | $8.00 generation (≈ $0.89 per accepted task) + $1.40 for the 3 amendments |
 
 * **Sample outputs:** [`tasks/`](tasks) — every accepted package, ready for `harbor run`.
@@ -98,6 +99,8 @@ python -m tf blind                      # independent agent implements each task
 python -m tf blind --solver haiku --model claude-haiku-5-5    # a second, smaller blind solver
 python -m tf amend --cell param-type-rules --finding-file findings/byte-size-r3-precision.md   # external finding -> fix
 python -m tf grade <task_dir> <patch> --label <name>          # grade any patch on a task with Harbor
+python -m tf audit                     # independent predictions from instruction.md, run against each reference
+python -m tf blind --solver haiku --model claude-haiku-5-5 --repeats 3 --tasks <a,b>   # repeated fresh attempts
 python -m tf report                     # evidence/ -> REPORT.md
 ```
 
@@ -167,11 +170,26 @@ Batch-level evidence:
   respected (it imports `Decimal` inside the function). An agent that can run the test suite would see the
   failure, so this is a weak signal.
 
+  **Do these failures recur?** In a targeted follow-up (`tf blind --repeats 3`), each solver made 3 more fresh attempts on
+  dispatch, ByteSize and one control task. The tasks were chosen *because* they had failures, so this is not a random
+  sample. Opus earned full reward on all 9. Haiku hit the ByteSize import regression again once (2 of 4 attempts
+  in total, both via a top-level `decimal`/`fractions` import). It did not crash on dispatch again (1 of 4 in total),
+  and it solved the control task 3/3. So Haiku's misses are intermittent tendencies, not reliable separations: with
+  one run per task, a single result can mislead.
+
   **Did the blind solvers share the generator's blind spots?** Yes, on the two tasks we checked. Before the
   completion and dispatch amendments, *both* solvers' patches, written from the original instructions, made the same
   mistake as the reference: graded against the amended tests, they score exactly what the old reference scores (0.89
   and 0.90). On the amended instructions, Opus solved both. (On ByteSize the opposite happened: Opus's original blind patch used exact integer arithmetic and passes the amended tests.) The completion and dispatch cases are direct evidence for the same-model-family
   limitation below. The old patches and their grades are kept as `blind_*_pre-amendment.*` and listed in REPORT.md.
+* **Independent behaviour audit** (`tf audit`): for each task, a fresh Claude session reads only
+  `instruction.md` and the repository at the base commit, never the reference, tests or mutants. It writes predictions
+  as probe tests (ordinary cases and tricky interactions) and notes any input the wording leaves open. The probe file
+  is hashed into the ledger before anything runs; then the probes run against the reference. Result: 52/52 agree, and
+  21 ambiguous inputs are listed in REPORT.md. We then **calibrated** the audit by running its probes against the 3
+  known-wrong previous references. It flagged **none** of them. An auditor from the generator's model family shares
+  its blind spots, so we report the audit as a check that the reference matches a second reading of the spec, not
+  as a defect detector. All three real defects were found by outside reviewers.
 * **Gate self-test** (`tf selftest`): accepted tasks are deliberately corrupted (hollow tests, a weak
   suite, a wrong reference, a regression-breaking reference, a leaked solution, a deleted clause), and
   the report shows whether the intended gate rejects each one.
@@ -227,6 +245,9 @@ LLM cost per task is logged in `evidence/ledger.jsonl` and summarised in REPORT.
   files). No generation failed a test-level gate (G2–G6). The gates that would trigger such a repair are shown
   to fire by the gate self-test, but this batch never needed a test-level repair, so we cannot yet report how
   well the repair loop fixes one.
+* **We have no automated way to find defects like the three that outside reviewers found.** Neither the gates
+  nor the same-family audit caught them; the audit's calibration was 0/3. What would help: a human reviewer
+  predicting outcomes before reading the code, or an auditor model from another vendor.
 * **Passing every gate does not prove a task is correct.** "62/62" means the tests reject the 62 wrong
   implementations *the generator itself wrote*. External review then found problems in **3 of the 9** accepted tasks
   (two wrong references, one ambiguous spec; see the amendments above), all of which had passed every gate. For

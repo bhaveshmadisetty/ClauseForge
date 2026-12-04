@@ -1,0 +1,8 @@
+{
+"tests/test_audit_group_subcommand_abbreviations.py::test_r2_ordinary_unique_prefix_resolves_full_name": "failed",
+"tests/test_audit_group_subcommand_abbreviations.py::test_r2_tricky_chain_abbreviates_every_subcommand": "failed",
+"tests/test_audit_group_subcommand_abbreviations.py::test_r3_tricky_hidden_exact_name_beats_visible_prefix_match": "failed",
+"tests/test_audit_group_subcommand_abbreviations.py::test_r4_ordinary_ambiguous_prefix_lists_sorted_matches": "failed",
+"tests/test_audit_group_subcommand_abbreviations.py::test_r4_tricky_command_collection_ambiguity_across_sources": "failed",
+"tests/test_audit_group_subcommand_abbreviations.py::test_r5_tricky_hidden_sibling_does_not_cause_ambiguity": "failed"
+}

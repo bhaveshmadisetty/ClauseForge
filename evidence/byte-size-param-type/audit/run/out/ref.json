@@ -1,0 +1,7 @@
+{
+"tests/test_audit_byte_size_param_type.py::test_r2_ordinary_cli_lowercase_binary_unit": "passed",
+"tests/test_audit_byte_size_param_type.py::test_r3_tricky_float_trap_and_huge_fraction": "passed",
+"tests/test_audit_byte_size_param_type.py::test_r3_tricky_not_whole_reports_original_value_with_whitespace": "passed",
+"tests/test_audit_byte_size_param_type.py::test_r6_tricky_string_bounds_with_int_and_string_inputs": "passed",
+"tests/test_audit_byte_size_param_type.py::test_r7_ordinary_help_metavar_and_int_default": "passed"
+}

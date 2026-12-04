@@ -1,0 +1,8 @@
+{
+"tests/test_audit_option_conflicts_with_requires.py::test_r2_ordinary_conflict_reported_from_declaring_side": "failed",
+"tests/test_audit_option_conflicts_with_requires.py::test_r3_ordinary_requires_missing_and_satisfied": "failed",
+"tests/test_audit_option_conflicts_with_requires.py::test_r4_tricky_default_map_does_not_satisfy_but_envvar_does": "failed",
+"tests/test_audit_option_conflicts_with_requires.py::test_r5_tricky_first_violation_order": "failed",
+"tests/test_audit_option_conflicts_with_requires.py::test_r6_tricky_reference_to_argument_is_unknown": "failed",
+"tests/test_audit_option_conflicts_with_requires.py::test_r7_tricky_resilient_parsing_keeps_values": "failed"
+}

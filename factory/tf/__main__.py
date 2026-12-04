@@ -35,8 +35,13 @@ def main(argv=None):
     b.add_argument("--regrade", action="store_true", help="re-grade saved blind patches, no LLM call")
     b.add_argument("--solver", default="", help="name for a second blind solver; results stored separately")
     b.add_argument("--model", default=None, help="model for this solver, e.g. claude-haiku-5-5")
+    b.add_argument("--repeats", type=int, default=0,
+                   help="targeted follow-up: N fresh attempts stored as <solver>-r1..rN")
     am = sub.add_parser("amend"); am.add_argument("--repo", default="click"); am.add_argument("--cell", required=True)
     am.add_argument("--finding-file", required=True); am.add_argument("--no-harbor", action="store_true")
+    au = sub.add_parser("audit"); au.add_argument("--repo", default="click"); au.add_argument("--jobs", type=int, default=3)
+    au.add_argument("--tasks", default=""); au.add_argument("--summarise", action="store_true",
+                                                             help="only re-read results and dispositions")
     gr = sub.add_parser("grade"); gr.add_argument("task"); gr.add_argument("patch"); gr.add_argument("--label", required=True)
     st = sub.add_parser("selftest"); st.add_argument("--repo", default="click"); st.add_argument("--limit", type=int, default=3)
     a = ap.parse_args(argv)
@@ -76,6 +81,12 @@ def main(argv=None):
         print(f"caught {r['caught']}/{r['total']}")
     elif a.cmd == "blind":
         from .blind import blind
+        if a.repeats:
+            for i in range(1, a.repeats + 1):
+                r = blind(load_adapter(a.repo), a.jobs, a.tasks.split(",") if a.tasks else None, False,
+                          f"{a.solver or 'default'}-r{i}", a.model)
+                print(f"blind solve [{r['solver']}]: mean reward {r['mean_reward']}, fully solved {r['fully_solved']}/{r['tasks']}")
+            return
         r = blind(load_adapter(a.repo), a.jobs, a.tasks.split(",") if a.tasks else None, a.regrade,
                   a.solver, a.model)
         print(f"blind solve [{r['solver']}]:mean reward {r['mean_reward']}, fully solved {r['fully_solved']}/{r['tasks']}")
@@ -86,6 +97,11 @@ def main(argv=None):
                        run_harbor=not a.no_harbor)
         last = r["amendments"][-1]
         print(f"amendment {last['amendment']}: accepted={last['accepted']} gates={r.get('gates')}")
+    elif a.cmd == "audit":
+        from .audit import audit, summarise
+        r = summarise() if a.summarise else audit(load_adapter(a.repo), a.jobs, a.tasks.split(",") if a.tasks else None)
+        print(f"audit: {r['tasks']} tasks, {r['probes']} probes, {r['agree']} agree with the reference, "
+              f"{r['disagree']} disagree, {r['ambiguities']} ambiguities noted")
     elif a.cmd == "grade":
         from .blind import grade_patch
         from .core import EVIDENCE, write_json

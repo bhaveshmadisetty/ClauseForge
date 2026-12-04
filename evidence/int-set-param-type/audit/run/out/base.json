@@ -1,0 +1,8 @@
+{
+"tests/test_audit_int_set_param_type.py::test_r1_ordinary_cli_parses_and_normalises": "failed",
+"tests/test_audit_int_set_param_type.py::test_r1_tricky_non_ascii_digits_rejected": "failed",
+"tests/test_audit_int_set_param_type.py::test_r3_tricky_malformed_after_descending_wins": "failed",
+"tests/test_audit_int_set_param_type.py::test_r4_tricky_first_descending_with_spaces_and_zeros": "failed",
+"tests/test_audit_int_set_param_type.py::test_r5_tricky_int_input_bounds_checked": "failed",
+"tests/test_audit_int_set_param_type.py::test_r7_ordinary_help_metavar": "failed"
+}

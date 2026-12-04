@@ -1,0 +1,68 @@
+{
+  "task": "group-subcommand-abbreviations",
+  "probe_file": "evidence/group-subcommand-abbreviations/audit/test_audit_group_subcommand_abbreviations.py",
+  "sha256": "4bc7483221dbb1290ab8c7ae857de75f82fcd71d0c653d7c14c6ba021e022384",
+  "recorded_at": "2026-12-04T11:22:54+00:00",
+  "session_id": "7567b06b-66af-4585-89c9-defedb2fbde3",
+  "models": [
+    "claude-opus-5-5[1m]"
+  ],
+  "est_cost_usd": 0.2844564,
+  "probes": [
+    {
+      "name": "test_r2_ordinary_unique_prefix_resolves_full_name",
+      "clause": "R2",
+      "kind": "ordinary",
+      "prediction": "PREDICTION: group(allow_abbreviations=True) with `status` and `commit`; `cli stat` -> status\nruns, ctx.invoked_subcommand == \"status\", exit 0; `cli stat --help` shows\n`Usage: cli status [OPTIONS]`. BASIS: R2 \"If exactly one candidate name starts with the typed\nname, that command is invoked as if its full name had been typed: ctx.invoked_subcommand is the\nfull name and the subcommand's context info_name is the full name\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r4_ordinary_ambiguous_prefix_lists_sorted_matches",
+      "clause": "R4",
+      "kind": "ordinary",
+      "prediction": "PREDICTION: commands `push`, `pull`, `pop` with abbreviations; `cli pu` -> exit 2,\n`Error: Ambiguous command 'pu'. Possible matches: pull, push.` (pop excluded), nothing invoked.\nBASIS: R4 \"more than one candidate name starts with the typed name ... usage error (exit code 2)\n... matching command names sorted alphabetically and joined with ', '. No subcommand is\ninvoked\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r5_tricky_hidden_sibling_does_not_cause_ambiguity",
+      "clause": "R5",
+      "kind": "tricky",
+      "prediction": "PREDICTION: visible `status` and hidden `stash`; `cli st` -> status runs (no ambiguity),\ninvoked_subcommand == \"status\". BASIS: R5 \"Hidden commands are never prefix-match candidates:\nthey neither cause ambiguity nor are reached by a prefix\" combined with R2 \"exactly one\ncandidate\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r3_tricky_hidden_exact_name_beats_visible_prefix_match",
+      "clause": "R3",
+      "kind": "tricky",
+      "prediction": "PREDICTION: hidden `log` and visible `login`; `cli log` -> hidden `log` runs, exit 0,\ninvoked_subcommand == \"log\" (login not run). BASIS: R3 \"An exact match always takes precedence\nover prefix matching ... Hidden commands remain reachable by their exact name\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r2_tricky_chain_abbreviates_every_subcommand",
+      "clause": "R2",
+      "kind": "tricky",
+      "prediction": "PREDICTION: chain=True group with `build`, `test`, `deploy`; `cli bu te de` -> all three run\nin order build, test, deploy, exit 0. BASIS: R2 \"This applies to every subcommand in chain=True\ngroups\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r4_tricky_command_collection_ambiguity_across_sources",
+      "clause": "R4",
+      "kind": "tricky",
+      "prediction": "PREDICTION: CommandCollection(allow_abbreviations=True) over source A (`status`) and source B\n(`start`); `cli star` -> start runs; `cli st` -> exit 2 with\n`Ambiguous command 'st'. Possible matches: start, status.` BASIS: R1 \"can be passed through ...\nclick.CommandCollection(...)\", R2 \"commands provided by CommandCollection sources\", R4.",
+      "reference": "passed",
+      "base": "failed"
+    }
+  ],
+  "ambiguities": [
+    "\"sorted alphabetically\" with mixed-case registered names, e.g. commands `beta` and\n# `Alpha` (no normalize func) is not exercised since neither shares a prefix; but with\n# token_normalize_func=str.lower and commands `apple`, `Apricot`, typing `ap` -> the list could be\n# sorted case-sensitively (\"Apricot, apple\") or case-insensitively/by normalized form\n# (\"apple, Apricot\"). Both readings of \"alphabetically\" are plausible.\n#",
+    "with token_normalize_func=str.lower and two registered commands `Start` and `START`,\n# typing `start` (no direct match for the lowercase name) -> both have a normalized registered\n# name equal to the normalized typed name. R3 says such a command \"counts as an exact match\" but\n# does not say which one wins or whether this is an ambiguity error."
+  ],
+  "agree": 6,
+  "disagree": [],
+  "session_paths_outside_worktree": []
+}

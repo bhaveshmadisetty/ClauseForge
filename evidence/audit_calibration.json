@@ -1,0 +1,23 @@
+[
+  {
+    "task": "group-subcommand-abbreviations",
+    "amendment": 1,
+    "probes": 6,
+    "probes_failing_old_reference": [],
+    "flagged": false
+  },
+  {
+    "task": "byte-size-param-type",
+    "amendment": 1,
+    "probes": 5,
+    "probes_failing_old_reference": [],
+    "flagged": false
+  },
+  {
+    "task": "completion-unique-values",
+    "amendment": 1,
+    "probes": 6,
+    "probes_failing_old_reference": [],
+    "flagged": false
+  }
+]

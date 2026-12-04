@@ -1,0 +1,68 @@
+{
+  "task": "inherit-parent-param-value",
+  "probe_file": "evidence/inherit-parent-param-value/audit/test_audit_inherit_parent_param_value.py",
+  "sha256": "c0421f2658e1384399b841c157c9070f679d9ad4cfc1f3b60bd664da6302eabd",
+  "recorded_at": "2026-12-04T11:23:26+00:00",
+  "session_id": "b59f21d9-883b-46a3-9d8e-746f38d50589",
+  "models": [
+    "claude-opus-5-5[1m]"
+  ],
+  "est_cost_usd": 0.2469042,
+  "probes": [
+    {
+      "name": "test_r2_ordinary_basic_inherit_from_root",
+      "clause": "R2",
+      "kind": "ordinary",
+      "prediction": "PREDICTION: root group `--profile dev`, subcommand `--profile` with inherit=True\nand default \"base\", invoked as `--profile dev sub` -> subcommand sees \"dev\" and\nsource is ParameterSource.INHERITED. BASIS: R2 \"its value is taken from a parent\ncontext's parameter of the same name ... returns ParameterSource.INHERITED\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r2_ordinary_inherited_value_converted_by_own_type",
+      "clause": "R2",
+      "kind": "ordinary",
+      "prediction": "PREDICTION: root `--level` (string type) given \"7\"; subcommand `--level`\ntype=int, inherit=True -> subcommand receives int 7. BASIS: R2 \"processed by\nthe inheriting parameter like any other value (converted with its own type ...)\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r3_tricky_inherited_beats_subcommand_default_map",
+      "clause": "R3",
+      "kind": "tricky",
+      "prediction": "PREDICTION: parent given `--profile dev` on command line; subcommand has a\ndefault_map entry {\"sub\": {\"profile\": \"dm\"}} and inherit=True -> subcommand sees\n\"dev\" with source INHERITED. BASIS: R3 \"An inherited value wins over the\nsubcommand's default_map entry\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r4_tricky_middle_default_skipped_root_explicit_inherited",
+      "clause": "R4",
+      "kind": "tricky",
+      "prediction": "PREDICTION: root `--level` given \"a\" on command line; middle group has\n`--level` with default \"mid\" not given; leaf `--level` inherit=True -> leaf\nsees \"a\" (middle's DEFAULT-sourced value is skipped). BASIS: R4 \"A parent value\nwhose source is DEFAULT ... is not inherited\"; R5 \"is skipped and the search\ncontinues with its parent\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r6_tricky_string_inherit_uses_named_parent_param",
+      "clause": "R6",
+      "kind": "tricky",
+      "prediction": "PREDICTION: parent has `--cfg X` and `--name Y` both given on command line;\nsubcommand `--name` with inherit=\"cfg\" -> subcommand's name is \"X\", not \"Y\".\nBASIS: R6 \"it names the parent parameter to inherit from ... A parent parameter\nthat has the inheriting parameter's own name is then not considered\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r7_tricky_prompt_suppressed_when_inherited_from_envvar_parent",
+      "clause": "R7",
+      "kind": "tricky",
+      "prediction": "PREDICTION: parent `--token` filled from envvar TOKEN=secret (source\nENVIRONMENT); subcommand `--token` with prompt=True and inherit=True, no stdin\ninput -> no prompt shown, exit 0, value \"secret\". BASIS: R4 source \"ENVIRONMENT\"\nis inheritable; R7 \"an inherited value counts as provided: no prompt is shown\".",
+      "reference": "passed",
+      "base": "failed"
+    }
+  ],
+  "ambiguities": [
+    "Parent option is a flag/`multiple=True`/`nargs` option whose final value\n# in ctx.params is a bool or tuple, and the inheriting parameter has a different\n# shape (e.g. a non-multiple string option). One reading: the raw parent value is\n# passed through the child's type conversion and may error or be stringified;\n# another reading: the implementation adapts the value. The text says it is\n# \"processed ... like any other value\" but does not decide how mismatched shapes behave.\n#",
+    "Parent's parameter source is COMMANDLINE but its final value is None\n# (e.g. a callback returning None). One reading: it is still inherited (source\n# rules only), giving the child None with source INHERITED; another: None is treated\n# as \"no value\" and the search continues / falls back to the child's default."
+  ],
+  "agree": 6,
+  "disagree": [],
+  "session_paths_outside_worktree": []
+}

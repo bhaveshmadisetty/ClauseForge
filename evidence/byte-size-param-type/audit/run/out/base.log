@@ -1,0 +1,49 @@
+FFFFF                                                                    [100%]
+=================================== FAILURES ===================================
+__________________ test_r2_ordinary_cli_lowercase_binary_unit __________________
+
+    def test_r2_ordinary_cli_lowercase_binary_unit():
+        """PREDICTION: `--size "5 mib"` on an option of type click.ByteSize() -> callback receives int 5242880. BASIS: R1 "optional whitespace is allowed between the number and the unit", "returns an int"; R2 "matched case-insensitively", MiB = 1024**2."""
+>       from click import ByteSize
+E       ImportError: cannot import name 'ByteSize' from 'click' (/app/src/click/__init__.py)
+
+tests/test_audit_byte_size_param_type.py:9: ImportError
+________________ test_r7_ordinary_help_metavar_and_int_default _________________
+
+    def test_r7_ordinary_help_metavar_and_int_default():
+        """PREDICTION: an option `--limit` with type ByteSize(max="1KiB") and default=0 -> help shows `--limit SIZE`, and invoking with no args yields 0. BASIS: R7 "the type's metavar is SIZE"; R5 "returned unchanged when it is 0 or greater, so integer defaults such as default=0 work"."""
+>       from click import ByteSize
+E       ImportError: cannot import name 'ByteSize' from 'click' (/app/src/click/__init__.py)
+
+tests/test_audit_byte_size_param_type.py:26: ImportError
+_________________ test_r3_tricky_float_trap_and_huge_fraction __________________
+
+    def test_r3_tricky_float_trap_and_huge_fraction():
+        """PREDICTION: "1.1KB" -> 1100 (float math would give 1100.0000000000002), and "12345678901234567.5KiB" -> 12345678901234567*1024 + 512 exactly. BASIS: R3 "computed exactly, with no floating point or limited-precision rounding, however many digits the number has"; R2 KB = 1000, KiB = 1024."""
+>       from click import ByteSize
+E       ImportError: cannot import name 'ByteSize' from 'click' (/app/src/click/__init__.py)
+
+tests/test_audit_byte_size_param_type.py:47: ImportError
+_______ test_r3_tricky_not_whole_reports_original_value_with_whitespace ________
+
+    def test_r3_tricky_not_whole_reports_original_value_with_whitespace():
+        """PREDICTION: "  2.5 b " -> BadParameter with message "'  2.5 b ' is not a whole number of bytes." BASIS: R1 whitespace ignored and optional space before unit; R2 case-insensitive "B" = 1; R3 message uses "value as originally given" (repr of the untrimmed string)."""
+>       from click import ByteSize
+E       ImportError: cannot import name 'ByteSize' from 'click' (/app/src/click/__init__.py)
+
+tests/test_audit_byte_size_param_type.py:58: ImportError
+___________ test_r6_tricky_string_bounds_with_int_and_string_inputs ____________
+
+    def test_r6_tricky_string_bounds_with_int_and_string_inputs():
+        """PREDICTION: ByteSize(min="1KB", max="1KiB"): int 999 -> "999 is not in the range 1000<=x<=1024."; "1.025 kb" -> "1025 is not in the range 1000<=x<=1024."; "1 KiB" -> 1024 and int 1000 -> 1000 accepted; to_info_dict bounds are 1000 and 1024. BASIS: R6 bounds "given ... as a size string parsed with the rules above", "Every converted value, including int inputs", range format "{min}<=x<={max}" with "integer byte counts", "Values equal to a bound are accepted"; R7 to_info_dict "resolved integer byte counts"."""
+>       from click import ByteSize
+E       ImportError: cannot import name 'ByteSize' from 'click' (/app/src/click/__init__.py)
+
+tests/test_audit_byte_size_param_type.py:67: ImportError
+=========================== short test summary info ============================
+FAILED tests/test_audit_byte_size_param_type.py::test_r2_ordinary_cli_lowercase_binary_unit
+FAILED tests/test_audit_byte_size_param_type.py::test_r7_ordinary_help_metavar_and_int_default
+FAILED tests/test_audit_byte_size_param_type.py::test_r3_tricky_float_trap_and_huge_fraction
+FAILED tests/test_audit_byte_size_param_type.py::test_r3_tricky_not_whole_reports_original_value_with_whitespace
+FAILED tests/test_audit_byte_size_param_type.py::test_r6_tricky_string_bounds_with_int_and_string_inputs
+5 failed in 0.08s

@@ -1,0 +1,8 @@
+{
+"tests/test_audit_option_unique_max_count.py::test_r2_ordinary_dedupe_strings_preserve_order": "passed",
+"tests/test_audit_option_unique_max_count.py::test_r4_ordinary_max_count_exceeded_message": "passed",
+"tests/test_audit_option_unique_max_count.py::test_r5_tricky_dedupe_before_limit": "passed",
+"tests/test_audit_option_unique_max_count.py::test_r6_tricky_default_exceeds_max_count": "passed",
+"tests/test_audit_option_unique_max_count.py::test_r6_tricky_envvar_unique_with_int_conversion": "passed",
+"tests/test_audit_option_unique_max_count.py::test_r7_tricky_max_count_zero_with_multiple": "passed"
+}

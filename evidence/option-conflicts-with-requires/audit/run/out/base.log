@@ -1,0 +1,357 @@
+FFFFFF                                                                   [100%]
+=================================== FAILURES ===================================
+____________ test_r2_ordinary_conflict_reported_from_declaring_side ____________
+
+    def test_r2_ordinary_conflict_reported_from_declaring_side():
+        """PREDICTION: --json conflicts_with "table"; invoking with `--table --json` -> exit code 2 and output
+        contains "'--json' cannot be used together with '--table'.". BASIS: R2 "parsing fails with a
+        click.UsageError (exit code 2 ...) whose message is {A} cannot be used together with {B}." and
+        "enforced whatever order the options appear ... always reported from A's side"."""
+        import click
+        from click.testing import CliRunner
+    
+        @click.command()
+>       @click.option("--json", "as_json", is_flag=True, conflicts_with="table")
+
+tests/test_audit_option_conflicts_with_requires.py:13: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x704d8703a510>
+param_decls = ('--json', 'as_json'), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'conflicts_with': 'table'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'conflicts_with'
+
+src/click/core.py:2763: TypeError
+_______________ test_r3_ordinary_requires_missing_and_satisfied ________________
+
+    def test_r3_ordinary_requires_missing_and_satisfied():
+        """PREDICTION: -p/--password requires "user"; `-p secret` -> exit 2 with
+        "'-p' / '--password' requires '--user'."; `-p secret --user bob` -> exit 0. BASIS: R3 "{A} requires {B}"
+        and "When all required options are provided, no error occurs"; R2 rendering "option strings, each in
+        single quotes, joined by ` / `"."""
+        import click
+        from click.testing import CliRunner
+    
+        @click.command()
+        @click.option("--user")
+>       @click.option("-p", "--password", requires="user")
+
+tests/test_audit_option_conflicts_with_requires.py:34: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x704d863ecc20>
+param_decls = ('-p', '--password'), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'requires': 'user'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+
+src/click/core.py:2763: TypeError
+_________ test_r4_tricky_default_map_does_not_satisfy_but_envvar_does __________
+
+    def test_r4_tricky_default_map_does_not_satisfy_but_envvar_does():
+        """PREDICTION: --password requires "user"; with default_map={"user": "bob"} and `--password x` -> exit 2
+        "'--password' requires '--user'."; with --user set only through its envvar -> exit 0. BASIS: R4 "Values
+        coming from ... Context.default_map do not count ... neither ... satisfy a requirement" and "came from ...
+        an environment variable" counts as provided."""
+        import click
+        from click.testing import CliRunner
+    
+        @click.command()
+        @click.option("--user", envvar="AUDIT_USER_NAME")
+>       @click.option("--password", requires="user")
+
+tests/test_audit_option_conflicts_with_requires.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x704d8643a630>
+param_decls = ('--password',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'requires': 'user'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+
+src/click/core.py:2763: TypeError
+_____________________ test_r5_tricky_first_violation_order _____________________
+
+    def test_r5_tricky_first_violation_order():
+        """PREDICTION: --a (first decorator) conflicts_with ("x", "y") and requires "z"; --b (second decorator)
+        requires "z"; invoking `--b --y --x --a` -> exit 2 and the only error is
+        "'--a' cannot be used together with '--x'.". BASIS: R5 "options are checked in the order they appear in
+        the command's params list" and "conflicts_with check is performed before its requires check"; R2 "{B} is
+        the first name in A's conflicts_with (in the order given) that is provided"."""
+        import click
+        from click.testing import CliRunner
+    
+        @click.command()
+        @click.option("--a", is_flag=True, conflicts_with=("x", "y"), requires="z")
+>       @click.option("--b", is_flag=True, requires="z")
+
+tests/test_audit_option_conflicts_with_requires.py:83: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x704d8643afc0>
+param_decls = ('--b',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'requires': 'z'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+
+src/click/core.py:2763: TypeError
+_______________ test_r6_tricky_reference_to_argument_is_unknown ________________
+
+    def test_r6_tricky_reference_to_argument_is_unknown():
+        """PREDICTION: option --a with requires="src" where "src" is a click.argument, making a context with
+        args ["value"] (no option given) -> TypeError "'--a' references unknown option 'src'.". BASIS: R6 "does
+        not match the name of any Option ... (including names of arguments, which are not options), parsing the
+        command raises TypeError ... whether or not any option was provided"."""
+        import click
+    
+        @click.command()
+>       @click.option("--a", is_flag=True, requires="src")
+
+tests/test_audit_option_conflicts_with_requires.py:105: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x704d863f0590>
+param_decls = ('--a',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = True, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'requires': 'src'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+
+src/click/core.py:2763: TypeError
+________________ test_r7_tricky_resilient_parsing_keeps_values _________________
+
+    def test_r7_tricky_resilient_parsing_keeps_values():
+        """PREDICTION: --json conflicts_with "table" and --user-pw requires "user"; make_context with
+        ["--json", "--table", "--user-pw", "s"] and resilient_parsing=True -> no exception and ctx.params
+        has as_json=True, table=True, user_pw="s", user=None. BASIS: R7 "violations are not reported and the
+        context is created normally with all parsed values"."""
+        import click
+    
+        @click.command()
+        @click.option("--json", "as_json", is_flag=True, conflicts_with="table")
+        @click.option("--table", is_flag=True)
+        @click.option("--user")
+>       @click.option("--user-pw", requires="user")
+
+tests/test_audit_option_conflicts_with_requires.py:126: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/decorators.py:374: in decorator
+    _param_memo(f, cls(param_decls, **attrs))
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <[AttributeError("'Option' object has no attribute 'name'") raised in repr()] Option object at 0x704d863be540>
+param_decls = ('--user-pw',), show_default = None, prompt = False
+confirmation_prompt = False, prompt_required = True, hide_input = False
+is_flag = None, flag_value = Sentinel.UNSET, multiple = False, count = False
+allow_from_autoenv = True, type = None, help = None, hidden = False
+show_choices = True, show_envvar = False, deprecated = False
+attrs = {'requires': 'user'}
+
+    def __init__(
+        self,
+        param_decls: cabc.Sequence[str] | None = None,
+        show_default: bool | str | None = None,
+        prompt: bool | str = False,
+        confirmation_prompt: bool | str = False,
+        prompt_required: bool = True,
+        hide_input: bool = False,
+        is_flag: bool | None = None,
+        flag_value: t.Any = UNSET,
+        multiple: bool = False,
+        count: bool = False,
+        allow_from_autoenv: bool = True,
+        type: types.ParamType | t.Any | None = None,
+        help: str | None = None,
+        hidden: bool = False,
+        show_choices: bool = True,
+        show_envvar: bool = False,
+        deprecated: bool | str = False,
+        **attrs: t.Any,
+    ) -> None:
+        if help:
+            help = inspect.cleandoc(help)
+    
+>       super().__init__(
+            param_decls, type=type, multiple=multiple, deprecated=deprecated, **attrs
+        )
+E       TypeError: Parameter.__init__() got an unexpected keyword argument 'requires'
+
+src/click/core.py:2763: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_audit_option_conflicts_with_requires.py::test_r2_ordinary_conflict_reported_from_declaring_side
+FAILED tests/test_audit_option_conflicts_with_requires.py::test_r3_ordinary_requires_missing_and_satisfied
+FAILED tests/test_audit_option_conflicts_with_requires.py::test_r4_tricky_default_map_does_not_satisfy_but_envvar_does
+FAILED tests/test_audit_option_conflicts_with_requires.py::test_r5_tricky_first_violation_order
+FAILED tests/test_audit_option_conflicts_with_requires.py::test_r6_tricky_reference_to_argument_is_unknown
+FAILED tests/test_audit_option_conflicts_with_requires.py::test_r7_tricky_resilient_parsing_keeps_values
+6 failed in 0.43s

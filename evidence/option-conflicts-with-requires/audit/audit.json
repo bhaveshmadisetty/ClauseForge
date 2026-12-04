@@ -1,0 +1,69 @@
+{
+  "task": "option-conflicts-with-requires",
+  "probe_file": "evidence/option-conflicts-with-requires/audit/test_audit_option_conflicts_with_requires.py",
+  "sha256": "bdbbd823e48654ea4a2f69e848aeb3f79ac34f2134d86e0701a19fc8fbd543ea",
+  "recorded_at": "2026-12-04T11:23:51+00:00",
+  "session_id": "886910d4-b68f-400c-831e-f6b891d41fd5",
+  "models": [
+    "claude-opus-5-5[1m]"
+  ],
+  "est_cost_usd": 0.28351059999999995,
+  "probes": [
+    {
+      "name": "test_r2_ordinary_conflict_reported_from_declaring_side",
+      "clause": "R2",
+      "kind": "ordinary",
+      "prediction": "PREDICTION: --json conflicts_with \"table\"; invoking with `--table --json` -> exit code 2 and output\ncontains \"'--json' cannot be used together with '--table'.\". BASIS: R2 \"parsing fails with a\nclick.UsageError (exit code 2 ...) whose message is {A} cannot be used together with {B}.\" and\n\"enforced whatever order the options appear ... always reported from A's side\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r3_ordinary_requires_missing_and_satisfied",
+      "clause": "R3",
+      "kind": "ordinary",
+      "prediction": "PREDICTION: -p/--password requires \"user\"; `-p secret` -> exit 2 with\n\"'-p' / '--password' requires '--user'.\"; `-p secret --user bob` -> exit 0. BASIS: R3 \"{A} requires {B}\"\nand \"When all required options are provided, no error occurs\"; R2 rendering \"option strings, each in\nsingle quotes, joined by ` / `\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r4_tricky_default_map_does_not_satisfy_but_envvar_does",
+      "clause": "R4",
+      "kind": "tricky",
+      "prediction": "PREDICTION: --password requires \"user\"; with default_map={\"user\": \"bob\"} and `--password x` -> exit 2\n\"'--password' requires '--user'.\"; with --user set only through its envvar -> exit 0. BASIS: R4 \"Values\ncoming from ... Context.default_map do not count ... neither ... satisfy a requirement\" and \"came from ...\nan environment variable\" counts as provided.",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r5_tricky_first_violation_order",
+      "clause": "R5",
+      "kind": "tricky",
+      "prediction": "PREDICTION: --a (first decorator) conflicts_with (\"x\", \"y\") and requires \"z\"; --b (second decorator)\nrequires \"z\"; invoking `--b --y --x --a` -> exit 2 and the only error is\n\"'--a' cannot be used together with '--x'.\". BASIS: R5 \"options are checked in the order they appear in\nthe command's params list\" and \"conflicts_with check is performed before its requires check\"; R2 \"{B} is\nthe first name in A's conflicts_with (in the order given) that is provided\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r6_tricky_reference_to_argument_is_unknown",
+      "clause": "R6",
+      "kind": "tricky",
+      "prediction": "PREDICTION: option --a with requires=\"src\" where \"src\" is a click.argument, making a context with\nargs [\"value\"] (no option given) -> TypeError \"'--a' references unknown option 'src'.\". BASIS: R6 \"does\nnot match the name of any Option ... (including names of arguments, which are not options), parsing the\ncommand raises TypeError ... whether or not any option was provided\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r7_tricky_resilient_parsing_keeps_values",
+      "clause": "R7",
+      "kind": "tricky",
+      "prediction": "PREDICTION: --json conflicts_with \"table\" and --user-pw requires \"user\"; make_context with\n[\"--json\", \"--table\", \"--user-pw\", \"s\"] and resilient_parsing=True -> no exception and ctx.params\nhas as_json=True, table=True, user_pw=\"s\", user=None. BASIS: R7 \"violations are not reported and the\ncontext is created normally with all parsed values\".",
+      "reference": "passed",
+      "base": "failed"
+    }
+  ],
+  "ambiguities": [
+    "Option with show_envvar=True and envvar set (e.g. --user with envvar=\"U\", show_envvar=True).\n# Option.get_error_hint appends \" (env var: 'U')\" in Click's other usage errors. Reading 1: \"rendered as in\n# Click's other usage errors\" means the env var suffix is included in {A}/{B}. Reading 2: R2's explicit\n# description (\"its option strings, each in single quotes, joined by ` / `\") excludes the suffix.\n#",
+    "R6 under resilient_parsing=True (unknown referenced name). Reading 1: TypeError is still raised\n# (\"whether or not any option was provided\" makes it a configuration error). Reading 2: R7 says the context\n# \"is created normally\", so nothing is raised. R7 only mentions violations, but it is not explicit.\n#",
+    "An option whose value comes from an environment variable that is set to the empty string.\n# Click treats an empty envvar as unset in some paths; whether the source is ENVIRONMENT (provided) or\n# DEFAULT (not provided) depends on existing Click behaviour, not decided by the instruction."
+  ],
+  "agree": 6,
+  "disagree": [],
+  "session_paths_outside_worktree": []
+}

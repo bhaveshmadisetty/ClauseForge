@@ -1,0 +1,149 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index fa485a0..2760180 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -51,6 +51,7 @@ from .termui import secho as secho
+ from .termui import style as style
+ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
++from .types import ByteSize as ByteSize
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
+ from .types import File as File
+diff --git a/src/click/types.py b/src/click/types.py
+index e71c1c2..238ffbc 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -3,6 +3,7 @@ from __future__ import annotations
+ import collections.abc as cabc
+ import enum
+ import os
++import re
+ import stat
+ import sys
+ import typing as t
+@@ -658,6 +659,124 @@ class FloatRange(_NumberRangeBase, FloatParamType):
+         raise RuntimeError("Clamping is not supported for open bounds.")
+ 
+ 
++class ByteSize(ParamType):
++    """Parse a human-readable size into an exact number of bytes, such as
++    ``10MB`` or ``1.5 GiB``.
++
++    A bare number is a number of bytes. Units are matched case-insensitively.
++    Decimal units (``K``, ``KB``, ``M``, ``MB``, ...) are powers of 1000 and
++    binary units (``KiB``, ``MiB``, ...) are powers of 1024. The result must be
++    a whole number of bytes.
++
++    :param min: The smallest accepted size, inclusive. Either an ``int`` number
++        of bytes or a size string such as ``"1KiB"``.
++    :param max: The largest accepted size, inclusive. Either an ``int`` number
++        of bytes or a size string such as ``"1GiB"``.
++
++    .. versionadded:: 8.4
++    """
++
++    name = "byte size"
++
++    _size_re = re.compile(r"\s*([0-9]+)(?:\.([0-9]+))?\s*([A-Za-z]*)\s*")
++
++    _units: t.ClassVar[dict[str, int]] = {
++        "": 1,
++        "b": 1,
++        "k": 1000,
++        "kb": 1000,
++        "m": 1000**2,
++        "mb": 1000**2,
++        "g": 1000**3,
++        "gb": 1000**3,
++        "t": 1000**4,
++        "tb": 1000**4,
++        "kib": 1024,
++        "mib": 1024**2,
++        "gib": 1024**3,
++        "tib": 1024**4,
++    }
++
++    def __init__(
++        self,
++        min: int | str | None = None,
++        max: int | str | None = None,
++    ) -> None:
++        self.min = self._parse_bound(min)
++        self.max = self._parse_bound(max)
++
++    def to_info_dict(self) -> dict[str, t.Any]:
++        info_dict = super().to_info_dict()
++        info_dict.update(min=self.min, max=self.max)
++        return info_dict
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
++        return "SIZE"
++
++    def _parse_bound(self, bound: int | str | None) -> int | None:
++        if bound is None or isinstance(bound, int):
++            return bound
++
++        return self._parse(bound)
++
++    def _parse(self, value: t.Any) -> int:
++        """Convert a value to a number of bytes. Raises ``ValueError`` with
++        the message to show if the value is not a valid size.
++        """
++        if isinstance(value, int) and not isinstance(value, bool) and value >= 0:
++            return value
++
++        match = self._size_re.fullmatch(value) if isinstance(value, str) else None
++        unit = match.group(3).lower() if match else ""
++
++        if match is None or unit not in self._units:
++            raise ValueError(
++                _("{value!r} is not a valid byte size.").format(value=value)
++            )
++
++        whole, fraction = match.group(1), match.group(2) or ""
++        size, remainder = divmod(
++            int(whole + fraction) * self._units[unit], 10 ** len(fraction)
++        )
++
++        if remainder:
++            raise ValueError(
++                _("{value!r} is not a whole number of bytes.").format(value=value)
++            )
++
++        return size
++
++    def _describe_range(self) -> str:
++        if self.min is None:
++            return f"x<={self.max}"
++
++        if self.max is None:
++            return f"x>={self.min}"
++
++        return f"{self.min}<=x<={self.max}"
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> int:
++        try:
++            size = self._parse(value)
++        except ValueError as e:
++            self.fail(str(e), param, ctx)
++
++        if (self.min is not None and size < self.min) or (
++            self.max is not None and size > self.max
++        ):
++            self.fail(
++                _("{value} is not in the range {range}.").format(
++                    value=size, range=self._describe_range()
++                ),
++                param,
++                ctx,
++            )
++
++        return size
++
++
+ class BoolParamType(ParamType):
+     name = "boolean"
+ 

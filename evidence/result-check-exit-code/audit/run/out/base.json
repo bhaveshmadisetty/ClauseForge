@@ -1,0 +1,8 @@
+{
+"tests/test_audit_result_check_exit_code.py::test_r1_ordinary_success_returns_same_result": "failed",
+"tests/test_audit_result_check_exit_code.py::test_r1_tricky_exception_with_matching_expected_returns": "failed",
+"tests/test_audit_result_check_exit_code.py::test_r2_ordinary_uncaught_exception_full_message": "failed",
+"tests/test_audit_result_check_exit_code.py::test_r3_tricky_none_accepts_usage_error_rejects_zero_newline_only_output": "failed",
+"tests/test_audit_result_check_exit_code.py::test_r5_tricky_ctx_exit_multiline_output_trailing_newlines": "failed",
+"tests/test_audit_result_check_exit_code.py::test_r7_tricky_bool_and_str_rejected_even_when_equal": "failed"
+}

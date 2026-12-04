@@ -1,0 +1,7 @@
+{
+"tests/test_audit_option_help_group_sections.py::test_r1_ordinary_attribute_and_sections": "failed",
+"tests/test_audit_option_help_group_sections.py::test_r3_tricky_interleaved_and_hidden_ordering": "failed",
+"tests/test_audit_option_help_group_sections.py::test_r4_tricky_no_ungrouped_options_omits_options_section": "failed",
+"tests/test_audit_option_help_group_sections.py::test_r5_tricky_group_sections_before_commands": "failed",
+"tests/test_audit_option_help_group_sections.py::test_r6_tricky_whitespace_group_rejected_via_decorator": "failed"
+}

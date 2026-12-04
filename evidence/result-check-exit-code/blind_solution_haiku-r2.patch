@@ -1,0 +1,55 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 04e7f1d..26ba9ce 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -253,6 +253,50 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
++    def check_exit_code(self, expected: int | None = 0) -> Result:
++        """Assert that the exit code matches ``expected`` and return this result,
++        so that calls can be chained. On failure, raise an :exc:`AssertionError`
++        that includes the exception and output of the invocation.
++
++        :param expected: The exit code to expect. If ``None``, any non-zero exit
++            code is accepted.
++
++        :raises TypeError: If ``expected`` is not an int or ``None``.
++        :raises AssertionError: If the exit code does not match.
++        """
++        if expected is not None and (
++            isinstance(expected, bool) or not isinstance(expected, int)
++        ):
++            raise TypeError(
++                f"'expected' must be an int or None, got {type(expected).__name__}."
++            )
++
++        if expected is None:
++            if self.exit_code != 0:
++                return self
++
++            message = "Expected a non-zero exit code, got 0."
++        else:
++            if self.exit_code == expected:
++                return self
++
++            message = f"Expected exit code {expected}, got {self.exit_code}."
++
++        cause: BaseException | None = None
++
++        if self.exception is not None and not isinstance(self.exception, SystemExit):
++            cause = self.exception
++            message += f"\nException: {type(cause).__name__}: {cause}"
++
++        output = self.output.rstrip("\n")
++
++        if output:
++            message += f"\nOutput:\n{output}"
++        else:
++            message += "\nOutput: (empty)"
++
++        raise AssertionError(message) from cause
++
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"

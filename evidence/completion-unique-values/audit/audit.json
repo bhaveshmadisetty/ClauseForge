@@ -1,0 +1,68 @@
+{
+  "task": "completion-unique-values",
+  "probe_file": "evidence/completion-unique-values/audit/test_audit_completion_unique_values.py",
+  "sha256": "7f0a67fb55b8316eea19081bac0006e7171328eb21fefaa9d0b45dd930930db3",
+  "recorded_at": "2026-12-04T11:23:01+00:00",
+  "session_id": "b370eaf5-6164-42d9-bd0f-2d684ec08072",
+  "models": [
+    "claude-opus-5-5[1m]"
+  ],
+  "est_cost_usd": 0.34071660000000004,
+  "probes": [
+    {
+      "name": "test_r2_ordinary_multiple_option_skips_given",
+      "clause": "R2",
+      "kind": "ordinary",
+      "prediction": "PREDICTION: option --tag multiple Choice(red, green, blue, yellow), complete_unique=True,\nargs [\"--tag\", \"green\", \"--tag\", \"yellow\", \"--tag\"], incomplete \"\" -> [\"red\", \"blue\"].\nBASIS: R2 \"every candidate whose value equals a value already given ... is omitted. The\nremaining candidates keep their original order\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r1_ordinary_default_off_still_offers",
+      "clause": "R1",
+      "kind": "ordinary",
+      "prediction": "PREDICTION: same option without complete_unique, args [\"--tag\", \"red\", \"--tag\"],\nincomplete \"\" -> [\"red\", \"green\", \"blue\"], and param.complete_unique is False.\nBASIS: R1 \"When it is False (the default), completion behaves exactly as before: values\nalready given are still offered\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r5_tricky_default_and_envvar_not_excluded",
+      "clause": "R5",
+      "kind": "tricky",
+      "prediction": "PREDICTION: option --tag multiple Choice(red, green, blue), default=(\"red\",),\nenvvar TAG=\"blue\", complete_unique=True; args [\"--tag\", \"green\", \"--tag\"], incomplete \"\"\n-> [\"red\", \"blue\"]; args [\"--tag\"] -> [\"red\", \"green\", \"blue\"].\nBASIS: R5 \"Values coming from the parameter's default or from its environment variable\n(envvar) are never excluded ... only the command-line values are excluded\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r6_tricky_callback_transformed_value",
+      "clause": "R6",
+      "kind": "tricky",
+      "prediction": "PREDICTION: option --tag multiple str with callback upper-casing values,\ncomplete_unique=True, shell_complete returning [\"red\", \"RED\", \"blue\"];\nargs [\"--tag\", \"red\", \"--tag\"], incomplete \"\" -> [\"red\", \"blue\"] (\"RED\" excluded,\nthe literally typed \"red\" kept).\nBASIS: R6 \"equal to str(v) for some value v of the parameter's processed value (after\ntype conversion and the parameter's callback ...)\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r4_tricky_argument_completion_items_unchanged",
+      "clause": "R4",
+      "kind": "tricky",
+      "prediction": "PREDICTION: argument nargs=-1, complete_unique=True, shell_complete returning\nCompletionItems c(help \"C\"), a(help \"A\"), b(help \"B\"); args [\"c\"], incomplete \"\" ->\nitems [a, b] in that order with help \"A\", \"B\" and type \"plain\" preserved.\nBASIS: R3 (nargs=-1 argument) + R4 \"Items that are kept are returned unchanged (same\nvalue, help and other attributes) and in the order the function returned them\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r7_tricky_option_nargs2_without_multiple_raises",
+      "clause": "R7",
+      "kind": "tricky",
+      "prediction": "PREDICTION: click.Option([\"--p\"], nargs=2, complete_unique=True) -> TypeError with\nmessage \"'complete_unique' requires 'multiple=True' or 'nargs=-1'.\"; with multiple=True\nadded it is accepted and complete_unique is True.\nBASIS: R7 \"a parameter that is neither multiple=True nor nargs=-1 raises TypeError with\nexactly the message ...\"; R1 attribute.",
+      "reference": "passed",
+      "base": "failed"
+    }
+  ],
+  "ambiguities": [
+    "option with multiple=True and nargs=2 (complete_unique=True), args\n# [\"--p\", \"a\", \"b\", \"--p\"]. The processed value is ((\"a\", \"b\"),), so under R6 a literal\n# reading compares candidates to str((\"a\", \"b\")) and excludes nothing; a \"per-token\"\n# reading would exclude \"a\" and \"b\". Both are defensible, so no probe is written.\n#",
+    "an option name given on the command line but whose value fails type\n# conversion in resilient parsing (e.g. int option given \"--n x --n\"). Click resets the\n# value to UNSET, so one reading excludes nothing; another excludes the raw \"x\". Not probed."
+  ],
+  "agree": 6,
+  "disagree": [],
+  "session_paths_outside_worktree": []
+}

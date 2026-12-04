@@ -66,6 +66,8 @@ blind_cost = sum(x.get("est_cost_usd", 0) for x in bs.get("results", []))
 bh = J("blind_solve_haiku.json", {})
 haiku_n, haiku_full = bh.get("tasks", 0), bh.get("fully_solved", 0)
 prev_grade = J("byte-size-param-type/grade_previous-reference.json", {})
+audit = J("audit.json", {}) or {}
+calib = J("audit_calibration.json", []) or []
 
 
 # ---------------------------------------------------------------- helpers
@@ -259,7 +261,8 @@ box(s, 0.4, TOP + 3.0, 9.15, 0.78, TINT)
 text(s, 0.6, TOP + 3.07, 8.8, 0.66, [
     [("Honest limits:  ", {"bold": True, "color": ORANGE}),
      (f"outside review found problems in {len(amends)} of {len(accepted)} tasks after every gate had passed; the "
-      f"factory fixed each, and G9 shows each old reference now fails. Blind solvers: Opus {blind_full}/{blind_n}, "
+      f"factory fixed each (G9). Our same-family audit flagged {sum(c['flagged'] for c in calib)} of those "
+      f"{len(calib)}, so human review still matters. Blind solvers: Opus {blind_full}/{blind_n}, "
       f"Haiku {haiku_full}/{haiku_n} (one regression, one crash). Use this batch as a feature-plus-no-regression smoke test, not an agent ranking.", {})]],
      size=11.5)
 
@@ -321,33 +324,41 @@ cli = ["$ python -m tf generate --jobs 4",
        "    --finding-file findings/byte-size-r3...md",
        "[validate] attempt=1 amendment=1 accepted=True",
        "           G9 previous reference: killed",
-       "$ python -m tf grade ... previous_reference",
-       f"reward={prev_grade.get('reward', '?')}  feature tests "
-       f"{prev_grade.get('f2p_passed', '?')}/{prev_grade.get('f2p_total', '?')}"]
+       "$ python -m tf audit",
+       f"{audit.get('agree', '?')}/{audit.get('probes', '?')} predictions agree",
+       f"calibration: {sum(c['flagged'] for c in calib)}/{len(calib)} known defects flagged"]
 text(s, 0.55, TOP + 0.15, 4.8, 3.6, [[(l, {"font": "Courier New", "color": ORANGE if l.startswith(("$", "    --")) else WHITE})] for l in cli],
      size=9.5)
-# right: the two ByteSize grades side by side, and what each tells a maintainer
-hz = J("byte-size-param-type/blind_solve_haiku.json", {})
-text(s, 5.6, TOP - 0.02, 4.0, 0.32, "One task, two failing patches, two lessons", size=13, bold=True, color=NAVY)
-grades = [
-    ("Old reference (pre-amendment)", f"{prev_grade.get('reward', 0):.2f}",
-     f"{prev_grade.get('f2p_passed', '?')}/{prev_grade.get('f2p_total', '?')} feature tests · "
-     f"{prev_grade.get('p2p_failed_count', 0)} regressions",
-     "Rounds 1.00000000000000000000000000001B to 1 byte. Lesson: the feature is wrong on an edge "
-     "case the spec names (exact arithmetic).", WARM, ORANGE),
-    ("Haiku blind solve", f"{hz.get('reward', 0):.2f}",
-     f"{hz.get('f2p_passed', '?')}/{hz.get('f2p_total', '?')} feature tests · "
-     f"{hz.get('p2p_failed_count', 0)} regression",
-     "Passes every feature test, but a top-level import broke click's test_light_imports. Lesson: "
-     "it breaks an existing guarantee, so it is not mergeable.", TINT, BLUE),
-]
-for k, (title, reward, counts, lesson, fill, col) in enumerate(grades):
-    y = TOP + 0.38 + k * 1.75
-    box(s, 5.6, y, 4.0, 1.62, fill)
-    text(s, 5.78, y + 0.1, 2.6, 0.3, title, size=12, bold=True, color=col)
-    text(s, 8.3, y + 0.02, 1.2, 0.5, reward, size=24, bold=True, color=NAVY, align=PP_ALIGN.RIGHT)
-    text(s, 5.78, y + 0.42, 3.7, 0.28, counts, size=10, color=MUTED)
-    text(s, 5.78, y + 0.72, 3.7, 0.85, lesson, size=10.5)
+# right: what the benchmark found (evaluator's view)
+def _g(path):
+    return J(path, {}) or {}
+def _ft(x):
+    return f"{x.get('f2p_passed', '?')}/{x.get('f2p_total', '?')}"
+c_old = _g("completion-unique-values/grade_previous-reference.json")
+c_opus0 = _g("completion-unique-values/blind_solve_pre-amendment.json")
+c_haiku0 = _g("completion-unique-values/blind_solve_haiku_pre-amendment.json")
+c_opus1 = _g("completion-unique-values/blind_solve.json")
+c_haiku1 = _g("completion-unique-values/blind_solve_haiku.json")
+h_disp = _g("group-subcommand-abbreviations/blind_solve_haiku.json")
+h_byte = _g("byte-size-param-type/blind_solve_haiku.json")
+text(s, 5.55, TOP - 0.05, 4.1, 0.32, "What the benchmark found", size=13, bold=True, color=NAVY)
+box(s, 5.55, TOP + 0.32, 4.1, 1.72, WARM)
+text(s, 5.72, TOP + 0.38, 3.8, 0.3, "Completion: one mistake, three authors", size=11.5, bold=True, color=ORANGE)
+text(s, 5.72, TOP + 0.68, 3.85, 1.35, [
+    [("Prediction: user typed red; option has expose_value=False. Offer red again? ", {}), ("No.", {"bold": True})],
+    [(f"Before the fix: old reference {_ft(c_old)}, Opus {_ft(c_opus0)}, Haiku {_ft(c_haiku0)} "
+      "against the amended tests: all three made the same miss.", {})],
+    [(f"After the clarified spec: Opus {_ft(c_opus1)}, Haiku {_ft(c_haiku1)}.", {"bold": True})]], size=9.5)
+box(s, 5.55, TOP + 2.13, 4.1, 1.72, TINT)
+text(s, 5.72, TOP + 2.19, 3.8, 0.3, "Two different ways Haiku lost credit", size=11.5, bold=True, color=BLUE)
+text(s, 5.72, TOP + 2.5, 3.85, 1.3, [
+    [("Dispatch: ", {"bold": True}),
+     (f"{_ft(h_disp)} feature tests, reward {h_disp.get('reward', 0):.2f}: crashes when no command matches. "
+      "Look at the feature code. Recurred 1/4 attempts.", {})],
+    [("ByteSize: ", {"bold": True}),
+     (f"{_ft(h_byte)} feature tests, {h_byte.get('p2p_failed_count', 0)} existing test broken, reward "
+      f"{h_byte.get('reward', 0):.2f}: a top-level import. Look at backward compatibility. Recurred 2/4.", {})],
+    [("Opus: 12/12 full reward on the same tasks. One run per task can mislead.", {"bold": True})]], size=9.5)
 
 
 # 7. Architecture -----------------------------------------------------------
@@ -455,7 +466,8 @@ res = [(f"{harbor_ok}/{len(accepted)}", "Harbor nop = 0.0 and oracle = 1.0"),
        (f"{st.get('caught', 0)}/{st.get('total', 0)}", "deliberately corrupted tasks rejected"),
        (f"{blind_full}/{blind_n} · {haiku_full}/{haiku_n}", "blind-solved by Opus · Haiku (instruction only)"),
        (f"{ck.get('pairs_fully_solved_by_other', 0)}/{ck.get('pairs', 0)}", "task pairs where one solution passes another's tests"),
-       (str(repairs), "retries after incomplete generations (missing files)"),
+       (f"{audit.get('agree', '?')}/{audit.get('probes', '?')}",
+        f"audit agrees; flagged {sum(c['flagged'] for c in calib)}/{len(calib)} known bugs"),
        (f"{amend_ok}/{len(amends)}", "external findings fixed by the factory (G9 passed)")]
 for i, (v, l) in enumerate(res):
     y = TOP + 0.55 + i * 0.41

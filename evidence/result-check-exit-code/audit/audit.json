@@ -1,0 +1,69 @@
+{
+  "task": "result-check-exit-code",
+  "probe_file": "evidence/result-check-exit-code/audit/test_audit_result_check_exit_code.py",
+  "sha256": "fcdee4aef5050df611c076c33a43b15285dd71b26fa88b413a210f4b28a6034d",
+  "recorded_at": "2026-12-04T11:21:48+00:00",
+  "session_id": "fca656cc-4c3c-488d-aeb1-1412c3b2cbb0",
+  "models": [
+    "claude-opus-5-5[1m]"
+  ],
+  "est_cost_usd": 0.2765642,
+  "probes": [
+    {
+      "name": "test_r1_ordinary_success_returns_same_result",
+      "clause": "R1",
+      "kind": "ordinary",
+      "prediction": "PREDICTION: command echoing \"hi\" and exiting 0; result.check_exit_code() -> returns the very same Result object, so .output is \"hi\\n\". BASIS: R1 \"returns the same Result object\", \"default value of expected is 0\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r2_ordinary_uncaught_exception_full_message",
+      "clause": "R2",
+      "kind": "ordinary",
+      "prediction": "PREDICTION: command echoes \"working\" then raises RuntimeError(\"kaput\"); check_exit_code() -> AssertionError with message \"Expected exit code 0, got 1.\\nException: RuntimeError: kaput\\nOutput:\\nworking\" and __cause__ is result.exception. BASIS: R2 first line, R4 \"Exception: {type name}: {str(exception)}\" and \"__cause__ is the very object\", R6 \"Output:\" followed by text, joined with \\n.",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r1_tricky_exception_with_matching_expected_returns",
+      "clause": "R1",
+      "kind": "tricky",
+      "prediction": "PREDICTION: command raises ValueError (exit_code 1); check_exit_code(1) -> no error, returns the same Result. BASIS: R1 \"When the result's exit_code equals expected, the method returns the same Result object\"; R4 only applies \"If the check fails\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r5_tricky_ctx_exit_multiline_output_trailing_newlines",
+      "clause": "R5",
+      "kind": "tricky",
+      "prediction": "PREDICTION: command echoes \"a\\nb\\n\\n\" then ctx.exit(3); check_exit_code() -> AssertionError with message exactly \"Expected exit code 0, got 3.\\nOutput:\\na\\nb\" (no Exception line, inner newline kept, trailing newlines stripped) and __cause__ None. BASIS: R5 \"SystemExit ... the message has no Exception: line and ... __cause__ equal to None\"; R6 \"all trailing newline characters removed\", \"Output: followed on the next lines by that text\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r3_tricky_none_accepts_usage_error_rejects_zero_newline_only_output",
+      "clause": "R3",
+      "kind": "tricky",
+      "prediction": "PREDICTION: usage error (exit 2) with check_exit_code(None) -> returns result; command printing only newlines and exiting 0 with check_exit_code(None) -> AssertionError \"Expected a non-zero exit code, got 0.\\nOutput: (empty)\" with __cause__ None. BASIS: R3 \"any non-zero exit code is accepted (including ... 2 for usage errors)\" and \"Expected a non-zero exit code, got 0.\"; R5 exception None -> no Exception line; R6 \"only newlines\" -> \"Output: (empty)\".",
+      "reference": "passed",
+      "base": "failed"
+    },
+    {
+      "name": "test_r7_tricky_bool_and_str_rejected_even_when_equal",
+      "clause": "R7",
+      "kind": "tricky",
+      "prediction": "PREDICTION: successful run (exit_code 0); check_exit_code(False) -> TypeError \"'expected' must be an int or None, got bool.\" despite False == 0; check_exit_code(\"0\") -> TypeError \"... got str.\"; failing run (exit 1) with check_exit_code(True) -> TypeError, not AssertionError. BASIS: R7 \"including bool values\", \"validation happens before the exit code is compared\".",
+      "reference": "passed",
+      "base": "failed"
+    }
+  ],
+  "ambiguities": [
+    "an exception whose str() is empty, e.g. ValueError(). Reading A: the\n# second line is \"Exception: ValueError: \" (literal template, trailing space kept).\n# Reading B: the line is \"Exception: ValueError\" (separator dropped / line stripped).\n#",
+    "output ending in \"\\r\\n\" (e.g. text written with Windows line endings).\n# Reading A: \"\\r\" counts as a newline character and is stripped along with \"\\n\".\n# Reading B: only \"\\n\" is stripped, leaving a trailing \"\\r\" in the Output section.\n#",
+    "output consisting only of whitespace other than newlines (e.g. \"  \\n\").\n# Reading A: only newlines are removed, so the text \"  \" is non-empty and printed\n# after \"Output:\". Reading B: the text is considered blank -> \"Output: (empty)\"."
+  ],
+  "agree": 6,
+  "disagree": [],
+  "session_paths_outside_worktree": []
+}

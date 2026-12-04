@@ -1,0 +1,105 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index d940dd8..f0c32b3 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1550,6 +1550,8 @@ class Group(Command):
+         all the commands. If ``invoke_without_command`` is enabled, the value
+         will be the value returned by the group's callback, or an empty list if
+         ``chain`` is enabled.
++    :param allow_abbreviations: Allow a subcommand to be invoked by a unique
++        prefix of its name, if the name does not match a command exactly.
+     :param kwargs: Other arguments passed to :class:`Command`.
+ 
+     .. versionchanged:: 8.0
+@@ -1557,6 +1559,9 @@ class Group(Command):
+ 
+     .. versionchanged:: 8.2
+         Merged with and replaces the ``MultiCommand`` base class.
++
++    .. versionadded:: 8.4
++        The ``allow_abbreviations`` parameter.
+     """
+ 
+     allow_extra_args = True
+@@ -1593,6 +1598,7 @@ class Group(Command):
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        allow_abbreviations: bool = False,
+         **kwargs: t.Any,
+     ) -> None:
+         super().__init__(name, **kwargs)
+@@ -1622,6 +1628,10 @@ class Group(Command):
+         # The result callback that is stored. This can be set or
+         # overridden with the :func:`result_callback` decorator.
+         self._result_callback = result_callback
++        #: Whether a unique prefix of a subcommand name can be used to invoke it.
++        #:
++        #: .. versionadded:: 8.4
++        self.allow_abbreviations = allow_abbreviations
+ 
+         if self.chain:
+             for param in self.params:
+@@ -1948,6 +1958,14 @@ class Group(Command):
+             cmd_name = ctx.token_normalize_func(cmd_name)
+             cmd = self.get_command(ctx, cmd_name)
+ 
++        # If we still can't find the command, try to treat the name as a
++        # unique prefix of a command name. An empty name is never a prefix.
++        if cmd is None and self.allow_abbreviations and original_cmd_name:
++            match = self._resolve_abbreviation(ctx, original_cmd_name)
++
++            if match is not None:
++                cmd_name, cmd = match
++
+         # If we don't find the command we want to show an error message
+         # to the user that it was not provided.  However, there is
+         # something else we should do: if the first argument looks like
+@@ -1960,6 +1978,47 @@ class Group(Command):
+             ctx.fail(_("No such command {name!r}.").format(name=original_cmd_name))
+         return cmd_name if cmd else None, cmd, args[1:]
+ 
++    def _resolve_abbreviation(
++        self, ctx: Context, cmd_name: str
++    ) -> tuple[str, Command] | None:
++        """Find a command whose normalized name equals the normalized
++        ``cmd_name``, or else the only visible command whose normalized name
++        starts with it. Fails if several visible commands match the prefix.
++        """
++        normalize: t.Callable[[str], str] = ctx.token_normalize_func or (
++            lambda name: name
++        )
++        normalized_cmd_name = normalize(cmd_name)
++        matches: list[tuple[str, Command]] = []
++
++        for name in self.list_commands(ctx):
++            cmd = self.get_command(ctx, name)
++
++            if cmd is None:
++                continue
++
++            normalized_name = normalize(name)
++
++            # An exact match takes precedence over any prefix match.
++            if normalized_name == normalized_cmd_name:
++                return name, cmd
++
++            if not cmd.hidden and normalized_name.startswith(normalized_cmd_name):
++                matches.append((name, cmd))
++
++        if len(matches) == 1:
++            return matches[0]
++
++        if matches:
++            names = ", ".join(sorted(name for name, _cmd in matches))
++            ctx.fail(
++                _("Ambiguous command {name!r}. Possible matches: {names}.").format(
++                    name=cmd_name, names=names
++                )
++            )
++
++        return None
++
+     def shell_complete(self, ctx: Context, incomplete: str) -> list[CompletionItem]:
+         """Return a list of completions for the incomplete value. Looks
+         at the names of options, subcommands, and chained
